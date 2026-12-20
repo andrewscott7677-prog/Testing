@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BillionairesXchange | Live Feed</title>
+    <link rel="icon" type="image/png" href="BillionairesXchange-Logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <img src="BillionairesXchange-Logo.png" alt="BillionairesXchange" width="100" />
+        <div><p class="brand-name">BillionairesXchange</p><small>Community</small></div>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="billionaires-world.html">Billionaires World</a>
+        <a href="trade.html">Trade</a>
+        <a href="community-inbox.html">Inbox</a>
+      </nav>
+      <div class="nav-actions">
+      </div>
+    </header>
+
+    <main>
+      <section class="live-feed-section section-shell">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Billionaires World</span>
+            <h1>Live Feed</h1>
+            <p>Posts and conversations from community accounts.</p>
+          </div>
+          <a class="btn btn-ghost" href="billionaires-world.html">Back to community</a>
+        </div>
+
+        <div class="live-post-list" id="livePostList" aria-live="polite">
+          <p class="live-feed-empty">Loading community posts...</p>
+        </div>
+        <button class="live-create-button" id="liveCreateButton" type="button" aria-label="Create a post" title="Create a post" hidden>+</button>
+
+        <form class="live-feed-composer card-glass" id="livePostForm" hidden>
+          <label for="livePostText">Create a post</label>
+          <textarea id="livePostText" maxlength="2000" rows="4" placeholder="Share an update with the community..."></textarea>
+          <label class="live-media-picker" for="livePostMedia">Add a photo or video</label>
+          <input id="livePostMedia" type="file" accept="image/*,video/*" />
+          <small id="livePostMediaName">No media selected</small>
+          <div class="live-feed-composer-actions">
+            <small id="livePostCount">0 / 2000</small>
+            <div>
+              <button class="btn btn-ghost" id="liveCancelPost" type="button">Cancel</button>
+              <button class="btn btn-primary" type="submit">Post</button>
+            </div>
+          </div>
+        </form>
+
+        <p class="live-feed-status" id="liveFeedStatus" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer"><p>© 2026 BillionairesXchange | Community.</p></footer>
+
+    <script type="module" src="auth.js"></script>
+    <script type="module">
+      import { app, auth, db } from './firebase-client.js';
+      import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+      import { deleteObject, getDownloadURL, getStorage, ref, uploadBytes } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-storage.js';
+      import {
+        addDoc,
+        collection,
+        deleteDoc,
+        doc,
+        getDoc,
+        getDocs,
+        getFirestore,
+        limit,
+        orderBy,
+        query,
+        serverTimestamp,
+        setDoc
+      } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+      const storage = getStorage(app);
+      const postForm = document.getElementById('livePostForm');
+      const postText = document.getElementById('livePostText');
+      const postMedia = document.getElementById('livePostMedia');
+      const postMediaName = document.getElementById('livePostMediaName');
+      const postCount = document.getElementById('livePostCount');
+      const postList = document.getElementById('livePostList');
+      const createButton = document.getElementById('liveCreateButton');
+      const feedStatus = document.getElementById('liveFeedStatus');
+      const postsQuery = query(collection(db, 'communityPosts'), orderBy('createdAt', 'desc'));
+      let currentUser = null;
+      let currentProfile = null;
+      let latestPostDocs = [];
+      let renderVersion = 0;
+
+      postText.addEventListener('input', () => {
+        postCount.textContent = `${postText.value.length} / 2000`;
+      });
+
+      createButton.addEventListener('click', () => {
+        postForm.hidden = !postForm.hidden;
+        if (!postForm.hidden) postText.focus();
+      });
+      document.getElementById('liveCancelPost').addEventListener('click', () => {
+        postForm.reset();
+        postMediaName.textContent = 'No media selected';
+        postCount.textContent = '0 / 2000';
+        postForm.hidden = true;
+      });
+      postMedia.addEventListener('change', () => {
+        postMediaName.textContent = postMedia.files[0]?.name || 'No media selected';
+      });
+
+      function createComment(comment, commentRef, postAuthorUid) {
+        const item = document.createElement('div');
+        item.className = 'live-comment';
+        const author = document.createElement('strong');
+        author.textContent = `@${comment.authorName || 'member'}`;
+        const text = document.createElement('p');
+        text.textContent = comment.text || '';
+        item.append(author, text);
+        if (comment.authorUid === currentUser.uid || postAuthorUid === currentUser.uid) {
+          const removeButton = document.createElement('button');
+          removeButton.className = 'live-delete-button';
+          removeButton.type = 'button';
+          removeButton.textContent = 'Delete comment';
+          removeButton.addEventListener('click', async () => {
+            removeButton.disabled = true;
+            try {
+              await deleteDoc(commentRef);
+              await refreshPosts();
+            } catch (error) {
+              feedStatus.textContent = 'Could not delete your comment. Try again.';
+              removeButton.disabled = false;
+            }
+          });
+          item.appendChild(removeButton);
+        }
+        return item;
+      }
+
+      async function createPostCard(postSnapshot) {
+        const post = postSnapshot.data();
+        const postRef = doc(db, 'communityPosts', postSnapshot.id);
+        const likesRef = collection(postRef, 'likes');
+        const commentsRef = collection(postRef, 'comments');
+        const [likesSnapshot, myLike, commentsSnapshot] = await Promise.all([
+          getDocs(likesRef),
+          getDoc(doc(likesRef, currentUser.uid)),
+          getDocs(query(commentsRef, orderBy('createdAt', 'asc'), limit(50)))
+        ]);
+
+        const article = document.createElement('article');
+        article.className = 'live-post card-glass';
+        const heading = document.createElement('div');
+        heading.className = 'live-post-heading';
+        const author = document.createElement('a');
+        author.href = `user-profile.html?uid=${encodeURIComponent(post.authorUid)}`;
+        author.textContent = `@${post.authorName || 'member'}`;
+        const time = document.createElement('time');
+        const createdAt = post.createdAt?.toDate?.() || new Date();
+        time.dateTime = createdAt.toISOString();
+        time.textContent = createdAt.toLocaleString();
+        heading.append(author, time);
+
+        const content = [];
+        if (post.text) {
+          const body = document.createElement('p');
+          body.className = 'live-post-body';
+          body.textContent = post.text;
+          content.push(body);
+        }
+        if (post.mediaUrl) {
+          const media = document.createElement(post.mediaType === 'video' ? 'video' : 'img');
+          media.className = 'live-post-media';
+          media.src = post.mediaUrl;
+          if (post.mediaType === 'video') media.controls = true;
+          else media.alt = `Photo shared by @${post.authorName || 'member'}`;
+          content.push(media);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'live-post-actions';
+        const likeButton = document.createElement('button');
+        likeButton.className = `live-like-button${myLike.exists() ? ' is-liked' : ''}`;
+        likeButton.type = 'button';
+        likeButton.setAttribute('aria-pressed', String(myLike.exists()));
+        likeButton.textContent = `${myLike.exists() ? 'Liked' : 'Like'} · ${likesSnapshot.size}`;
+        likeButton.addEventListener('click', async () => {
+          likeButton.disabled = true;
+          try {
+            const likeRef = doc(likesRef, currentUser.uid);
+            if (myLike.exists()) {
+              await deleteDoc(likeRef);
+            } else {
+              await setDoc(likeRef, { uid: currentUser.uid, createdAt: serverTimestamp() });
+            }
+            await refreshPosts();
+          } catch (error) {
+            feedStatus.textContent = 'Could not update your like. Try again.';
+            likeButton.disabled = false;
+          }
+        });
+        actions.appendChild(likeButton);
+        if (post.authorUid === currentUser.uid) {
+          const deleteButton = document.createElement('button');
+          deleteButton.className = 'live-delete-button';
+          deleteButton.type = 'button';
+          deleteButton.textContent = 'Delete post';
+          deleteButton.addEventListener('click', async () => {
+            if (!window.confirm('Delete this post and its comments?')) return;
+            deleteButton.disabled = true;
+            try {
+              const [postComments, postLikes] = await Promise.all([getDocs(commentsRef), getDocs(likesRef)]);
+              await Promise.all([
+                ...postComments.docs.map((item) => deleteDoc(item.ref)),
+                ...postLikes.docs.map((item) => deleteDoc(item.ref))
+              ]);
+              if (post.mediaPath) await deleteObject(ref(storage, post.mediaPath));
+              await deleteDoc(postRef);
+              await refreshPosts();
+            } catch (error) {
+              feedStatus.textContent = 'Could not delete your post. Try again.';
+              deleteButton.disabled = false;
+            }
+          });
+          actions.appendChild(deleteButton);
+        }
+
+        const comments = document.createElement('div');
+        comments.className = 'live-comments';
+        commentsSnapshot.forEach((commentSnapshot) => comments.appendChild(createComment(commentSnapshot.data(), commentSnapshot.ref, post.authorUid)));
+
+        const commentForm = document.createElement('form');
+        commentForm.className = 'live-comment-form';
+        const commentInput = document.createElement('input');
+        commentInput.type = 'text';
+        commentInput.maxLength = 1000;
+        commentInput.placeholder = 'Write a comment...';
+        commentInput.setAttribute('aria-label', 'Write a comment');
+        commentInput.required = true;
+        const commentButton = document.createElement('button');
+        commentButton.className = 'btn btn-secondary';
+        commentButton.type = 'submit';
+        commentButton.textContent = 'Comment';
+        commentForm.append(commentInput, commentButton);
+        commentForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const text = commentInput.value.trim();
+          if (!text) return;
+          commentButton.disabled = true;
+          try {
+            await addDoc(commentsRef, {
+              authorUid: currentUser.uid,
+              authorName: currentProfile.username,
+              text,
+              createdAt: serverTimestamp()
+            });
+            await refreshPosts();
+          } catch (error) {
+            feedStatus.textContent = 'Could not post your comment. Try again.';
+            commentButton.disabled = false;
+          }
+        });
+
+        article.append(heading, ...content, actions, comments, commentForm);
+        return article;
+      }
+
+      async function renderPosts(postDocs) {
+        const version = ++renderVersion;
+        if (!postDocs.length) {
+          postList.innerHTML = '<p class="live-feed-empty">No posts yet. Share the first update.</p>';
+          return;
+        }
+        try {
+          const cards = await Promise.all(postDocs.map(createPostCard));
+          if (version !== renderVersion) return;
+          postList.replaceChildren(...cards);
+        } catch (error) {
+          console.error('Live Feed could not load post details:', error);
+          const code = error?.code || 'unknown error';
+          feedStatus.textContent = `Posts were found, but likes or comments could not load (${code}). Check the deployed Firestore rules.`;
+        }
+      }
+
+      async function refreshPosts() {
+        const snapshot = await getDocs(postsQuery);
+        latestPostDocs = snapshot.docs;
+        await renderPosts(latestPostDocs);
+      }
+
+      postForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const text = postText.value.trim();
+        const file = postMedia.files[0];
+        if ((!text && !file) || !currentUser || !currentProfile) {
+          feedStatus.textContent = 'Add text or choose a photo or video before posting.';
+          return;
+        }
+        if (file && (!file.type.startsWith('image/') && !file.type.startsWith('video/'))) {
+          feedStatus.textContent = 'Choose an image or video file.';
+          return;
+        }
+        if (file && file.size > 50 * 1024 * 1024) {
+          feedStatus.textContent = 'Media must be smaller than 50 MB.';
+          return;
+        }
+        const submitButton = postForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        feedStatus.textContent = 'Publishing post...';
+        let mediaPath = '';
+        try {
+          let mediaUrl = '';
+          let mediaType = '';
+          if (file) {
+            mediaPath = `community-posts/${currentUser.uid}/${crypto.randomUUID()}`;
+            const mediaRef = ref(storage, mediaPath);
+            await uploadBytes(mediaRef, file, { contentType: file.type });
+            mediaUrl = await getDownloadURL(mediaRef);
+            mediaType = file.type.startsWith('video/') ? 'video' : 'image';
+          }
+          await addDoc(collection(db, 'communityPosts'), {
+            authorUid: currentUser.uid,
+            authorName: currentProfile.username,
+            text,
+            ...(file ? { mediaUrl, mediaType, mediaPath } : {}),
+            createdAt: serverTimestamp()
+          });
+          postForm.reset();
+          postMediaName.textContent = 'No media selected';
+          postCount.textContent = '0 / 2000';
+          postForm.hidden = true;
+          feedStatus.textContent = 'Post published to the community.';
+          await refreshPosts();
+        } catch (error) {
+          if (mediaPath) await deleteObject(ref(storage, mediaPath)).catch(() => {});
+          console.error('Live Feed post publishing failed:', error);
+          if (file) {
+            feedStatus.textContent = 'Photo/video upload failed. Set up Firebase Storage for this project in the Firebase Console, then deploy storage.rules.';
+          } else {
+            const code = error?.code || 'unknown error';
+            feedStatus.textContent = `Could not publish your post (${code}). Check the deployed Firestore rules and try again.`;
+          }
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        if (!user) {
+          postForm.hidden = true;
+          createButton.hidden = true;
+          postList.innerHTML = '<p class="live-feed-empty">Sign in to view and post in the community feed.</p><a class="btn btn-primary" href="verification.html#login">Sign in</a>';
+          return;
+        }
+        try {
+          const profileSnapshot = await getDoc(doc(db, 'users', user.uid));
+          if (!profileSnapshot.exists()) {
+            postForm.hidden = true;
+            createButton.hidden = true;
+            postList.innerHTML = '<p class="live-feed-empty">Your signed-in account has no community profile. Sign out and sign back in, or contact support if this continues.</p>';
+            return;
+          }
+          currentProfile = profileSnapshot.data();
+          createButton.hidden = false;
+        } catch (error) {
+          console.error('Live Feed could not load the signed-in profile:', error);
+          postForm.hidden = true;
+          createButton.hidden = true;
+          const code = error?.code || 'unknown error';
+          postList.innerHTML = `<p class="live-feed-empty">Could not read your account profile (${code}). Check that you are signed in and that the deployed Firestore rules allow users to read their own profile.</p>`;
+          return;
+        }
+        try {
+          await refreshPosts();
+        } catch (error) {
+          console.error('Live Feed could not load community posts:', error);
+          const code = error?.code || 'unknown error';
+          postList.innerHTML = `<p class="live-feed-empty">Could not read community posts (${code}). Check the deployed Firestore rules and your connection.</p>`;
+        }
+      });
+    </script>
+    <script src="site-header.js"></script>
+</body>
+</html>

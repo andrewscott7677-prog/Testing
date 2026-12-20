@@ -1,0 +1,328 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BillionairesXchange | Investment Center</title>
+    <link rel="icon" type="image/png" href="BillionairesXchange-Logo.png" />
+    <meta name="description" content="Choose and configure an investment through the BillionairesXchange Treasury." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="market-logo.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <img src="BillionairesXchange-Logo.png" alt="BillionairesXchange-Logo.png" width="100" />
+        <div>
+          <p class="brand-name">BillionairesXchange</p>
+          <small>Crypto Trading &amp; Investment</small>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="trade.html">Trade</a>
+        <a href="shop.html">Shop</a>
+        <a href="bot-trading.html">Trading Bot</a>
+        <a href="treasury.html#wallet">Wallet</a>
+        <a href="create-coin.html">Create Coin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="verification.html">Login</a>
+        <a class="btn btn-primary" href="verification.html">Sign Up</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="section-shell investment-page">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Treasury</span>
+            <h2>Investment Center</h2>
+          </div>
+          <a class="btn btn-secondary" href="treasury.html#wallet">Back to Treasury</a>
+        </div>
+
+        <div class="investment-panel card-glass" id="investmentPanel">
+          <div class="investment-panel-head">
+            <div>
+              <h3>Choose an investment type</h3>
+              <p>Select an investment area to review its available options.</p>
+            </div>
+          </div>
+          <div class="investment-choice-grid">
+            <button class="investment-choice" type="button" data-investment="Company">
+              <strong>Company</strong><span>Build exposure to selected businesses.</span><small>Growth focused</small>
+            </button>
+            <button class="investment-choice" id="coinsInvestmentChoice" type="button" data-investment="Coins">
+              <strong>Coins</strong><span>Choose digital assets and crypto projects.</span><small>Higher volatility</small>
+            </button>
+            <button class="investment-choice" type="button" data-investment="Stocks">
+              <strong>Stocks</strong><span>Invest in listed public companies.</span><small>Market based</small>
+            </button>
+            <button class="investment-choice" type="button" data-investment="Bonds">
+              <strong>Bonds</strong><span>Seek predictable income from debt markets.</span><small>Income focused</small>
+            </button>
+            <button class="investment-choice" type="button" data-investment="CDs">
+              <strong>CDs</strong><span>Lock funds for a fixed term and rate.</span><small>Lower volatility</small>
+            </button>
+            <button class="investment-choice" type="button" data-investment="Futures">
+              <strong>Futures</strong><span>Explore futures market access.</span><small>Derivatives</small>
+            </button>
+            <button class="investment-choice" type="button" data-investment="Indices">
+              <strong>Indices</strong><span>Explore broad market indices.</span><small>Market exposure</small>
+            </button>
+            <button class="investment-choice" type="button" data-investment="Options">
+              <strong>Options</strong><span>Explore options market access.</span><small>Derivatives</small>
+            </button>
+            <button class="investment-choice" type="button" data-investment="Economy">
+              <strong>Economy</strong><span>Explore economy-related investments.</span><small>Markets</small>
+            </button>
+            <button class="investment-choice" type="button" data-investment="Corporate Bonds">
+              <strong>Corporate Bonds</strong><span>Explore corporate debt investments.</span><small>Fixed income</small>
+            </button>
+            <button class="investment-choice" type="button" data-investment="Government Bonds">
+              <strong>Government Bonds</strong><span>Explore government debt investments.</span><small>Fixed income</small>
+            </button>
+            <button class="investment-choice" type="button" data-investment="ETFs">
+              <strong>ETFs</strong><span>Explore exchange-traded funds.</span><small>Funds</small>
+            </button>
+          </div>
+          <p class="investment-selection" id="investmentSelection" aria-live="polite">Choose an option to begin.</p>
+          <p class="investment-selection-notice" id="investmentSelectionNotice" role="status" hidden></p>
+          <div class="company-investment-setup" id="companyInvestmentSetup" hidden>
+            <div class="company-path-tabs" role="tablist" aria-label="Company investment path">
+              <button class="company-path is-active" type="button" data-company-path="existing">Choose existing company</button>
+              <button class="company-path" type="button" data-company-path="register">Add Company</button>
+            </div>
+            <div class="company-path-panel" id="existingCompanyPanel">
+              <p class="company-choice-label">Browse companies by country</p>
+              <div class="company-country-choices" id="companyCountryChoices" role="group" aria-label="Filter companies by country"></div>
+              <p class="company-country-status" id="companyCountryStatus" role="status" aria-live="polite"></p>
+              <p class="company-choice-label">Choose a company to invest in</p>
+              <div class="company-option-grid" id="existingCompanyChoices" role="group" aria-label="Available companies"></div>
+              <section class="selected-company-details" id="selectedCompanyDetails" aria-labelledby="selectedCompanyName" hidden>
+                <div class="selected-company-heading">
+                  <span class="company-option-logo" id="selectedCompanyLogo" aria-hidden="true"></span>
+                  <div>
+                    <span class="eyebrow">Company profile</span>
+                    <h4 id="selectedCompanyName"></h4>
+                  </div>
+                </div>
+                <dl class="selected-company-grid">
+                  <div><dt>Registered business name</dt><dd id="selectedCompanyRegisteredName"></dd></div>
+                  <div><dt>Registration number</dt><dd id="selectedCompanyRegistration"></dd></div>
+                  <div><dt>Business email</dt><dd id="selectedCompanyEmail"></dd></div>
+                  <div><dt>Business phone number</dt><dd id="selectedCompanyPhone"></dd></div>
+                  <div><dt>Business address</dt><dd id="selectedCompanyAddress"></dd></div>
+                  <div><dt>Country of registration</dt><dd id="selectedCompanyCountry"></dd></div>
+                  <div><dt>Business type</dt><dd id="selectedCompanyType"></dd></div>
+                  <div class="selected-company-wide"><dt>Business description</dt><dd id="selectedCompanyDescription"></dd></div>
+                  <div class="selected-company-wide"><dt>Why they are looking for investors</dt><dd id="selectedCompanyInvestorPurpose"></dd></div>
+                </dl>
+                <div class="selected-company-investor-form">
+                  <h5>Investor details</h5>
+                  <div class="company-form-grid">
+                    <label>Investor name<input id="investorName" type="text" autocomplete="name" required /></label>
+                    <label>Investor type<select id="investorType"><option value="Individual">Individual investor</option><option value="Company">Company investor</option></select></label>
+                    <label class="company-field-wide">Investor company (optional)<input id="investorCompany" type="text" autocomplete="organization" /></label>
+                  </div>
+                  <div class="investor-signature-section">
+                    <label for="investorSignatureCanvas">Investor signature</label>
+                    <canvas id="investorSignatureCanvas" width="800" height="160" tabindex="0" aria-label="Draw investor signature in this box"></canvas>
+                    <div class="signature-actions">
+                      <button class="btn btn-ghost" id="clearInvestorSignatureBtn" type="button">Clear signature</button>
+                      <span id="investorSignatureStatus" role="status">Draw your signature above or type your full legal name.</span>
+                    </div>
+                    <label>Typed signature<input id="investorTypedSignature" type="text" autocomplete="off" placeholder="Full legal name" /></label>
+                  </div>
+                </div>
+                <div class="selected-company-agreement">
+                  <div class="selected-company-agreement-heading">
+                    <div><h5>Signed default contract</h5><p>Review the agreement after entering investor details and signing.</p></div>
+                    <button class="btn btn-secondary" id="generateSelectedCompanyAgreement" type="button">Generate default contract</button>
+                  </div>
+                  <label for="selectedCompanyAgreementDocument">Contract document</label>
+                  <textarea id="selectedCompanyAgreementDocument" rows="12" placeholder="Generate the default contract to review it here."></textarea>
+                  <p class="contract-pdf-status" id="selectedCompanyAgreementStatus" role="status"></p>
+                  <div class="contract-pdf-panel" id="selectedCompanyAgreementPdfPanel" hidden>
+                    <div class="contract-pdf-toolbar">
+                      <span id="selectedCompanyAgreementPdfName">Signed investment agreement</span>
+                      <div>
+                        <a class="btn btn-secondary" id="downloadSelectedCompanyAgreement" download hidden>Download contract PDF</a>
+                        <button class="btn btn-secondary" id="printSelectedCompanyAgreement" type="button" hidden>Print contract</button>
+                        <button class="btn btn-primary" id="sendContractToInbox" type="button" disabled>Send to Community Inbox</button>
+                      </div>
+                    </div>
+                    <div class="contract-pdf-pages" id="selectedCompanyAgreementPages" aria-label="Signed default contract PDF pages"></div>
+                  </div>
+                </div>
+                <div class="selected-company-contract">
+                  <h5>Company contract</h5>
+                  <p id="selectedCompanyContractStatus" role="status"></p>
+                  <pre id="selectedCompanyContractText" hidden></pre>
+                  <div class="contract-pdf-pages" id="selectedCompanyContractPages" aria-label="Company contract PDF pages" hidden></div>
+                  <a class="btn btn-secondary" id="downloadSelectedCompanyContract" download hidden>Download contract PDF</a>
+                </div>
+              </section>
+            </div>
+            <form class="company-path-panel" id="registerCompanyPanel" hidden>
+              <div class="company-form-grid">
+                <label>Registered business name<input id="companyName" type="text" required /></label>
+                <label>Registration number<input id="companyRegistration" type="text" required /></label>
+                <label class="company-field-wide">Company logo (optional)<input id="companyLogo" type="file" accept="image/*" /><small class="field-help">Logo is resized before it is saved to your registered company profile.</small></label>
+                <div class="company-logo-preview company-field-wide" id="companyLogoPreview" hidden>
+                  <img id="companyLogoPreviewImage" alt="Company logo preview" />
+                  <span>Company logo preview</span>
+                </div>
+                <label>Business email<input id="companyEmail" type="email" required /></label>
+                <label>Business phone<input id="companyPhone" type="tel" required /></label>
+                <label class="company-field-wide">Registered business address<input id="companyAddress" type="text" required /></label>
+                <label>Country of registration and listing<select id="companyCountry" required>
+                  <option value="" selected disabled>Choose a country</option>
+                  <option value="America">America</option>
+                  <option value="Barbados">Barbados</option>
+                  <option value="Cayman Islands">Cayman Islands</option>
+                  <option value="Jamaica">Jamaica</option>
+                  <option value="Puerto Rico">Puerto Rico</option>
+                  <option value="United Kingdom">United Kingdom (UK)</option>
+                </select><small class="field-help">The company will be listed in the country selected here.</small></label>
+                <label>Business type<select id="companyType"><option>Corporation</option><option>Limited company</option><option>Partnership</option><option>Sole proprietor</option></select></label>
+                <label class="company-field-wide">Business description<textarea id="companyDescription" rows="4" placeholder="Describe what your business does and the products or services it provides." required></textarea></label>
+                <label class="company-field-wide">Why are you looking for investors?<textarea id="companyInvestorPurpose" rows="4" placeholder="Explain how investment will support your business." required></textarea></label>
+                <div class="company-field-wide contract-field">
+                  <div class="contract-field-head">
+                    <label for="companyContractDocument">Contract document</label>
+                    <div class="contract-source-actions" role="group" aria-label="Choose contract source">
+                      <button class="btn btn-secondary" id="loadCompanyContractTemplate" type="button">Insert company contract template</button>
+                      <label class="btn btn-secondary" for="companyContractPdf">Upload PDF</label>
+                      <input id="companyContractPdf" type="file" accept="application/pdf,.pdf" hidden />
+                    </div>
+                  </div>
+                  <small class="field-help">Uploaded PDFs must be under 1 MB to fit the saved company record.</small>
+                  <div id="companyContractEditor">
+                    <textarea id="companyContractDocument" rows="12" placeholder="Choose the default agreement or upload a PDF."></textarea>
+                  </div>
+                  <div class="contract-pdf-panel" id="contractPdfPanel" hidden>
+                    <div class="contract-pdf-toolbar">
+                      <span id="contractPdfName">Contract PDF</span>
+                      <div>
+                        <a class="btn btn-secondary" id="downloadContractPdf" download="investment-agreement.pdf" hidden>Download PDF</a>
+                        <button class="btn btn-ghost" id="printContractPdf" type="button">Print</button>
+                      </div>
+                    </div>
+                    <div class="contract-pdf-pages" id="contractPdfPages" aria-label="Contract PDF page preview"></div>
+                  </div>
+                  <p class="contract-pdf-status" id="contractPdfStatus" role="status"></p>
+                </div>
+              </div>
+              <label class="contract-check"><input id="companyContractAgreement" type="checkbox" required /> I agree to create and uphold the investment contract, provide accurate business information, and accept legal review before funds are allocated.</label>
+              <button class="btn btn-primary" type="submit">Save company</button>
+            </form>
+            <div class="company-investment-terms">
+              <div class="investment-amount-option" id="investmentAmountOption">
+                <label class="investment-amount-field">Investment amount<span class="investment-amount-inputs">
+                  <select id="investmentCurrency" aria-label="Investment currency">
+                    <optgroup label="Caribbean">
+                      <option value="jmd">JMD - Jamaican Dollar</option><option value="bbd">BBD - Barbadian Dollar</option><option value="ttd">TTD - Trinidad and Tobago Dollar</option><option value="xcd">XCD - East Caribbean Dollar</option><option value="bsd">BSD - Bahamian Dollar</option><option value="bzd">BZD - Belize Dollar</option><option value="gyd">GYD - Guyanese Dollar</option><option value="htg">HTG - Haitian Gourde</option><option value="dop">DOP - Dominican Peso</option><option value="cup">CUP - Cuban Peso</option><option value="kyd">KYD - Cayman Islands Dollar</option><option value="awg">AWG - Aruban Florin</option><option value="ang">ANG - Netherlands Antillean Guilder</option><option value="usd" selected>USD - US Dollar</option>
+                    </optgroup>
+                    <optgroup label="Americas">
+                      <option value="cad">CAD - Canadian Dollar</option><option value="mxn">MXN - Mexican Peso</option><option value="brl">BRL - Brazilian Real</option><option value="ars">ARS - Argentine Peso</option><option value="clp">CLP - Chilean Peso</option><option value="cop">COP - Colombian Peso</option><option value="pen">PEN - Peruvian Sol</option><option value="uyu">UYU - Uruguayan Peso</option><option value="pyg">PYG - Paraguayan Guarani</option><option value="bob">BOB - Bolivian Boliviano</option><option value="crc">CRC - Costa Rican Colon</option><option value="gtq">GTQ - Guatemalan Quetzal</option><option value="hnl">HNL - Honduran Lempira</option><option value="nio">NIO - Nicaraguan Cordoba</option><option value="pab">PAB - Panamanian Balboa</option>
+                    </optgroup>
+                    <optgroup label="Europe">
+                      <option value="eur">EUR - Euro</option><option value="gbp">GBP - Pound Sterling</option><option value="chf">CHF - Swiss Franc</option><option value="sek">SEK - Swedish Krona</option><option value="nok">NOK - Norwegian Krone</option><option value="dkk">DKK - Danish Krone</option><option value="isk">ISK - Icelandic Krona</option><option value="pln">PLN - Polish Zloty</option><option value="czk">CZK - Czech Koruna</option><option value="huf">HUF - Hungarian Forint</option><option value="ron">RON - Romanian Leu</option><option value="bgn">BGN - Bulgarian Lev</option><option value="rsd">RSD - Serbian Dinar</option><option value="rub">RUB - Russian Ruble</option><option value="try">TRY - Turkish Lira</option><option value="uah">UAH - Ukrainian Hryvnia</option>
+                    </optgroup>
+                    <optgroup label="Asia">
+                      <option value="jpy">JPY - Japanese Yen</option><option value="cny">CNY - Chinese Yuan</option><option value="hkd">HKD - Hong Kong Dollar</option><option value="twd">TWD - New Taiwan Dollar</option><option value="krw">KRW - South Korean Won</option><option value="inr">INR - Indian Rupee</option><option value="pkr">PKR - Pakistani Rupee</option><option value="bdt">BDT - Bangladeshi Taka</option><option value="lkr">LKR - Sri Lankan Rupee</option><option value="npr">NPR - Nepalese Rupee</option><option value="sgd">SGD - Singapore Dollar</option><option value="myr">MYR - Malaysian Ringgit</option><option value="idr">IDR - Indonesian Rupiah</option><option value="php">PHP - Philippine Peso</option><option value="thb">THB - Thai Baht</option><option value="vnd">VND - Vietnamese Dong</option><option value="kzt">KZT - Kazakhstani Tenge</option><option value="uzs">UZS - Uzbekistani Som</option>
+                    </optgroup>
+                    <optgroup label="Middle East and Africa">
+                      <option value="aed">AED - UAE Dirham</option><option value="sar">SAR - Saudi Riyal</option><option value="qar">QAR - Qatari Riyal</option><option value="kwd">KWD - Kuwaiti Dinar</option><option value="bhd">BHD - Bahraini Dinar</option><option value="omr">OMR - Omani Rial</option><option value="jod">JOD - Jordanian Dinar</option><option value="ils">ILS - Israeli New Shekel</option><option value="egp">EGP - Egyptian Pound</option><option value="ngn">NGN - Nigerian Naira</option><option value="kes">KES - Kenyan Shilling</option><option value="ghs">GHS - Ghanaian Cedi</option><option value="zar">ZAR - South African Rand</option><option value="tzs">TZS - Tanzanian Shilling</option><option value="ugx">UGX - Ugandan Shilling</option><option value="mad">MAD - Moroccan Dirham</option><option value="dzd">DZD - Algerian Dinar</option><option value="etb">ETB - Ethiopian Birr</option><option value="xof">XOF - West African CFA Franc</option><option value="xaf">XAF - Central African CFA Franc</option>
+                    </optgroup>
+                    <optgroup label="Oceania">
+                      <option value="aud">AUD - Australian Dollar</option><option value="nzd">NZD - New Zealand Dollar</option><option value="fjd">FJD - Fijian Dollar</option><option value="pgk">PGK - Papua New Guinea Kina</option><option value="wst">WST - Samoan Tala</option><option value="top">TOP - Tongan Pa'anga</option><option value="vuv">VUV - Vanuatu Vatu</option>
+                    </optgroup>
+                  </select>
+                  <input id="companyInvestmentAmount" type="number" min="1" step="0.01" placeholder="Amount" required />
+                </span></label>
+              </div>
+              <label>Investment term<select id="companyInvestmentTerm"><option value="12 months">12 months</option><option value="24 months">24 months</option><option value="36 months">36 months</option><option value="60 months">60 months</option></select></label>
+            </div>
+            <p class="contract-note">This demo stores your draft contract and signature but does not execute or verify a legally binding agreement. Have qualified legal counsel review all terms.</p>
+          </div>
+          <div class="company-investment-setup coin-investment-setup" id="coinsInvestmentSetup" hidden>
+            <div class="coin-investment-head">
+              <p class="company-choice-label">Choose a coin available in Trade or published through Create Coin</p>
+              <a class="btn btn-secondary" href="create-coin.html">Create a coin</a>
+            </div>
+            <div class="company-option-grid" id="customCoinChoices" role="group" aria-label="Published custom coins"></div>
+            <p class="contract-pdf-status" id="coinInvestmentStatus" role="status"></p>
+            <p class="coin-investment-empty" id="coinInvestmentEmpty" hidden>No coins are available yet. Create a coin to add it to this investment list.</p>
+          </div>
+          <div class="company-investment-setup stock-investment-setup" id="stockInvestmentSetup" hidden>
+            <div class="stock-investment-head">
+              <p class="company-choice-label">Choose a country to browse its available stocks</p>
+            </div>
+            <div class="stock-country-grid" id="stockCountryChoices" role="group" aria-label="Countries with supported stock listings"></div>
+            <div class="stock-company-section" id="stockCompanySection" hidden>
+              <p class="company-choice-label" id="stockCompanyLabel">Companies</p>
+              <label class="investment-demo-search stock-company-search">Search stocks<input id="stockCompanySearch" type="search" placeholder="Search name, symbol, or exchange" autocomplete="off" /></label>
+              <div class="company-option-grid" id="stockCompanyChoices" role="group" aria-label="Available stocks"></div>
+              <button class="btn btn-secondary" id="stockLoadMoreButton" type="button" hidden>Load more stocks</button>
+              <button class="btn btn-ghost" id="stockBackButton" type="button">Back to countries</button>
+            </div>
+            <p class="contract-pdf-status" id="stockInvestmentStatus" role="status"></p>
+          </div>
+        </div>
+      </section>
+      <section class="news-section section-shell" aria-labelledby="investmentMarketNewsTitle">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Market news</span>
+            <h2 id="investmentMarketNewsTitle">Crypto and company market updates</h2>
+          </div>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card card-glass">
+            <span class="tag">Crypto</span>
+            <h3>Bitcoin demand surges as ETFs fund inflow remains strong.</h3>
+            <p>Large institutional buyers continue to accumulate BTC across major exchanges and treasury desks.</p>
+          </article>
+          <article class="news-card card-glass">
+            <span class="tag">Stocks</span>
+            <h3>Nasdaq momentum keeps Tesla and Apple active in high-volume trading.</h3>
+            <p>Tech stocks continue to drive sentiment while commodity names stay steady on supply concerns.</p>
+          </article>
+          <article class="news-card card-glass">
+            <span class="tag">Commodities</span>
+            <h3>Oil, gold, and copper attract safe-haven traders amid global volatility.</h3>
+            <p>Investors rotate into hard assets as inflation and rate expectations continue to shift.</p>
+          </article>
+          <article class="news-card card-glass">
+            <span class="tag">Consumer</span>
+            <h3>Wendy's, McDonald's, KFC, and Burger King remain market bellwethers.</h3>
+            <p>Food-service stocks remain highly watched as margins and consumer demand recover regionally.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Â© 2024 BillionairesXchange | Crypto, investment, and secure digital trading.</p>
+    </footer>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="node_modules/jspdf/dist/jspdf.umd.min.js"></script>
+    <script type="module" src="investment.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script src="site-header.js"></script>
+</body>
+</html>

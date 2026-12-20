@@ -1,0 +1,661 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BillionairesXchange | Insurance</title>
+    <link rel="icon" type="image/png" href="BillionairesXchange-Logo.png" />
+    <meta
+      name="description"
+      content="Insurance plan setup by country, insurer, payment method, and policy details."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <img src="BillionairesXchange-Logo.png" alt="BillionairesXchange-Logo.png" width="100" />
+        <div>
+          <p class="brand-name">BillionairesXchange</p>
+          <small>Crypto Trading &amp; Investment</small>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="trade.html">Trade</a>
+        <a href="shop.html">Shop</a>
+        <a href="bot-trading.html">Trading Bot</a>
+        <a href="treasury.html#wallet">Wallet</a>
+        <a href="create-coin.html">Create Coin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="verification.html">Login</a>
+        <a class="btn btn-primary" href="verification.html">Sign Up</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="bill-payment-page section-shell" aria-labelledby="insuranceHeading">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Insurance</span>
+            <h2 id="insuranceHeading">Insurance</h2>
+          </div>
+          <a class="btn btn-secondary" href="treasury.html#wallet">Back to Treasury</a>
+        </div>
+
+        <div class="card-glass bill-payment-card">
+          <div class="bill-payment-layout">
+            <div class="bill-payment-form-panel">
+              <h3>Set up your insurance policy</h3>
+
+              <form class="bill-payment-form" id="insuranceForm">
+                <div class="bill-flow-progress">
+                  <span id="insuranceStepText" aria-live="polite">Step 1 of 8: Country</span>
+                  <progress id="insuranceProgress" value="1" max="8" aria-label="Insurance setup progress"></progress>
+                </div>
+
+                <section class="bill-flow-step" data-insurance-step="0" aria-labelledby="insuranceCountryStepHeading">
+                  <h4 id="insuranceCountryStepHeading">Choose country</h4>
+                  <label for="countrySelect">
+                    Country for insurance
+                    <select id="countrySelect" name="country" required>
+                      <option value="">Select country</option>
+                      <option value="united-states">United States</option>
+                      <option value="united-kingdom">United Kingdom</option>
+                      <option value="canada">Canada</option>
+                      <option value="jamaica">Jamaica</option>
+                      <option value="trinidad-tobago">Trinidad &amp; Tobago</option>
+                    </select>
+                  </label>
+                  <div class="form-grid country-subdivision-field" id="insuranceSubdivisionField" hidden>
+                    <label for="insuranceSubdivision">
+                      <span id="insuranceSubdivisionLabel">Region / subdivision</span>
+                      <select id="insuranceSubdivision" name="subdivision" required>
+                        <option value="">Choose subdivision</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-primary" type="button" data-insurance-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-insurance-step="1" aria-labelledby="insuranceCompanyStepHeading" hidden>
+                  <h4 id="insuranceCompanyStepHeading">Choose insurance company</h4>
+                  <label for="companySelect">
+                    Insurance company
+                    <select id="companySelect" name="company" required>
+                      <option value="">Choose a country first</option>
+                    </select>
+                  </label>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-secondary" type="button" data-insurance-back>Back</button>
+                    <button class="btn btn-primary" type="button" data-insurance-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-insurance-step="2" aria-labelledby="insuranceCryptoStepHeading" hidden>
+                  <h4 id="insuranceCryptoStepHeading">Choose crypto coin</h4>
+                  <div class="crypto-coin-picker">
+                    <span class="crypto-coin-picker-label">Crypto Coin</span>
+                    <input id="insuranceCryptoCoin" name="cryptoCurrency" type="hidden" />
+                    <button class="crypto-coin-trigger" id="insuranceCryptoToggle" type="button" aria-expanded="false" aria-controls="insuranceCryptoList">Choose a crypto coin</button>
+                    <div class="crypto-coin-list" id="insuranceCryptoList" role="listbox" aria-label="Available crypto coins" hidden></div>
+                    <span class="crypto-list-status" id="insuranceCryptoStatus" role="status" aria-live="polite">Select BTC, ETH, XRP, or SOL.</span>
+                  </div>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-secondary" type="button" data-insurance-back>Back</button>
+                    <button class="btn btn-primary" type="button" data-insurance-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-insurance-step="3" aria-labelledby="insurancePaymentTypeStepHeading" hidden>
+                  <h4 id="insurancePaymentTypeStepHeading">Choose payment type</h4>
+                  <label for="paymentType">
+                    Payment type
+                    <select id="paymentType" name="paymentType" required>
+                      <option value="wallet-payment">Wallet</option>
+                      <option value="bxc-card">BXC Card</option>
+                    </select>
+                  </label>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-secondary" type="button" data-insurance-back>Back</button>
+                    <button class="btn btn-primary" type="button" data-insurance-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-insurance-step="4" aria-labelledby="insuranceAccountStepHeading" hidden>
+                  <h4 id="insuranceAccountStepHeading">Enter account name</h4>
+                  <label for="accountName">
+                    Name on the account
+                    <input id="accountName" name="accountName" type="text" placeholder="e.g. Sarah Williams" required />
+                  </label>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-secondary" type="button" data-insurance-back>Back</button>
+                    <button class="btn btn-primary" type="button" data-insurance-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-insurance-step="5" aria-labelledby="insurancePolicyStepHeading" hidden>
+                  <h4 id="insurancePolicyStepHeading">Enter policy number</h4>
+                  <label for="policyNumber">
+                    Policy number
+                    <input id="policyNumber" name="policyNumber" type="text" placeholder="e.g. INS-2456789" required />
+                  </label>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-secondary" type="button" data-insurance-back>Back</button>
+                    <button class="btn btn-primary" type="button" data-insurance-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-insurance-step="6" aria-labelledby="insuranceCoverageStepHeading" hidden>
+                  <h4 id="insuranceCoverageStepHeading">Choose coverage and billing period</h4>
+                  <div class="form-grid">
+                    <label for="coverageType">
+                      Coverage type
+                      <select id="coverageType" name="coverageType" required>
+                        <option value="home">Home</option>
+                        <option value="auto">Auto</option>
+                        <option value="health">Health</option>
+                        <option value="life">Life</option>
+                        <option value="business">Business</option>
+                      </select>
+                    </label>
+                    <label for="billingPeriod">
+                      Billing period
+                      <select id="billingPeriod" name="billingPeriod" required>
+                        <option value="monthly">Monthly</option>
+                        <option value="quarterly">Quarterly</option>
+                        <option value="annual">Annual</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-secondary" type="button" data-insurance-back>Back</button>
+                    <button class="btn btn-primary" type="button" data-insurance-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-insurance-step="7" aria-labelledby="insurancePremiumStepHeading" hidden>
+                  <h4 id="insurancePremiumStepHeading">Enter premium amount</h4>
+                  <input id="insuranceCurrency" name="currency" type="hidden" value="USD" />
+                  <label for="premiumAmount">
+                    Premium amount
+                    <div class="insurance-currency-input">
+                      <span id="insuranceCurrencyLabel" aria-hidden="true">USD</span>
+                      <input id="premiumAmount" name="premiumAmount" type="number" min="0.01" max="1000000" step="0.01" placeholder="0.00" required />
+                    </div>
+                  </label>
+                  <div class="bill-payment-summary" id="companySummary" aria-live="polite">
+                    <strong>Insurance provider</strong>
+                    <span>Select a country and insurance company.</span>
+                  </div>
+                  <div class="bill-payment-summary" id="insuranceCryptoQuote" aria-live="polite">
+                    <strong>Estimated crypto amount</strong>
+                    <span>Enter a premium and choose a coin to see an estimate.</span>
+                  </div>
+                  <p id="insuranceStatus" class="insurance-status" role="status" aria-live="polite"></p>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-secondary" type="button" data-insurance-back>Back</button>
+                    <div class="bill-flow-actions-end">
+                      <button class="btn btn-ghost" type="reset">Reset</button>
+                      <button class="btn btn-primary" type="submit">Send review</button>
+                    </div>
+                  </div>
+                </section>
+              </form>
+            </div>
+
+            <aside class="bill-payment-side">
+              <h3>Insurance guidance</h3>
+              <p>Keep the following details close to hand before submitting your policy setup:</p>
+              <ul>
+                <li>Valid country and selected insurance provider</li>
+                <li>Account name exactly as it appears on the policy</li>
+                <li>Policy number or reference ID for verification</li>
+                <li>Select BTC, ETH, XRP, or SOL for wallet payment</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="api-config.js"></script>
+    <script type="module">
+      import { auth } from './firebase-client.js';
+      import COUNTRY_SUBDIVISIONS from './country-subdivisions.json' with { type: 'json' };
+      import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+
+      const authReady = new Promise((resolve) => {
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+          unsubscribe();
+          resolve(user);
+        }, () => resolve(null));
+      });
+
+      const insuranceCompaniesByCountry = {
+        'united-states': [
+          { name: 'State Farm', coverage: 'Auto & Home', region: 'National' },
+          { name: 'Allianz', coverage: 'Life & Health', region: 'National' },
+          { name: 'Liberty Mutual', coverage: 'Home & Auto', region: 'National' },
+          { name: 'Progressive', coverage: 'Auto', region: 'National' },
+          { name: 'AIG', coverage: 'Business & Life', region: 'National' }
+        ],
+        'united-kingdom': [
+          { name: 'Aviva', coverage: 'Home & Car', region: 'National' },
+          { name: 'Legal & General', coverage: 'Life & Health', region: 'National' },
+          { name: 'AXA', coverage: 'Travel & Home', region: 'National' },
+          { name: 'Direct Line', coverage: 'Car Insurance', region: 'National' },
+          { name: 'RSA Insurance', coverage: 'Business & Home', region: 'National' }
+        ],
+        canada: [
+          { name: 'Manulife', coverage: 'Life & Health', region: 'National' },
+          { name: 'Desjardins', coverage: 'Home & Auto', region: 'Quebec & Ontario' },
+          { name: 'TD Insurance', coverage: 'Auto & Home', region: 'National' },
+          { name: 'BCAA', coverage: 'Auto & Travel', region: 'British Columbia' },
+          { name: 'Intact', coverage: 'Home & Business', region: 'National' }
+        ],
+        jamaica: [
+          { name: 'Sagicor', coverage: 'Life & Health', region: 'National' },
+          { name: 'JMMB Insurance', coverage: 'General Insurance', region: 'National' },
+          { name: 'NEM Insurance', coverage: 'Auto & Property', region: 'National' },
+          { name: 'Guardian Life', coverage: 'Life Insurance', region: 'National' },
+          { name: 'Mighty', coverage: 'Vehicle & Property', region: 'National' }
+        ],
+        'trinidad-tobago': [
+          { name: 'Trinbago Insurance', coverage: 'General Coverage', region: 'National' },
+          { name: 'Guardian General', coverage: 'Life & Health', region: 'National' },
+          { name: 'Bristol', coverage: 'Auto & Property', region: 'National' },
+          { name: 'Sagicor TT', coverage: 'Life & Business', region: 'National' },
+          { name: 'Blue Waters Insurance', coverage: 'Travel & Assets', region: 'National' }
+        ]
+      };
+
+      const countrySelect = document.getElementById('countrySelect');
+      const subdivisionField = document.getElementById('insuranceSubdivisionField');
+      const subdivisionSelect = document.getElementById('insuranceSubdivision');
+      const subdivisionLabel = document.getElementById('insuranceSubdivisionLabel');
+      const companySelect = document.getElementById('companySelect');
+      const companySummary = document.getElementById('companySummary');
+      const insuranceForm = document.getElementById('insuranceForm');
+      const insuranceCurrency = document.getElementById('insuranceCurrency');
+      const insuranceCurrencyLabel = document.getElementById('insuranceCurrencyLabel');
+      const premiumAmount = document.getElementById('premiumAmount');
+      const cryptoCoinInput = document.getElementById('insuranceCryptoCoin');
+      const cryptoCoinToggle = document.getElementById('insuranceCryptoToggle');
+      const cryptoCoinList = document.getElementById('insuranceCryptoList');
+      const cryptoCoinStatus = document.getElementById('insuranceCryptoStatus');
+      const cryptoQuote = document.getElementById('insuranceCryptoQuote');
+      const status = document.getElementById('insuranceStatus');
+      const insuranceSteps = [...insuranceForm.querySelectorAll('[data-insurance-step]')];
+      const insuranceStepText = document.getElementById('insuranceStepText');
+      const insuranceProgress = document.getElementById('insuranceProgress');
+      const insuranceStepNames = ['Country', 'Insurance company', 'Crypto coin', 'Payment type', 'Account name', 'Policy number', 'Coverage and billing period', 'Premium amount'];
+      const cryptoCoins = [
+        { id: 'bitcoin', name: 'Bitcoin', symbol: 'BTC' },
+        { id: 'ethereum', name: 'Ethereum', symbol: 'ETH' },
+        { id: 'ripple', name: 'XRP', symbol: 'XRP' },
+        { id: 'solana', name: 'Solana', symbol: 'SOL' }
+      ];
+      const cryptoLogos = new Map();
+      const currencyByCountry = {
+        'united-states': 'USD',
+        'united-kingdom': 'GBP',
+        canada: 'CAD',
+        jamaica: 'JMD',
+        'trinidad-tobago': 'TTD'
+      };
+      let selectedCrypto = null;
+      let estimatedCryptoAmount = null;
+      let quoteRequestId = 0;
+      let quoteTimer;
+      let logoRequestTimer;
+      let currentInsuranceStep = 0;
+
+      function showInsuranceStep(stepIndex, focusHeading = true) {
+        currentInsuranceStep = Math.max(0, Math.min(stepIndex, insuranceSteps.length - 1));
+        insuranceSteps.forEach((step, index) => {
+          step.hidden = index !== currentInsuranceStep;
+        });
+        insuranceStepText.textContent = `Step ${currentInsuranceStep + 1} of ${insuranceSteps.length}: ${insuranceStepNames[currentInsuranceStep]}`;
+        insuranceProgress.value = currentInsuranceStep + 1;
+        if (focusHeading) {
+          const heading = insuranceSteps[currentInsuranceStep].querySelector('h4');
+          heading.tabIndex = -1;
+          heading.focus();
+        }
+      }
+
+      function validateInsuranceStep() {
+        const fields = insuranceSteps[currentInsuranceStep].querySelectorAll('input:not([type="hidden"]), select, textarea');
+        for (const field of fields) {
+          if (!field.checkValidity()) {
+            field.reportValidity();
+            return false;
+          }
+        }
+        if (currentInsuranceStep === 2 && !selectedCrypto) {
+          cryptoCoinToggle.setAttribute('aria-expanded', 'true');
+          cryptoCoinList.hidden = false;
+          cryptoCoinStatus.textContent = 'Select BTC, ETH, XRP, or SOL to continue.';
+          cryptoCoinList.querySelector('[role="option"]')?.focus();
+          return false;
+        }
+        return true;
+      }
+
+      function updateSubdivisionField() {
+        const config = COUNTRY_SUBDIVISIONS[countrySelect.value];
+        subdivisionField.hidden = !config;
+        subdivisionLabel.textContent = config?.label || 'Region / subdivision';
+        subdivisionSelect.replaceChildren(
+          new Option(`Choose ${config?.label.toLowerCase() || 'subdivision'}`, ''),
+          ...(config?.locations || []).map((location) => new Option(location, location))
+        );
+        subdivisionSelect.required = Boolean(config);
+      }
+
+      function populateCompanies() {
+        const selectedCountry = countrySelect.value;
+        updateSubdivisionField();
+        insuranceCurrency.value = currencyByCountry[selectedCountry] || 'USD';
+        insuranceCurrencyLabel.textContent = insuranceCurrency.value;
+        companySelect.replaceChildren(new Option(selectedCountry ? 'Select insurance company' : 'Select country first', ''));
+        companySelect.disabled = !selectedCountry;
+
+        if (!selectedCountry || !insuranceCompaniesByCountry[selectedCountry]) {
+          companySummary.innerHTML = '<strong>Insurance provider</strong><span>Select a country to see the insurance company options for your region.</span>';
+          return;
+        }
+
+        insuranceCompaniesByCountry[selectedCountry].forEach((company) => {
+          const option = document.createElement('option');
+          option.value = company.name;
+          option.textContent = `${company.name} â€” ${company.coverage}`;
+          companySelect.appendChild(option);
+        });
+        updateCompanySummary();
+        scheduleCryptoQuote();
+      }
+
+      function updateCompanySummary() {
+        const selectedCountry = countrySelect.value;
+        const selectedCompany = companySelect.value;
+        const countryName = countrySelect.options[countrySelect.selectedIndex]?.text || 'Selected country';
+
+        if (!selectedCountry || !selectedCompany) {
+          companySummary.innerHTML = '<strong>Insurance provider</strong><span>Select a country to see the insurance company options for your region.</span>';
+          return;
+        }
+
+        const companies = insuranceCompaniesByCountry[selectedCountry] || [];
+        const companyDetails = companies.find((entry) => entry.name === selectedCompany);
+
+        if (!companyDetails) {
+          companySummary.innerHTML = '<strong>Insurance provider</strong><span>No provider information available for the selected option.</span>';
+          return;
+        }
+
+        companySummary.innerHTML = `
+          <strong>${companyDetails.name}</strong>
+          <span>${countryName}</span>
+          <div class="summary-meta">
+            <span>Coverage: ${companyDetails.coverage}</span>
+            <span>Region: ${companyDetails.region}</span>
+            <span>Subdivision: ${subdivisionSelect.value}</span>
+          </div>
+        `;
+      }
+
+      function renderCryptoCoins() {
+        cryptoCoinList.replaceChildren(...cryptoCoins.map((coin) => {
+          const button = document.createElement('button');
+          button.className = 'crypto-coin-option';
+          button.type = 'button';
+          button.setAttribute('role', 'option');
+          button.setAttribute('aria-selected', String(coin.id === selectedCrypto?.id));
+          button.dataset.coinId = coin.id;
+          const logoWrap = document.createElement('span');
+          logoWrap.className = 'crypto-coin-logo';
+          const fallback = document.createElement('span');
+          fallback.className = 'crypto-coin-fallback';
+          fallback.textContent = coin.symbol;
+          const imageUrl = cryptoLogos.get(coin.id);
+          if (imageUrl) {
+            const image = document.createElement('img');
+            image.src = imageUrl;
+            image.alt = '';
+            image.loading = 'lazy';
+            image.addEventListener('load', () => { fallback.hidden = true; });
+            image.onerror = () => { image.hidden = true; };
+            logoWrap.append(image);
+          }
+          logoWrap.append(fallback);
+          const name = document.createElement('span');
+          name.className = 'crypto-coin-name';
+          name.textContent = coin.name;
+          const symbol = document.createElement('span');
+          symbol.className = 'crypto-coin-symbol';
+          symbol.textContent = coin.symbol;
+          button.append(logoWrap, name, symbol);
+          button.addEventListener('click', () => {
+            selectedCrypto = coin;
+            cryptoCoinInput.value = coin.id;
+            cryptoCoinToggle.textContent = `${coin.name} (${coin.symbol})`;
+            cryptoCoinToggle.setAttribute('aria-expanded', 'false');
+            cryptoCoinList.hidden = true;
+            cryptoCoinStatus.textContent = `${coin.name} selected.`;
+            renderCryptoCoins();
+            scheduleCryptoQuote();
+          });
+          return button;
+        }));
+        window.clearTimeout(logoRequestTimer);
+        logoRequestTimer = window.setTimeout(loadCryptoLogos, 250);
+      }
+
+      async function loadCryptoLogos() {
+        const ids = cryptoCoins.filter((coin) => !cryptoLogos.has(coin.id)).map((coin) => coin.id);
+        if (!ids.length) return;
+        try {
+          const response = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(ids.join(','))}&per_page=100&page=1`);
+          if (!response.ok) return;
+          const markets = await response.json();
+          markets.forEach((coin) => {
+            if (coin.image) cryptoLogos.set(coin.id, coin.image);
+          });
+          cryptoCoinList.querySelectorAll('[data-coin-id]').forEach((button) => {
+            const imageUrl = cryptoLogos.get(button.dataset.coinId);
+            if (!imageUrl || button.querySelector('img')) return;
+            const image = document.createElement('img');
+            image.src = imageUrl;
+            image.alt = '';
+            image.loading = 'lazy';
+            image.onerror = () => { image.hidden = true; };
+            const logoWrap = button.querySelector('.crypto-coin-logo');
+            image.addEventListener('load', () => { logoWrap.querySelector('.crypto-coin-fallback').hidden = true; });
+            logoWrap.prepend(image);
+          });
+        } catch (error) {
+          console.warn('Could not load insurance crypto logos:', error);
+        }
+      }
+
+      async function updateCryptoQuote() {
+        const requestId = ++quoteRequestId;
+        const coin = selectedCrypto;
+        const premium = Number(premiumAmount.value);
+        const currency = insuranceCurrency.value;
+        estimatedCryptoAmount = null;
+        if (!coin || !Number.isFinite(premium) || premium <= 0) {
+          cryptoQuote.querySelector('span').textContent = 'Enter a premium and choose a coin to see an estimate.';
+          return;
+        }
+        cryptoQuote.querySelector('span').textContent = 'Calculating live estimate...';
+        try {
+          const [priceResponse, exchangeResponse] = await Promise.all([
+            fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(coin.id)}&vs_currencies=usd`),
+            currency === 'USD' ? Promise.resolve(null) : fetch('https://open.er-api.com/v6/latest/USD')
+          ]);
+          if (!priceResponse.ok || (exchangeResponse && !exchangeResponse.ok)) throw new Error('Live exchange rates are temporarily unavailable.');
+          const prices = await priceResponse.json();
+          const priceUsd = Number(prices[coin.id]?.usd);
+          const exchangeData = exchangeResponse ? await exchangeResponse.json() : null;
+          const fiatPerUsd = currency === 'USD' ? 1 : Number(exchangeData?.rates?.[currency]);
+          if (!Number.isFinite(priceUsd) || priceUsd <= 0 || !Number.isFinite(fiatPerUsd) || fiatPerUsd <= 0) {
+            throw new Error(`A live ${currency} quote is not available for this coin.`);
+          }
+          const estimate = (premium / fiatPerUsd) / priceUsd;
+          if (requestId !== quoteRequestId || selectedCrypto !== coin) return;
+          estimatedCryptoAmount = estimate;
+          const precision = estimate >= 1 ? 6 : 10;
+          cryptoQuote.querySelector('span').textContent = `${premium.toFixed(2)} ${currency} is approximately ${estimate.toLocaleString(undefined, { maximumFractionDigits: precision })} ${coin.symbol}. Estimate only; final amount may change.`;
+        } catch (error) {
+          if (requestId === quoteRequestId) cryptoQuote.querySelector('span').textContent = error.message;
+        }
+      }
+
+      function scheduleCryptoQuote() {
+        window.clearTimeout(quoteTimer);
+        quoteTimer = window.setTimeout(updateCryptoQuote, 350);
+      }
+
+      countrySelect.addEventListener('change', populateCompanies);
+      companySelect.addEventListener('change', updateCompanySummary);
+
+      premiumAmount.addEventListener('input', scheduleCryptoQuote);
+      cryptoCoinToggle.addEventListener('click', () => {
+        const expanded = cryptoCoinToggle.getAttribute('aria-expanded') === 'true';
+        cryptoCoinToggle.setAttribute('aria-expanded', String(!expanded));
+        cryptoCoinList.hidden = expanded;
+        if (!expanded) cryptoCoinList.querySelector('[role="option"]')?.focus();
+      });
+      insuranceForm.addEventListener('click', (event) => {
+        const nextButton = event.target.closest('[data-insurance-next]');
+        const backButton = event.target.closest('[data-insurance-back]');
+        if (nextButton && validateInsuranceStep()) showInsuranceStep(currentInsuranceStep + 1);
+        if (backButton) showInsuranceStep(currentInsuranceStep - 1);
+      });
+
+      insuranceForm.addEventListener('reset', () => {
+        window.setTimeout(() => {
+          selectedCrypto = null;
+          estimatedCryptoAmount = null;
+          subdivisionSelect.value = '';
+          subdivisionSelect.required = false;
+          subdivisionField.hidden = true;
+          insuranceCurrency.value = 'USD';
+          insuranceCurrencyLabel.textContent = 'USD';
+          companySelect.replaceChildren(new Option('Select country first', ''));
+          companySelect.disabled = true;
+          cryptoCoinInput.value = '';
+          cryptoCoinToggle.textContent = 'Choose a crypto coin';
+          cryptoCoinToggle.setAttribute('aria-expanded', 'false');
+          cryptoCoinList.hidden = true;
+          cryptoCoinStatus.textContent = 'Select BTC, ETH, XRP, or SOL.';
+          cryptoQuote.querySelector('span').textContent = 'Enter a premium and choose a coin to see an estimate.';
+          status.textContent = '';
+          showInsuranceStep(0, false);
+          updateCompanySummary();
+        }, 0);
+      });
+
+      insuranceForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (currentInsuranceStep !== insuranceSteps.length - 1 || !validateInsuranceStep()) return;
+        if (!selectedCrypto) {
+          cryptoCoinToggle.setAttribute('aria-expanded', 'true');
+          cryptoCoinList.hidden = false;
+          cryptoCoinStatus.textContent = 'Select BTC, ETH, XRP, or SOL to continue.';
+          cryptoCoinList.querySelector('[role="option"]')?.focus();
+          return;
+        }
+        const formData = new FormData(insuranceForm);
+        const premium = Number(formData.get('premiumAmount'));
+        const currency = insuranceCurrency.value;
+        const controls = [...insuranceForm.querySelectorAll('input, select, button')];
+        controls.forEach((control) => { control.disabled = true; });
+        await updateCryptoQuote();
+        if (!Number.isFinite(estimatedCryptoAmount) || estimatedCryptoAmount <= 0) {
+          status.textContent = 'A current crypto estimate is required before sending the review.';
+          controls.forEach((control) => { control.disabled = false; });
+          return;
+        }
+
+        const selectedCoin = selectedCrypto;
+        const cryptoAmount = estimatedCryptoAmount;
+        status.textContent = 'Sending insurance review...';
+        try {
+          const user = await authReady;
+          if (!user) throw new Error('Sign in before sending an insurance review.');
+          const idToken = await user.getIdToken();
+          const paymentReference = `INSURANCE-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+          const response = await fetch(`${window.MAKINGS_API_BASE_URL}/api/insurance-payment-email`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${idToken}`
+            },
+            body: JSON.stringify({
+              country: countrySelect.selectedOptions[0]?.text || '',
+              subdivision: subdivisionSelect.value,
+              company: companySelect.value,
+              currency,
+              paymentType: formData.get('paymentType'),
+              accountName: formData.get('accountName'),
+              policyNumber: formData.get('policyNumber'),
+              coverageType: formData.get('coverageType'),
+              billingPeriod: formData.get('billingPeriod'),
+              premiumAmount: premium,
+              cryptoCurrency: `${selectedCoin.name} (${selectedCoin.symbol})`,
+              cryptoCurrencyId: selectedCoin.id,
+              estimatedCryptoAmount: cryptoAmount,
+              paymentReference
+            })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Could not email the insurance review.');
+          const submittedAt = new Intl.DateTimeFormat(undefined, {
+            dateStyle: 'medium',
+            timeStyle: 'medium'
+          }).format(new Date(result.submittedAt || Date.now()));
+          status.textContent =
+            `Insurance review sent to billionairesxchange@gmail.com\n` +
+            `Submitted: ${submittedAt}\n` +
+            `Reference: ${result.paymentReference}\n` +
+            `Country: ${countrySelect.selectedOptions[0]?.text || ''}\n` +
+            `Region / subdivision: ${subdivisionSelect.value}\n` +
+            `Insurance company: ${companySelect.value}\n` +
+            `Name on the account: ${formData.get('accountName')}\n` +
+            `Policy number: ${formData.get('policyNumber')}\n` +
+            `Coverage: ${formData.get('coverageType')}\n` +
+            `Billing period: ${formData.get('billingPeriod')}\n` +
+            `Premium: ${currency} ${premium.toFixed(2)}\n` +
+            `Payment type: ${formData.get('paymentType') === 'bxc-card' ? 'BXC Card' : 'Wallet'}\n` +
+            `Crypto coin: ${selectedCoin.name} (${selectedCoin.symbol})\n` +
+            `Estimated crypto amount: ${cryptoAmount.toPrecision(8)} ${selectedCoin.symbol}\n\n` +
+            'Review request only. No insurance premium was paid and no cryptocurrency was transferred.';
+        } catch (error) {
+          status.textContent = error.message || 'Could not email the insurance review. Please try again.';
+        } finally {
+          controls.forEach((control) => { control.disabled = false; });
+        }
+      });
+
+      populateCompanies();
+      renderCryptoCoins();
+      showInsuranceStep(0, false);
+    </script>
+    <script src="site-header.js"></script>
+</body>
+</html>

@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BillionairesXchange | Crypto Account Trading & Investment</title>
+    <link rel="icon" type="image/png" href="BillionairesXchange-Logo.png" />
+    <meta
+      name="description"
+      content="BillionairesXchange is a Crypto trading and investment platform with secure onboarding, wallet protection, live markets, bot trading, custom coin creation, and a marketplace."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="market-logo.js"></script>
+  </head>
+  <body class="home-page">
+    <header class="topbar">
+      <div class="brand-wrap">
+         <img src="BillionairesXchange-Logo.png" alt="BillionairesXchange-Logo.png" width="100" />
+        <div>
+          <p class="brand-name">BillionairesXchange</p>
+          <small>Crypto Trading & Investment</small>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="trade.html">Trade</a>
+        <a href="shop.html">Shop</a>
+        <a href="bot-trading.html">Trading Bot</a>
+        <a href="treasury.html#wallet">Wallet</a>
+        <a href="create-coin.html">Create Coin</a>
+        <a href="about-support.html">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="verification.html#login">Login</a>
+        <a class="btn btn-primary" href="verification.html#signup">Sign Up</a>
+      </div>
+    </header>
+
+    <section class="home-coin-ticker" aria-label="Live crypto market caps">
+      <div class="home-coin-ticker-heading">
+        <strong>Live crypto market</strong>
+        <span id="homeCoinTickerStatus" role="status" aria-live="polite">Loading coin market data...</span>
+      </div>
+      <div class="home-coin-ticker-viewport">
+        <div class="home-coin-ticker-track" id="homeCoinTickerTrack"></div>
+      </div>
+    </section>
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <span class="eyebrow">Secure digital wealth economy</span>
+          <h1>Open your first offshore account and trade the world's top crypto, companies, and assets with confidence.</h1>
+          <p>
+            BillionairesXchange gives you a secure wallet, real-time market intelligence, automated bots,
+            custom coin publishing, and a marketplace for crypto goods and digital assets and keep your funds, crypto, safe within our vault.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="trade.html">Explore Markets</a>
+            <a class="btn btn-primary" id="billionairesWorldButton" href="billionaires-world.html">Billionaires World</a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <strong>$4.6T</strong>
+              <span>Global market cap</span>
+            </div>
+            <div>
+              <strong>1.8M</strong>
+              <span>Daily executions</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>Bot trading</span>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-card-promo" aria-label="Featured promotions">
+          <div class="hero-promo-slides" aria-live="off">
+            <section class="hero-promo-slide" data-hero-promo-slide aria-labelledby="heroCardPromoHeading">
+              <div class="hero-metal-cards" aria-hidden="true">
+                <span class="metal-card-preview metal-card-preview-silver">
+                  <span>BILLIONAIRES</span><span class="metal-card-chip"></span><strong>YOUR NAME</strong><small>SILVER</small>
+                </span>
+                <span class="metal-card-preview metal-card-preview-black">
+                  <span>BILLIONAIRES</span><span class="metal-card-chip"></span><strong>YOUR NAME</strong><small>BLACK</small>
+                </span>
+                <span class="metal-card-preview metal-card-preview-bronze">
+                  <span>BILLIONAIRES</span><span class="metal-card-chip"></span><strong>YOUR NAME</strong><small>BRONZE</small>
+                </span>
+              </div>
+              <span class="eyebrow">Made for your wallet</span>
+              <h2 id="heroCardPromoHeading">Meet the BillionairesXchange Metal Card</h2>
+              <p>Choose your look in Silver, Black, or Bronze and submit a card request.</p>
+              <a class="btn btn-primary" href="request-card.html">Request your card</a>
+            </section>
+            <section class="hero-promo-slide" data-hero-promo-slide aria-labelledby="heroShopPromoHeading" hidden>
+              <div class="hero-shop-categories" aria-hidden="true">
+                <span>Gadgets</span>
+                <span>Gaming</span>
+                <span>Bitcoin Miners</span>
+                <span>Grocery</span>
+                <span>Gift Cards</span>
+              </div>
+              <span class="eyebrow">Explore the marketplace</span>
+              <h2 id="heroShopPromoHeading">Find more in the BillionairesXchange Shop</h2>
+              <a class="btn btn-primary" href="shop.html">Explore the shop</a>
+            </section>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section-shell" aria-labelledby="homeMarketSectionHeading">
+        <div class="section-heading">
+          <span class="eyebrow">Explore global markets</span>
+          <h2 id="homeMarketSectionHeading">Explore Markets</h2>
+        </div>
+        <nav class="home-investment-banner" aria-label="Investment categories">
+          <span class="home-investment-banner-label">Browse by category</span>
+          <div class="home-investment-banner-buttons">
+            <button class="home-investment-category is-selected" type="button" data-home-market-category="Futures" aria-pressed="true">Futures</button>
+            <button class="home-investment-category" type="button" data-home-market-category="Stocks" aria-pressed="false">Stocks</button>
+            <button class="home-investment-category" type="button" data-home-market-category="Forex" aria-pressed="false">Forex</button>
+            <button class="home-investment-category" type="button" data-home-market-category="Indices" aria-pressed="false">Indices</button>
+            <button class="home-investment-category" type="button" data-home-market-category="Options" aria-pressed="false">Options</button>
+            <button class="home-investment-category" type="button" data-home-market-category="Economy" aria-pressed="false">Economy</button>
+            <button class="home-investment-category" type="button" data-home-market-category="Corporate Bonds" aria-pressed="false">Corporate Bonds</button>
+            <button class="home-investment-category" type="button" data-home-market-category="Government Bonds" aria-pressed="false">Government Bonds</button>
+            <button class="home-investment-category" type="button" data-home-market-category="ETFs" aria-pressed="false">ETFs</button>
+          </div>
+        </nav>
+        <section class="home-market-explorer" id="homeMarketExplorer" aria-labelledby="homeMarketExplorerTitle">
+          <div class="home-market-explorer-heading">
+            <div>
+              <span class="eyebrow">Market explorer</span>
+              <h3 id="homeMarketExplorerTitle">Futures markets</h3>
+              <p id="homeMarketExplorerDescription">Select a market to view its chart preview.</p>
+            </div>
+          </div>
+          <div class="home-market-options" id="homeMarketOptions" role="group" aria-label="Available markets"></div>
+          <div class="home-market-chart-preview" id="homeMarketChartPreview" hidden>
+            <canvas id="homeMarketChart" aria-label="Illustrative chart preview for the selected market"></canvas>
+            <a class="home-market-chart-hit-area" id="homeMarketChartLink" href="investment-futures.html" aria-label="Open selected market in the Investment Center">
+              <span class="home-market-chart-cta">Open this market in the Investment Center</span>
+            </a>
+          </div>
+          <p class="home-market-chart-note" id="homeMarketChartNote" role="status">Charts are illustrative previews, not live market data or investment recommendations. Options charts show the underlying asset.</p>
+        </section>
+      </section>
+
+      <section class="section-shell" aria-labelledby="top-investments-heading">
+        <div class="section-heading">
+          <span class="eyebrow">Investment Center companies</span>
+          <h2 id="top-investments-heading">Companies Available for Investment</h2>
+        </div>
+        <div class="home-company-slider" role="group" aria-label="Browse companies available for investment">
+          <button class="favorite-slide-btn" id="homeCompanyPrevBtn" type="button" aria-label="Show previous companies" aria-controls="homeCompanyGrid">&#8592;</button>
+          <div class="home-company-grid" id="homeCompanyGrid" role="list" aria-label="Companies available for investment"></div>
+          <button class="favorite-slide-btn" id="homeCompanyNextBtn" type="button" aria-label="Show next companies" aria-controls="homeCompanyGrid">&#8594;</button>
+        </div>
+      </section>
+
+      <section class="section-shell home-coin-market" aria-labelledby="homeCoinMarketHeading">
+        <div class="section-heading">
+          <span class="eyebrow">Live crypto market</span>
+          <h2 id="homeCoinMarketHeading">All Coins</h2>
+        </div>
+        <form class="home-coin-market-toolbar" id="homeCoinSearchForm" role="search">
+          <label class="home-coin-search">
+            <span class="visually-hidden">Search all coins</span>
+            <input id="homeCoinSearchInput" type="search" placeholder="Search by coin name or symbol" autocomplete="off" />
+          </label>
+          <p id="homeCoinMarketStatus" role="status" aria-live="polite">Loading coin market data...</p>
+        </form>
+        <div class="home-coin-market-table-wrap">
+          <table class="home-coin-market-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Coin</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">Market cap</th>
+                <th scope="col">Market dominance / contract</th>
+              </tr>
+            </thead>
+            <tbody id="homeCoinMarketBody">
+              <tr><td colspan="5" class="home-coin-market-message">Loading market data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Â© 2024 BillionairesXchange | Crypto, investment, and secure digital trading.</p>
+    </footer>
+
+    <div id="toast" class="toast" aria-live="polite">To Our Kings & Queen In The Making Welcome.</div>
+
+    <script>
+      (() => {
+        const companyGrid = document.getElementById('homeCompanyGrid');
+        const featuredCompanies = [
+          {
+            name: 'Caribbean Renewables Ltd',
+            country: 'Jamaica',
+            description: 'A renewable energy company focused on clean power projects across the Caribbean.',
+            investorPurpose: 'Seeking investment to support renewable energy development.'
+          },
+          {
+            name: 'Harbor Technology Group',
+            country: 'Jamaica',
+            description: 'A technology business focused on digital services and software solutions.',
+            investorPurpose: 'Seeking investment to expand technology products and services.'
+          },
+          {
+            name: 'Island Foods Co.',
+            country: 'Jamaica',
+            description: 'A food business serving local and regional customers.',
+            investorPurpose: 'Seeking investment to grow production and distribution.'
+          },
+          {
+            name: 'Walmart',
+            country: 'America',
+            description: 'A retail company serving customers through stores and online channels.',
+            investorPurpose: 'Company profile available for review in the demo Investment Center.'
+          },
+          {
+            name: 'Amazon',
+            country: 'America',
+            description: 'An e-commerce and technology company offering online retail and cloud services.',
+            investorPurpose: 'Company profile available for review in the demo Investment Center.'
+          }
+        ];
+
+        const makeText = (tagName, className, text) => {
+          const element = document.createElement(tagName);
+          if (className) element.className = className;
+          element.textContent = text;
+          return element;
+        };
+
+        let registeredCompanies = [];
+        try {
+          const saved = JSON.parse(localStorage.getItem('makingsRegisteredCompanies') || '[]');
+          if (!Array.isArray(saved)) throw new Error('Saved company list is not valid.');
+          registeredCompanies = saved.filter((company) => company && typeof company.name === 'string' && company.name.trim());
+        } catch (error) {
+          console.error('Unable to load registered company profiles:', error);
+        }
+
+        const seen = new Set();
+        const companies = [...featuredCompanies, ...registeredCompanies].filter((company) => {
+          const name = company.name.trim();
+          const key = name.toLocaleLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+
+        companies.forEach((company) => {
+          const name = company.name.trim();
+          const country = company.country || company.listingCountry || 'Country not provided';
+          const card = document.createElement('article');
+          card.className = 'home-company-card card-glass';
+          card.setAttribute('role', 'listitem');
+
+          const identity = document.createElement('button');
+          identity.className = 'home-company-trigger';
+          identity.type = 'button';
+          identity.setAttribute('aria-expanded', 'false');
+          identity.setAttribute('aria-label', `Show ${name} details`);
+          const logo = document.createElement('span');
+          logo.className = 'home-company-icon';
+          logo.setAttribute('aria-hidden', 'true');
+          if (typeof company.logo === 'string' && /^data:image\/png;base64,/i.test(company.logo)) {
+            const image = document.createElement('img');
+            image.src = company.logo;
+            image.alt = '';
+            logo.appendChild(image);
+          } else {
+            logo.textContent = name.split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase();
+          }
+
+          const identityText = document.createElement('div');
+          identityText.append(makeText('h3', '', name), makeText('p', 'home-company-country', country));
+          identity.append(logo, identityText);
+
+          const details = document.createElement('dl');
+          details.className = 'home-company-details';
+          details.hidden = true;
+          const detailRows = [
+            ['Business type', company.type || 'Company'],
+            ['Country', country],
+            ['About', company.description || 'Open the Investment Center to review this company profile.'],
+            ['Investment purpose', company.investorPurpose || 'View the company profile and investment details.']
+          ];
+          detailRows.forEach(([label, value]) => {
+            const row = document.createElement('div');
+            row.append(makeText('dt', '', label), makeText('dd', '', value));
+            details.appendChild(row);
+          });
+
+          const investmentLink = document.createElement('a');
+          investmentLink.className = 'btn btn-secondary home-company-link';
+          investmentLink.href = `investment.html?company=${encodeURIComponent(name)}`;
+          investmentLink.textContent = 'View in Company Investment Center';
+          investmentLink.hidden = true;
+          identity.addEventListener('click', () => {
+            const isExpanded = identity.getAttribute('aria-expanded') === 'true';
+            identity.setAttribute('aria-expanded', String(!isExpanded));
+            identity.setAttribute('aria-label', `${isExpanded ? 'Show' : 'Hide'} ${name} details`);
+            details.hidden = isExpanded;
+            investmentLink.hidden = isExpanded;
+          });
+
+          card.append(identity, details, investmentLink);
+          companyGrid.appendChild(card);
+        });
+
+        [
+          [document.getElementById('homeCompanyPrevBtn'), -1],
+          [document.getElementById('homeCompanyNextBtn'), 1]
+        ].forEach(([button, direction]) => {
+          button.addEventListener('click', () => {
+            const firstCard = companyGrid.querySelector('.home-company-card');
+            if (!firstCard) return;
+            const gap = Number.parseFloat(getComputedStyle(companyGrid).columnGap) || 16;
+            companyGrid.scrollBy({
+              left: direction * (firstCard.getBoundingClientRect().width + gap),
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+            });
+          });
+        });
+
+      })();
+    </script>
+    <script>
+      (() => {
+        const categoryButtons = [...document.querySelectorAll('[data-home-market-category]')];
+        const explorer = document.getElementById('homeMarketExplorer');
+        const explorerTitle = document.getElementById('homeMarketExplorerTitle');
+        const explorerDescription = document.getElementById('homeMarketExplorerDescription');
+        const marketOptions = document.getElementById('homeMarketOptions');
+        const chartPreview = document.getElementById('homeMarketChartPreview');
+        const chartLink = document.getElementById('homeMarketChartLink');
+        const chart = document.getElementById('homeMarketChart');
+        const chartNote = document.getElementById('homeMarketChartNote');
+        const marketsByCategory = {
+          Futures: [
+            { name: 'USOIL', symbol: 'TVC:USOIL' },
+            { name: 'Gold', symbol: 'COMEX:GC1!' },
+            { name: 'Silver', symbol: 'COMEX:SI1!' }
+          ],
+          Stocks: [
+            { name: 'Apple', symbol: 'NASDAQ:AAPL', displaySymbol: 'AAPL' },
+            { name: 'Tesla', symbol: 'NASDAQ:TSLA', displaySymbol: 'TSLA' },
+            { name: 'Netflix', symbol: 'NASDAQ:NFLX', displaySymbol: 'NFLX' }
+          ],
+          Forex: [
+            { name: 'EURUSD', symbol: 'FX:EURUSD', displaySymbol: 'EURUSD' },
+            { name: 'GBPUSD', symbol: 'FX:GBPUSD', displaySymbol: 'GBPUSD' },
+            { name: 'USDJPY', symbol: 'FX:USDJPY', displaySymbol: 'USDJPY' }
+          ],
+          Indices: [
+            { name: 'NDQ', symbol: 'NASDAQ:NDX', displaySymbol: 'NDQ' },
+            { name: 'DJI', symbol: 'DJ:DJI', displaySymbol: 'DJI' },
+            { name: 'VIX', symbol: 'CBOE:VIX', displaySymbol: 'VIX' },
+            { name: 'DXY', symbol: 'TVC:DXY', displaySymbol: 'DXY' }
+          ],
+          Options: [
+            { name: 'SPY (underlying)', symbol: 'AMEX:SPY' },
+            { name: 'QQQ (underlying)', symbol: 'NASDAQ:QQQ' },
+            { name: 'Apple (underlying)', symbol: 'NASDAQ:AAPL' },
+            { name: 'NVIDIA (underlying)', symbol: 'NASDAQ:NVDA' },
+            { name: 'Tesla (underlying)', symbol: 'NASDAQ:TSLA' },
+            { name: 'Microsoft (underlying)', symbol: 'NASDAQ:MSFT' }
+          ],
+          Economy: [
+            { name: 'United States GDP', symbol: 'ECONOMICS:USGDP' },
+            { name: 'United States CPI', symbol: 'ECONOMICS:USCPI' },
+            { name: 'United States unemployment rate', symbol: 'ECONOMICS:USUR' },
+            { name: 'United States interest rate', symbol: 'ECONOMICS:USINTR' },
+            { name: 'United States nonfarm payrolls', symbol: 'ECONOMICS:USNFP' },
+            { name: 'United States manufacturing PMI', symbol: 'ECONOMICS:USPMI' }
+          ],
+          'Corporate Bonds': [
+            { name: 'Investment-grade bonds (LQD)', symbol: 'AMEX:LQD' },
+            { name: 'High-yield bonds (HYG)', symbol: 'AMEX:HYG' },
+            { name: 'Short-term corporate bonds (VCSH)', symbol: 'NASDAQ:VCSH' },
+            { name: 'Intermediate corporate bonds (VCIT)', symbol: 'NASDAQ:VCIT' },
+            { name: 'High-yield bonds (JNK)', symbol: 'AMEX:JNK' },
+            { name: 'Broad high-yield bonds (USHY)', symbol: 'NASDAQ:USHY' }
+          ],
+          'Government Bonds': [
+            { name: 'United States 2-year yield', symbol: 'TVC:US02Y' },
+            { name: 'United States 5-year yield', symbol: 'TVC:US05Y' },
+            { name: 'United States 10-year yield', symbol: 'TVC:US10Y' },
+            { name: 'United States 30-year yield', symbol: 'TVC:US30Y' },
+            { name: 'United Kingdom 10-year yield', symbol: 'TVC:GB10Y' },
+            { name: 'Germany 10-year yield', symbol: 'TVC:DE10Y' },
+            { name: 'Japan 10-year yield', symbol: 'TVC:JP10Y' }
+          ],
+          ETFs: [
+            { name: 'S&P 500 ETF (SPY)', symbol: 'AMEX:SPY' },
+            { name: 'Nasdaq 100 ETF (QQQ)', symbol: 'NASDAQ:QQQ' },
+            { name: 'Total stock market ETF (VTI)', symbol: 'AMEX:VTI' },
+            { name: 'Russell 2000 ETF (IWM)', symbol: 'AMEX:IWM' },
+            { name: 'Gold ETF (GLD)', symbol: 'AMEX:GLD' },
+            { name: '20+ year Treasury ETF (TLT)', symbol: 'NASDAQ:TLT' },
+            { name: 'Emerging markets ETF (EEM)', symbol: 'AMEX:EEM' },
+            { name: 'E-mini S&P 500', symbol: 'CME_MINI:ES1!' },
+            { name: 'E-mini Nasdaq-100', symbol: 'CME_MINI:NQ1!' },
+            { name: 'E-mini Dow Jones', symbol: 'CBOT_MINI:YM1!' },
+            { name: 'Bitcoin Futures', symbol: 'CME:BTC1!' },
+            { name: '10-Year Treasury Note', symbol: 'CBOT:ZN1!' }
+          ]
+        };
+        let selectedCategory = '';
+        let selectedMarket = null;
+
+        const drawMarketChart = (market) => {
+          const bounds = chart.getBoundingClientRect();
+          if (!bounds.width || !bounds.height) return;
+          const ratio = window.devicePixelRatio || 1;
+          const width = bounds.width;
+          const height = bounds.height;
+          chart.width = width * ratio;
+          chart.height = height * ratio;
+          const context = chart.getContext('2d');
+          context.setTransform(ratio, 0, 0, ratio, 0, 0);
+          context.clearRect(0, 0, width, height);
+          context.fillStyle = '#0c0c0c';
+          context.fillRect(0, 0, width, height);
+
+          const padding = { top: 24, right: 72, bottom: 34, left: 16 };
+          const min = 94;
+          const max = 106;
+          const plotWidth = width - padding.left - padding.right;
+          const plotHeight = height - padding.top - padding.bottom;
+          const y = (value) => padding.top + ((max - value) / (max - min)) * plotHeight;
+          context.font = '11px Inter, sans-serif';
+          context.lineWidth = 1;
+          context.strokeStyle = 'rgba(245, 245, 245, .12)';
+          context.fillStyle = '#9b927a';
+          for (let row = 0; row <= 4; row += 1) {
+            const value = max - row * 3;
+            const lineY = y(value);
+            context.beginPath();
+            context.moveTo(padding.left, lineY);
+            context.lineTo(width - padding.right, lineY);
+            context.stroke();
+            context.fillText(value.toFixed(0), width - padding.right + 10, lineY + 4);
+          }
+          for (let column = 0; column <= 6; column += 1) {
+            const lineX = padding.left + (plotWidth * column) / 6;
+            context.beginPath();
+            context.moveTo(lineX, padding.top);
+            context.lineTo(lineX, height - padding.bottom);
+            context.stroke();
+          }
+
+          let seed = 0;
+          for (const character of market.symbol) seed = (seed * 31 + character.charCodeAt(0)) >>> 0;
+          const random = () => {
+            seed = (seed * 1664525 + 1013904223) >>> 0;
+            return seed / 4294967296;
+          };
+          const candleCount = 48;
+          const step = plotWidth / candleCount;
+          let previous = 100;
+          for (let index = 0; index < candleCount; index += 1) {
+            const open = previous;
+            const close = Math.max(94.5, Math.min(105.5, open + (random() - 0.49) * 1.7));
+            const high = Math.min(106, Math.max(open, close) + random() * 0.7);
+            const low = Math.max(94, Math.min(open, close) - random() * 0.7);
+            const x = padding.left + step * (index + 0.5);
+            const color = close >= open ? '#31d598' : '#ff6b7a';
+            context.strokeStyle = color;
+            context.fillStyle = color;
+            context.beginPath();
+            context.moveTo(x, y(high));
+            context.lineTo(x, y(low));
+            context.stroke();
+            const candleHeight = Math.max(2, Math.abs(y(open) - y(close)));
+            context.fillRect(x - Math.max(2, step * 0.32), Math.min(y(open), y(close)), Math.max(3, step * 0.64), candleHeight);
+            previous = close;
+          }
+          context.fillStyle = '#9b927a';
+          context.fillText('Illustrative index (100 base)', padding.left, 14);
+          context.fillText('Sample history', padding.left, height - 10);
+        };
+
+        const showMarket = (market) => {
+          selectedMarket = market;
+          marketOptions.querySelectorAll('.home-market-option').forEach((button) => {
+            const isSelected = button.dataset.marketSymbol === market.symbol;
+            button.classList.toggle('is-selected', isSelected);
+            button.setAttribute('aria-pressed', String(isSelected));
+          });
+          chartPreview.hidden = false;
+          const pageSlug = selectedCategory.toLocaleLowerCase().replace(/\s+/g, '-');
+          chartLink.href = `investment-${pageSlug}.html?market=${encodeURIComponent(market.symbol)}&marketName=${encodeURIComponent(market.name)}#investmentDemoPage`;
+          chartLink.setAttribute('aria-label', `Open ${market.name} in the Investment Center`);
+          chartNote.textContent = `Illustrative preview for ${market.name} (${market.symbol}); live market data is not connected. Select the chart to continue to the Investment Center.`;
+          drawMarketChart(market);
+        };
+
+        const selectCategory = (button, shouldScroll = true) => {
+            selectedCategory = button.dataset.homeMarketCategory;
+            const markets = marketsByCategory[selectedCategory] || [];
+            categoryButtons.forEach((item) => {
+              item.classList.toggle('is-selected', item === button);
+              item.setAttribute('aria-pressed', String(item === button));
+            });
+            explorer.hidden = false;
+            explorerTitle.textContent = `${selectedCategory} markets`;
+            explorerDescription.textContent = selectedCategory === 'Options'
+              ? 'Select an underlying market. Options contract quotes are not shown in this chart preview.'
+              : 'Select a market to view its chart preview.';
+            marketOptions.replaceChildren();
+            chartPreview.hidden = true;
+            selectedMarket = null;
+            markets.forEach((market) => {
+              const option = document.createElement('button');
+              option.type = 'button';
+              option.className = 'home-market-option';
+              option.dataset.marketSymbol = market.symbol;
+              const marketTicker = market.displaySymbol || market.symbol;
+              option.setAttribute('aria-label', `${market.name} (${marketTicker})`);
+              option.setAttribute('aria-pressed', 'false');
+              const icon = document.createElement('img');
+              icon.className = 'home-market-option-icon';
+              icon.src = window.createMarketLogoSrc(market.symbol, selectedCategory);
+              icon.alt = '';
+              icon.setAttribute('aria-hidden', 'true');
+              icon.addEventListener('error', () => {
+                icon.src = window.createMarketLogoFallbackSrc(market.symbol, selectedCategory);
+              }, { once: true });
+              const name = document.createElement('span');
+              name.className = 'home-market-option-name';
+              name.textContent = market.name;
+              const symbol = document.createElement('span');
+              symbol.className = 'home-market-option-symbol';
+              symbol.textContent = marketTicker;
+              option.append(icon, name, symbol);
+              option.addEventListener('click', () => showMarket(market));
+              marketOptions.appendChild(option);
+            });
+            if (shouldScroll) explorer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+
+        categoryButtons.forEach((button) => {
+          const icon = document.createElement('img');
+          icon.className = 'home-investment-category-icon';
+          icon.src = window.createMarketLogoSrc(button.dataset.homeMarketCategory, button.dataset.homeMarketCategory);
+          icon.alt = '';
+          icon.setAttribute('aria-hidden', 'true');
+          button.prepend(icon);
+          button.addEventListener('click', () => {
+            selectCategory(button);
+          });
+        });
+
+        const initialCategory = categoryButtons.find((button) => button.dataset.homeMarketCategory === 'Futures');
+        if (initialCategory) {
+          selectCategory(initialCategory, false);
+          const initialMarket = marketsByCategory.Futures[0];
+          if (initialMarket) showMarket(initialMarket);
+        }
+
+        window.addEventListener('resize', () => {
+          if (selectedMarket && !chartPreview.hidden) drawMarketChart(selectedMarket);
+        });
+      })();
+    </script>
+    <script>
+      (() => {
+        const marketBody = document.getElementById('homeCoinMarketBody');
+        const marketStatus = document.getElementById('homeCoinMarketStatus');
+        const searchForm = document.getElementById('homeCoinSearchForm');
+        const searchInput = document.getElementById('homeCoinSearchInput');
+        const pageSize = 250;
+        let totalMarketCapUsd = 0;
+        let isLoading = false;
+        let marketCoins = [];
+        let searchMatchCoins = [];
+
+        const formatPrice = (value) => {
+          if (!Number.isFinite(Number(value))) return 'â€”';
+          return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'USD',
+            maximumFractionDigits: Number(value) < 1 ? 8 : 2
+          }).format(Number(value));
+        };
+        const formatMarketCap = (value) => Number.isFinite(Number(value))
+          ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 }).format(Number(value))
+          : 'â€”';
+
+        function createCell(text, className) {
+          const cell = document.createElement('td');
+          cell.textContent = text;
+          if (className) cell.className = className;
+          return cell;
+        }
+
+        function renderCoins(coins, startRank) {
+          const rows = coins.map((coin, index) => {
+            const row = document.createElement('tr');
+            row.className = 'home-coin-row';
+            row.appendChild(createCell(String(Number(coin.market_cap_rank) || startRank + index), 'home-coin-rank'));
+
+            const identityCell = document.createElement('td');
+            const selectCoin = document.createElement('button');
+            selectCoin.className = 'home-coin-select';
+            selectCoin.type = 'button';
+            selectCoin.dataset.coinSymbol = String(coin.symbol || '').toUpperCase();
+            selectCoin.dataset.coinId = String(coin.id || '');
+            selectCoin.setAttribute('aria-label', `Trade ${coin.name || coin.symbol} (${String(coin.symbol || '').toUpperCase()})`);
+            const identity = document.createElement('div');
+            identity.className = 'home-coin-identity';
+            if (typeof coin.image === 'string' && /^https:\/\//i.test(coin.image)) {
+              const image = document.createElement('img');
+              image.src = coin.image;
+              image.alt = '';
+              image.loading = 'lazy';
+              image.addEventListener('error', () => image.remove(), { once: true });
+              identity.appendChild(image);
+            } else {
+              const icon = document.createElement('span');
+              icon.className = 'home-coin-fallback-icon';
+              icon.textContent = String(coin.symbol || '?').slice(0, 4).toUpperCase();
+              identity.appendChild(icon);
+            }
+            const labels = document.createElement('span');
+            labels.className = 'home-coin-labels';
+            const name = document.createElement('strong');
+            name.textContent = coin.name || 'Unknown coin';
+            const symbol = document.createElement('small');
+            symbol.textContent = String(coin.symbol || '').toUpperCase();
+            labels.append(name, symbol);
+            identity.appendChild(labels);
+            selectCoin.appendChild(identity);
+            identityCell.appendChild(selectCoin);
+            row.appendChild(identityCell);
+
+            row.append(
+              createCell(formatPrice(coin.current_price), 'home-coin-numeric'),
+              createCell(formatMarketCap(coin.market_cap), 'home-coin-numeric'),
+              createCell(
+                Number.isFinite(Number(coin.market_cap)) && totalMarketCapUsd > 0
+                  ? `${(Number(coin.market_cap) / totalMarketCapUsd * 100).toFixed(4)}%`
+                  : 'â€”',
+                'home-coin-numeric'
+              )
+            );
+            return row;
+          });
+          marketBody.append(...rows);
+        }
+
+        function renderTrackedCoins(query = '') {
+          let trackedCoins;
+          try {
+            const savedCoins = JSON.parse(localStorage.getItem('customCoins') || '[]');
+            trackedCoins = Array.isArray(savedCoins) ? savedCoins.filter((coin) => (
+              coin && coin.contractAddress && coin.name && /^[A-Z0-9]{2,8}$/.test(String(coin.symbol || '').toUpperCase())
+            )) : [];
+          } catch (error) {
+            console.error('Unable to read locally tracked token contracts:', error);
+            trackedCoins = [];
+          }
+
+          const normalizedQuery = query.trim().toLowerCase();
+          trackedCoins
+            .filter((coin) => !normalizedQuery
+              || String(coin.name).toLowerCase().includes(normalizedQuery)
+              || String(coin.symbol).toLowerCase().includes(normalizedQuery)
+              || String(coin.network || '').toLowerCase().includes(normalizedQuery)
+              || String(coin.contractAddress).toLowerCase().includes(normalizedQuery))
+            .slice()
+            .reverse()
+            .forEach((coin) => {
+              const row = document.createElement('tr');
+              row.className = 'home-coin-row home-coin-row-tracked';
+              row.appendChild(createCell('â€”', 'home-coin-rank'));
+
+              const identityCell = document.createElement('td');
+              const selectCoin = document.createElement('button');
+              selectCoin.className = 'home-coin-select';
+              selectCoin.type = 'button';
+              selectCoin.dataset.coinSymbol = String(coin.symbol).toUpperCase();
+              selectCoin.setAttribute('aria-label', `Open ${coin.name} (${String(coin.symbol).toUpperCase()}) demo chart`);
+              const identity = document.createElement('div');
+              identity.className = 'home-coin-identity';
+              if (typeof coin.logo === 'string' && /^data:image\/(?:png|webp|jpeg|gif);base64,/i.test(coin.logo)) {
+                const image = document.createElement('img');
+                image.src = coin.logo;
+                image.alt = '';
+                image.loading = 'lazy';
+                identity.appendChild(image);
+              } else {
+                const icon = document.createElement('span');
+                icon.className = 'home-coin-fallback-icon';
+                icon.textContent = String(coin.symbol).slice(0, 4).toUpperCase();
+                identity.appendChild(icon);
+              }
+              const labels = document.createElement('span');
+              labels.className = 'home-coin-labels';
+              const name = document.createElement('strong');
+              name.textContent = coin.name;
+              const symbol = document.createElement('small');
+              symbol.textContent = `${String(coin.symbol).toUpperCase()} · ${coin.network || 'EVM network'}`;
+              labels.append(name, symbol);
+              identity.appendChild(labels);
+              selectCoin.appendChild(identity);
+              identityCell.appendChild(selectCoin);
+              row.appendChild(identityCell);
+              row.append(
+                createCell('â€”', 'home-coin-numeric'),
+                createCell('â€”', 'home-coin-numeric')
+              );
+
+              const explorerByChainId = {
+                1: 'https://etherscan.io',
+                56: 'https://bscscan.com',
+                137: 'https://polygonscan.com'
+              };
+              const explorerUrl = explorerByChainId[Number(coin.chainId)] || 'https://etherscan.io';
+              const link = document.createElement('a');
+              link.href = `${explorerUrl}/address/${encodeURIComponent(coin.contractAddress)}`;
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              link.textContent = 'View contract';
+              link.setAttribute('aria-label', `View ${coin.name} contract on ${coin.network || 'the network'} explorer`);
+              const contractCell = document.createElement('td');
+              contractCell.appendChild(link);
+              row.appendChild(contractCell);
+              marketBody.appendChild(row);
+            });
+        }
+
+        async function loadMarket({ silent = false } = {}) {
+          if (isLoading) return;
+          isLoading = true;
+          if (!silent) {
+            marketBody.replaceChildren();
+            marketStatus.textContent = 'Loading coin market data...';
+            marketStatus.hidden = false;
+          }
+
+          try {
+            if (!silent) {
+              const globalResponse = await fetch('https://api.coingecko.com/api/v3/global');
+              if (!globalResponse.ok) throw new Error(`Global market data request failed (${globalResponse.status}).`);
+              const globalData = await globalResponse.json();
+              totalMarketCapUsd = Number(globalData.data?.total_market_cap?.usd);
+              if (!Number.isFinite(totalMarketCapUsd) || totalMarketCapUsd <= 0) {
+                throw new Error('Global crypto market capitalization is unavailable.');
+              }
+            }
+
+            const response = await fetch(
+              `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=${pageSize}&page=1&sparkline=false`
+            );
+            if (!response.ok) throw new Error(`Coin market request failed (${response.status}).`);
+            const coins = await response.json();
+            if (!Array.isArray(coins)) throw new Error('Coin market response was invalid.');
+            marketCoins = coins;
+
+            applyMarketFilter(searchInput.value, { silent });
+          } catch (error) {
+            console.error('Unable to load the home coin market:', error);
+            if (silent) return;
+            marketStatus.hidden = false;
+            if (marketBody.rows.length === 0) renderTrackedCoins();
+            marketStatus.textContent = marketBody.rows.length
+              ? `${error.message}`
+              : `${error.message} Please try again later.`;
+            if (marketBody.rows.length === 0) {
+              marketBody.replaceChildren();
+              const row = document.createElement('tr');
+              const cell = createCell('Coin market data could not be loaded. Please try again later.', 'home-coin-market-message');
+              cell.colSpan = 5;
+              row.appendChild(cell);
+              marketBody.appendChild(row);
+            }
+          } finally {
+            isLoading = false;
+          }
+        }
+
+        function applyMarketFilter(query, { silent = false } = {}) {
+          const normalizedQuery = query.trim();
+          marketBody.replaceChildren();
+
+          if (!normalizedQuery) {
+            searchMatchCoins = [];
+            renderCoins(marketCoins, 1);
+            renderTrackedCoins();
+            marketStatus.textContent = marketCoins.length ? '' : 'No market-listed coins were returned.';
+            marketStatus.hidden = marketCoins.length > 0;
+            return;
+          }
+
+          const normalized = normalizedQuery.toLowerCase();
+          const localMatches = marketCoins.filter((coin) =>
+            String(coin.name || '').toLowerCase().includes(normalized)
+            || String(coin.symbol || '').toLowerCase().includes(normalized)
+            || String(coin.id || '').toLowerCase().includes(normalized)
+          );
+          const remoteMatches = searchMatchCoins.filter((coin) =>
+            String(coin.name || '').toLowerCase().includes(normalized)
+            || String(coin.symbol || '').toLowerCase().includes(normalized)
+            || String(coin.id || '').toLowerCase().includes(normalized)
+          );
+          const matches = [...localMatches, ...remoteMatches];
+          const uniqueMatches = [...new Map(matches.map((coin) => [coin.id || coin.symbol, coin]).filter(([key]) => key)).values()];
+
+          renderCoins(uniqueMatches, 1);
+          renderTrackedCoins(normalizedQuery);
+          const hasTrackedMatches = marketBody.rows.length > uniqueMatches.length;
+          if (!silent) {
+            marketStatus.textContent = marketBody.rows.length
+              ? `Found ${marketBody.rows.length} matching market coins and tracked contracts.`
+              : `No coins found for "${normalizedQuery}".`;
+            marketStatus.hidden = marketBody.rows.length > 0;
+          }
+        }
+
+        async function searchCoins(query) {
+          const normalizedQuery = query.trim();
+          applyMarketFilter(normalizedQuery);
+          if (!normalizedQuery) {
+            await loadMarket();
+            return;
+          }
+          if (isLoading) return;
+
+          isLoading = true;
+          marketBody.replaceChildren();
+          marketStatus.textContent = `Searching coins for "${normalizedQuery}"...`;
+          marketStatus.hidden = false;
+          try {
+            const searchResponse = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(normalizedQuery)}`);
+            if (!searchResponse.ok) throw new Error(`Coin search failed (${searchResponse.status}).`);
+            const searchData = await searchResponse.json();
+            const matches = Array.isArray(searchData.coins) ? searchData.coins.slice(0, 25) : [];
+            const ids = matches.map((coin) => coin.id).filter(Boolean);
+            if (!ids.length) {
+              renderTrackedCoins(normalizedQuery);
+              marketStatus.textContent = marketBody.rows.length
+                ? `Showing locally tracked token contracts matching "${normalizedQuery}". Live quotes are unavailable.`
+                : `No coins found for "${normalizedQuery}".`;
+              if (!marketBody.rows.length) {
+                const row = document.createElement('tr');
+                const cell = createCell('No matching coins were found. Try another name or symbol.', 'home-coin-market-message');
+                cell.colSpan = 5;
+                row.appendChild(cell);
+                marketBody.appendChild(row);
+              }
+              return;
+            }
+
+            const marketResponse = await fetch(
+              `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(ids.join(','))}&order=market_cap_desc&per_page=100&page=1&sparkline=false`
+            );
+            if (!marketResponse.ok) throw new Error(`Coin price lookup failed (${marketResponse.status}).`);
+            const coins = await marketResponse.json();
+            if (!Array.isArray(coins)) throw new Error('Coin market response was invalid.');
+            searchMatchCoins = coins;
+            applyMarketFilter(normalizedQuery);
+            marketStatus.textContent = marketBody.rows.length
+              ? `Found ${marketBody.rows.length} matching market coins and tracked contracts. Select a coin to open its chart.`
+              : `No market prices found for "${normalizedQuery}".`;
+          } catch (error) {
+            console.error('Unable to search the home coin market:', error);
+            renderTrackedCoins(normalizedQuery);
+            marketStatus.textContent = marketBody.rows.length
+              ? `${error.message} Matching tracked contracts are shown; live search is unavailable.`
+              : `${error.message} Please try again.`;
+            if (!marketBody.rows.length) {
+              const row = document.createElement('tr');
+              const cell = createCell('Search could not be completed. Check your connection and try again.', 'home-coin-market-message');
+              cell.colSpan = 5;
+              row.appendChild(cell);
+              marketBody.appendChild(row);
+            }
+          } finally {
+            isLoading = false;
+          }
+        }
+
+        marketBody.addEventListener('click', (event) => {
+          const button = event.target.closest('.home-coin-select');
+          if (!button) return;
+          const params = new URLSearchParams({ market: button.dataset.coinSymbol });
+          if (button.dataset.coinId) params.set('coinId', button.dataset.coinId);
+          window.location.href = `trade.html?${params.toString()}#trade`;
+        });
+        let marketSearchTimer = null;
+        searchInput.addEventListener('input', () => {
+          const query = searchInput.value.trim();
+          applyMarketFilter(query);
+          window.clearTimeout(marketSearchTimer);
+          if (!query) {
+            searchMatchCoins = [];
+            return;
+          }
+          marketSearchTimer = window.setTimeout(() => searchCoins(query), 350);
+        });
+        searchForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          window.clearTimeout(marketSearchTimer);
+          searchCoins(searchInput.value);
+        });
+        loadMarket();
+        window.setInterval(() => loadMarket({ silent: true }), 1000);
+      })();
+    </script>
+    <script>
+      (() => {
+        const promoSlides = [...document.querySelectorAll('[data-hero-promo-slide]')];
+        if (!promoSlides.length) return;
+        let activePromoIndex = 0;
+
+        function showPromo(index) {
+          activePromoIndex = (index + promoSlides.length) % promoSlides.length;
+          promoSlides.forEach((slide, slideIndex) => {
+            slide.hidden = slideIndex !== activePromoIndex;
+          });
+        }
+
+        showPromo(activePromoIndex);
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          window.setInterval(() => {
+            if (!document.hidden) showPromo(activePromoIndex + 1);
+          }, 7000);
+        }
+
+        const hasWorldAccess = () => {
+          const username = localStorage.getItem('makingsCurrentUser');
+          return Boolean(username && localStorage.getItem('makingsAuthUid'));
+        };
+
+        document.querySelectorAll('a[href="billionaires-world.html"]').forEach((link) => {
+          link.addEventListener('click', (event) => {
+            if (hasWorldAccess()) return;
+            event.preventDefault();
+            window.location.href = 'verification.html#login';
+          });
+        });
+
+      })();
+    </script>
+    <script type="module" src="home-market-ticker.js"></script>
+    <script src="script.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script src="site-header.js"></script>
+</body>
+</html>

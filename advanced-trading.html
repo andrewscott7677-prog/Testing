@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BillionairesXchange | Advanced Trading</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="trade-page advanced-trading-page">
+  <main class="advanced-trading-screen">
+    <div class="positions-chart-panel is-advanced" id="positionsChartPanel">
+      <div class="advanced-trading-layout" id="advancedTradingLayout">
+        <header class="advanced-market-strip">
+          <div class="advanced-market-summary">
+            <span class="positions-market-logo advanced-market-logo" id="advancedMarketLogo" aria-hidden="true"><img id="advancedMarketLogoImage" src="https://assets.coingecko.com/coins/images/1/standard/bitcoin.png" alt="" /></span>
+            <strong id="advancedMarketSymbol">BTC / USD</strong>
+            <button class="advanced-header-favorite" id="advancedHeaderFavorite" type="button" aria-label="Add selected market to favorites" aria-pressed="false">☆</button>
+            <span class="advanced-paper-badge">PAPER</span>
+            <strong id="advancedMarketPrice">$45,000.00</strong>
+            <span class="advanced-market-stat">24h Chg<strong id="advancedMarketChange" class="trend-up">+2.18%</strong></span>
+            <span class="advanced-market-stat">24h High<strong id="advancedMarketHigh">--</strong></span>
+            <span class="advanced-market-stat">24h Low<strong id="advancedMarketLow">--</strong></span>
+            <span class="advanced-market-stat">24h Vol (BTC)<strong id="advancedMarketVolumeBtc">--</strong></span>
+            <span class="advanced-market-stat">24h Vol (USDT)<strong id="advancedMarketVolumeUsdt">--</strong></span>
+          </div>
+          <a class="advanced-exchange-back" href="trade.html">Exit Advanced</a>
+        </header>
+
+        <aside class="advanced-orderbook" aria-label="Order book">
+          <div class="advanced-rail-heading"><h4>Order Book</h4><span id="advancedOrderBookStatus">Connecting</span></div>
+          <div class="advanced-orderbook-columns"><span>Price (USDT)</span><span>Amount</span><span>Total</span></div>
+          <div class="advanced-orderbook-depth" id="advancedOrderBookDepth" aria-live="polite"><p class="advanced-data-empty">Connecting to live exchange depth...</p></div>
+        </aside>
+
+        <div class="advanced-trading-main">
+          <div class="positions-chart-header">
+            <div class="positions-chart-title-row"><h3 id="positionsChartTitle">BTC / USD</h3><span class="advanced-live-market-title">Crypto markets</span></div>
+            <div class="positions-chart-header-actions"><span class="positions-chart-interval-label">1H</span><strong id="positionsChartPrice">--</strong></div>
+          </div>
+          <div class="advanced-chart-tabs" role="tablist"><button role="tab" aria-selected="true">Chart</button><button role="tab" aria-selected="false">Info</button><button role="tab" aria-selected="false">Trading Data</button><button role="tab" aria-selected="false">Trading Analysis</button></div>
+          <div class="advanced-timebar-wrap"><div class="advanced-timebar"><span>Time</span><button data-chart-interval="1m">1m</button><button data-chart-interval="5m">5M</button><button data-chart-interval="1h" class="is-active">1H</button><button data-chart-interval="4h">4H</button><button data-chart-interval="1d">1D</button><button data-chart-interval="1w">1W</button><button id="advancedChartTypeToggle" data-chart-type="candles" aria-pressed="true">Candles</button><button id="advancedScaleToggle" data-chart-scale="linear" aria-pressed="false">Linear</button><button id="advancedScalePercentage" data-chart-scale="percentage" aria-pressed="false">%</button><button id="advancedIndicatorToggle" type="button">Indicators</button><button id="positionsChartExportButton" type="button">Export PNG</button><button id="advancedSaveLayout" type="button">Save Layout</button><button id="advancedLoadLayout" type="button">Load Layout</button></div></div>
+          <div class="positions-chart-wrap">
+            <div class="advanced-chart-meta" id="advancedChartMeta" aria-live="polite"><strong id="advancedChartSymbol">BTCUSDT · Binance</strong><span id="advancedChartOHLC">O -- H -- L -- C --</span><span id="advancedChartCountdown">Next candle --:--</span></div>
+            <div class="chart-trade-ticket is-docked" id="chartTradeTicket" aria-label="Quick chart trade controls">
+              <div class="chart-trade-ticket-head" data-ticket-drag-handle>
+                <span>Quick Trade</span>
+                <small class="chart-trade-demo-label">PAPER</small>
+                <button type="button" data-ticket-close aria-label="Exit Quick Trade" title="Exit Quick Trade">×</button>
+              </div>
+              <div class="chart-trade-ticket-actions">
+                <button class="chart-ticket-buy" type="button" data-ticket-submit="BUY">Buy</button>
+                <label><input type="number" min="1" step="any" inputmode="decimal" data-ticket-amount placeholder="0.00" aria-label="Trade amount in USDT" /><small data-ticket-unit>USDT</small></label>
+                <button class="chart-ticket-sell" type="button" data-ticket-submit="SELL">Sell</button>
+              </div>
+            </div>
+            <canvas id="positionsCandleChart" aria-label="Candlestick chart"></canvas>
+            <div class="advanced-chart-indicator-panes" id="advancedChartIndicatorPanes" hidden>
+              <canvas id="positionsRsiPane" aria-label="RSI indicator pane"></canvas>
+              <canvas id="positionsMacdPane" aria-label="MACD indicator pane"></canvas>
+              <canvas id="positionsAtrPane" aria-label="ATR indicator pane"></canvas>
+            </div>
+          </div>
+          <input id="positionsOrderQuantity" type="hidden" value="0.00" />
+          <div id="positionsChartStatus" role="status" aria-live="polite" class="advanced-chart-status"></div>
+          <div class="advanced-chart-orderbar" id="advancedChartOrderbar" hidden>
+            <div class="trade-order-panels" data-active-side="BUY">
+              <section class="trade-order-panel" data-trade-order-side="BUY"><div class="trade-order-type-tabs"><button data-order-type="limit" aria-pressed="true">Limit</button><button data-order-type="market" aria-pressed="false">Market</button><button data-order-type="stop-limit" aria-pressed="false">Stop Limit</button></div><label class="trade-order-input-row"><span>Price</span><input type="number" min="0" step="any" data-order-price /><span>USDT</span></label><label class="trade-order-input-row"><span>Amount</span><input type="number" min="0" step="any" data-order-amount /><span>BTC</span></label><button class="btn positions-buy-button trade-order-submit" id="positionsChartBuyButton" type="button">Buy BTC</button></section>
+              <section class="trade-order-panel" data-trade-order-side="SELL"><div class="trade-order-type-tabs"><button data-order-type="limit" aria-pressed="true">Limit</button><button data-order-type="market" aria-pressed="false">Market</button><button data-order-type="stop-limit" aria-pressed="false">Stop Limit</button></div><label class="trade-order-input-row"><span>Price</span><input type="number" min="0" step="any" data-order-price /><span>USDT</span></label><label class="trade-order-input-row"><span>Amount</span><input type="number" min="0" step="any" data-order-amount /><span>BTC</span></label><button class="btn positions-sell-button trade-order-submit" id="positionsChartSellButton" type="button">Sell BTC</button></section>
+            </div>
+          </div>
+        </div>
+
+        <select id="positionsMarketSelect" hidden aria-hidden="true"><option value="BTC" selected>BTC / USD</option><option value="ETH">ETH / USD</option><option value="XRP">XRP / USD</option><option value="BNB">BNB / USD</option><option value="SOL">SOL / USD</option><option value="ADA">ADA / USD</option><option value="DOGE">DOGE / USD</option><option value="TRX">TRX / USD</option></select>
+
+        <aside class="advanced-market-rail" aria-label="Markets and paper trades">
+          <section class="advanced-rail-section">
+            <div class="advanced-rail-heading"><h4>Markets</h4><span>Spot</span></div>
+            <div class="advanced-market-categories"><button data-market-category="all" aria-pressed="true">Crypto</button><button data-market-category="stocks" aria-pressed="false">Stocks</button><button data-market-category="futures" aria-pressed="false">Futures</button><button data-market-category="options" aria-pressed="false">Options</button><button data-market-category="indices" aria-pressed="false">Indices</button><button data-market-category="forex" aria-pressed="false">Forex</button><button data-market-category="economy" aria-pressed="false">Economy</button><button data-market-category="bonds" aria-pressed="false">Bonds</button><button data-market-category="corporate-bonds" aria-pressed="false">Corporate Bonds</button><button data-market-category="government-bonds" aria-pressed="false">Government Bonds</button><button data-market-category="etfs" aria-pressed="false">ETFs</button><button data-market-category="cds" aria-pressed="false">CDs</button><button data-market-category="company" aria-pressed="false">Companies</button></div>
+            <div class="advanced-market-table"><button class="advanced-market-search-toggle" type="button" aria-label="Search markets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="advanced-market-list" id="advancedMarketList"></div></div>
+          </section>
+          <section class="advanced-rail-section"><div class="advanced-rail-heading"><h4>Market Trades</h4><span class="advanced-paper-badge">PAPER</span></div><div class="advanced-paper-trades" id="advancedPaperTrades"><p class="advanced-data-empty">No market trades.</p></div></section>
+        </aside>
+
+        <section class="advanced-orders-footer"><div class="advanced-orders-toolbar"><div class="advanced-orders-tabs"><button data-orders-view="open" aria-selected="true">Open Orders</button><button data-orders-view="history">Order History</button><button data-orders-view="trades">Trade History</button><button data-orders-view="funds">Funds</button><button data-orders-view="holdings">Assets</button><button data-orders-view="my-trades">My Trades</button></div></div><div class="advanced-orders-table-wrap"><table class="advanced-orders-table"><thead><tr><th>Date</th><th>Pair</th><th>Type</th><th>Side</th><th>Price</th><th>Amount</th><th>Total</th></tr></thead><tbody id="advancedOrdersTableBody"></tbody></table></div></section>
+      </div>
+    </div>
+  </main>
+  <script src="api-config.js"></script>
+  <script src="paper-account.js"></script>
+  <script type="module" src="auth.js"></script>
+  <script type="module" src="advanced-trading-runtime.js"></script>
+  <script>
+    (() => {
+      const positionsKey = 'makingsPositionMarketPositions';
+      const ordersKey = 'makingsPaperOrders';
+      const balanceKey = 'makingsPositionMarketBalance';
+      const readArray = (key) => {
+        try { const value = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(value) ? value : []; } catch (_) { return []; }
+      };
+      const getPrice = () => {
+        const text = document.getElementById('advancedMarketPrice')?.textContent || '';
+        return Number(text.replace(/[^0-9.]/g, '')) || 0;
+      };
+      const symbol = () => document.getElementById('positionsMarketSelect')?.value || 'BTC';
+      const status = (message) => {
+        const statusElement = document.getElementById('positionsChartStatus');
+        if (statusElement) statusElement.textContent = message;
+      };
+
+      const execute = (side, coinAmount, priceOverride = 0) => {
+        const price = Number(priceOverride) > 0 ? Number(priceOverride) : getPrice();
+        const quantity = Number(coinAmount);
+        if (!(price > 0) || !(quantity > 0)) {
+          status('Enter a valid amount and wait for a live price.');
+          return false;
+        }
+        const activeSymbol = symbol();
+        let positions = readArray(positionsKey);
+        let orders = readArray(ordersKey);
+        let balance = Number(localStorage.getItem(balanceKey));
+        if (!Number.isFinite(balance) || balance < 0 || (balance === 0 && positions.length === 0 && orders.length === 0)) balance = 10000;
+        const total = price * quantity;
+        const positionIndex = positions.findIndex((position) => String(position.symbol).toUpperCase() === activeSymbol);
+        const position = positions[positionIndex];
+
+        if (side === 'BUY') {
+          if (total > balance) { status('Insufficient paper balance for this order.'); return false; }
+          balance -= total;
+          if (position) {
+            const nextQuantity = Number(position.quantity) + quantity;
+            position.averagePrice = ((Number(position.averagePrice) * Number(position.quantity)) + total) / nextQuantity;
+            position.quantity = nextQuantity;
+            position.side = 'BUY';
+          } else {
+            positions.push({ symbol: activeSymbol, side: 'BUY', quantity, averagePrice: price });
+          }
+        } else {
+          if (!position || Number(position.quantity) < quantity) { status('Sell quantity exceeds your available position.'); return false; }
+          balance += total;
+          position.quantity = Number(position.quantity) - quantity;
+          if (position.quantity < 0.00000001) positions.splice(positionIndex, 1);
+        }
+
+        orders.unshift({ id: `order-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, symbol: activeSymbol, side, mode: 'spot', type: 'PAPER', orderType: 'MARKET', quantity, price, status: 'FILLED', time: Date.now() });
+        localStorage.setItem(positionsKey, JSON.stringify(positions));
+        localStorage.setItem(ordersKey, JSON.stringify(orders));
+        localStorage.setItem(balanceKey, String(balance));
+        status(`Paper ${side.toLowerCase()} placed: ${quantity} ${activeSymbol} at $${price.toLocaleString('en-US')}.`);
+        return true;
+      };
+
+      document.querySelectorAll('[data-trade-order-side]').forEach((panel) => {
+        const side = panel.dataset.tradeOrderSide;
+        const amountInput = panel.querySelector('[data-order-amount]');
+        const priceInput = panel.querySelector('[data-order-price]');
+        const submit = panel.querySelector('.trade-order-submit');
+        const sync = () => {
+          if (submit) submit.disabled = !(Number(amountInput?.value) > 0);
+          if (priceInput && !(Number(priceInput.value) > 0)) priceInput.value = String(getPrice() || '');
+        };
+        amountInput?.addEventListener('input', sync);
+        submit?.addEventListener('click', () => {
+          if (execute(side, Number(amountInput?.value) || 0, Number(priceInput?.value) || getPrice()) && amountInput) amountInput.value = '';
+          sync();
+        });
+        sync();
+      });
+
+      document.querySelectorAll('#chartTradeTicket [data-ticket-submit]').forEach((button) => {
+        button.addEventListener('click', () => {
+          status(`Quick ${button.dataset.ticketSubmit === 'BUY' ? 'Buy' : 'Sell'} selected.`);
+          const quickAmount = document.querySelector('#chartTradeTicket [data-ticket-amount]');
+          const price = getPrice();
+          const coinAmount = Number(quickAmount?.value) > 0 && price > 0 ? Number(quickAmount.value) / price : 0;
+          if (execute(button.dataset.ticketSubmit, coinAmount, price) && quickAmount) quickAmount.value = '';
+        });
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const ticket = document.getElementById('chartTradeTicket');
+      const closeButton = ticket?.querySelector('[data-ticket-close]');
+      const orderBar = document.getElementById('advancedChartOrderbar');
+      if (ticket && orderBar) {
+        orderBar.hidden = true;
+        orderBar.style.display = 'none';
+        closeButton?.addEventListener('click', () => {
+          ticket.hidden = true;
+          ticket.style.display = 'none';
+          ticket.remove();
+          orderBar.hidden = false;
+          orderBar.removeAttribute('hidden');
+          orderBar.style.display = '';
+        });
+      }
+    })();
+  </script>
+  <script>
+    (() => {
+      const coins = [
+        ['BTC','Bitcoin','https://assets.coingecko.com/coins/images/1/standard/bitcoin.png'], ['ETH','Ethereum','https://assets.coingecko.com/coins/images/279/standard/ethereum.png'], ['BNB','BNB','https://assets.coingecko.com/coins/images/825/standard/bnb-icon2_2x.png'], ['SOL','Solana','https://assets.coingecko.com/coins/images/4128/standard/solana.png'], ['XRP','XRP','https://assets.coingecko.com/coins/images/44/standard/xrp-symbol-white-128.png'], ['ADA','Cardano','https://assets.coingecko.com/coins/images/975/standard/cardano.png'], ['DOGE','Dogecoin','https://assets.coingecko.com/coins/images/5/standard/dogecoin.png'], ['TRX','TRON','https://assets.coingecko.com/coins/images/1094/standard/tron-logo.png']
+      ];
+      const marketList = document.getElementById('advancedMarketList');
+      const symbolSelect = document.getElementById('positionsMarketSelect');
+      const priceEl = document.getElementById('advancedMarketPrice');
+      const symbolEl = document.getElementById('advancedMarketSymbol');
+      const chartPriceEl = document.getElementById('positionsChartPrice');
+      const logoEl = document.getElementById('advancedMarketLogo');
+      const changeEl = document.getElementById('advancedMarketChange');
+      const highEl = document.getElementById('advancedMarketHigh');
+      const lowEl = document.getElementById('advancedMarketLow');
+      const btcVolEl = document.getElementById('advancedMarketVolumeBtc');
+      const usdtVolEl = document.getElementById('advancedMarketVolumeUsdt');
+      let activeSymbol = 'BTC';
+      let activeSource = 'crypto';
+      let activeYahoo = '';
+
+      const formatPrice = (value) => '$' + Number(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: Number(value) < 1 ? 6 : 2 });
+      const compact = (value) => new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 }).format(Number(value) || 0);
+
+      function setHeaderLogo(symbol, externalLogo = '') {
+        const coin = coins.find((item) => item[0] === symbol);
+        const source = externalLogo || coin?.[2] || '';
+        if (!logoEl) return;
+        logoEl.replaceChildren();
+        if (source) {
+          const image = document.createElement('img');
+          image.id = 'advancedMarketLogoImage';
+          image.src = source;
+          image.alt = '';
+          logoEl.appendChild(image);
+        } else {
+          logoEl.textContent = symbol.slice(0, 4);
+        }
+      }
+
+      function renderMarkets() {
+        if (!marketList) return;
+        marketList.replaceChildren();
+        coins.forEach((coin) => {
+          const row = document.createElement('div');
+          row.className = 'advanced-market-row';
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'advanced-market-option';
+          const image = document.createElement('img');
+          image.className = 'advanced-market-option-logo';
+          image.src = coin[2];
+          image.alt = '';
+          image.addEventListener('error', () => {
+            const fallback = document.createElement('span');
+            fallback.className = 'advanced-market-option-logo is-fallback';
+            fallback.textContent = coin[0].slice(0, 2);
+            image.replaceWith(fallback);
+          }, { once: true });
+          const symbol = document.createElement('span');
+          symbol.className = 'advanced-market-option-symbol';
+          symbol.textContent = coin[0];
+          const price = document.createElement('span');
+          price.className = 'advanced-market-option-price';
+          price.textContent = 'Live';
+          const change = document.createElement('span');
+          change.className = 'advanced-market-option-change';
+          change.textContent = '--';
+          button.append(image, symbol, price, change);
+          button.addEventListener('click', () => {
+            activeSymbol = coin[0];
+            activeSource = 'crypto';
+            activeYahoo = '';
+            symbolSelect.value = activeSymbol;
+            symbolEl.textContent = `${activeSymbol} / USD`;
+            setHeaderLogo(activeSymbol);
+            refreshHeader(true);
+          });
+          const star = document.createElement('button');
+          star.type = 'button';
+          star.className = 'advanced-market-favorite';
+          star.textContent = '☆';
+          star.setAttribute('aria-label', `Add ${coin[1]} to favorites`);
+          star.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const selected = star.getAttribute('aria-pressed') === 'true';
+            star.setAttribute('aria-pressed', String(!selected));
+            star.textContent = selected ? '☆' : '★';
+          });
+          row.append(button, star);
+          marketList.appendChild(row);
+        });
+      }
+
+      async function refreshHeader(force = false) {
+        if (!force && document.hidden) return;
+        if (activeSource !== 'crypto' && activeYahoo) {
+          try {
+            const response = await fetch(`/api/market/quote?symbol=${encodeURIComponent(activeYahoo)}`, { cache: 'no-store' });
+            if (!response.ok) throw new Error('External quote unavailable');
+            const payload = await response.json();
+            const result = payload.chart?.result?.[0];
+            const meta = result?.meta;
+            const price = Number(meta?.regularMarketPrice);
+            const previous = Number(meta?.chartPreviousClose || meta?.previousClose);
+            const change = price > 0 && previous > 0 ? ((price - previous) / previous) * 100 : 0;
+            if (priceEl && Number.isFinite(price)) priceEl.textContent = formatPrice(price);
+            if (chartPriceEl && Number.isFinite(price)) chartPriceEl.textContent = formatPrice(price);
+            if (changeEl) {
+              changeEl.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+              changeEl.className = change >= 0 ? 'trend-up' : 'trend-down';
+            }
+            if (highEl) highEl.textContent = Number.isFinite(Number(meta?.regularMarketDayHigh)) ? formatPrice(meta.regularMarketDayHigh) : '--';
+            if (lowEl) lowEl.textContent = Number.isFinite(Number(meta?.regularMarketDayLow)) ? formatPrice(meta.regularMarketDayLow) : '--';
+            if (usdtVolEl) usdtVolEl.textContent = compact(meta?.regularMarketVolume) + ' USD';
+          } catch (_) {}
+          return;
+        }
+        try {
+          const ticker = await fetch(`https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${encodeURIComponent(activeSymbol)}USDT`, { cache: 'no-store' });
+          if (!ticker.ok) throw new Error('Ticker unavailable');
+          const data = await ticker.json();
+          const price = Number(data.lastPrice);
+          const change = Number(data.priceChangePercent);
+          const high = Number(data.highPrice);
+          const low = Number(data.lowPrice);
+          const quoteVolume = Number(data.quoteVolume);
+          if (priceEl && Number.isFinite(price)) priceEl.textContent = formatPrice(price);
+          if (chartPriceEl && Number.isFinite(price)) chartPriceEl.textContent = formatPrice(price);
+          if (changeEl && Number.isFinite(change)) {
+            changeEl.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+            changeEl.className = change >= 0 ? 'trend-up' : 'trend-down';
+          }
+          if (highEl && Number.isFinite(high)) highEl.textContent = formatPrice(high);
+          if (lowEl && Number.isFinite(low)) lowEl.textContent = formatPrice(low);
+          if (usdtVolEl && Number.isFinite(quoteVolume)) usdtVolEl.textContent = `${compact(quoteVolume)} USDT`;
+          if (btcVolEl && Number.isFinite(quoteVolume)) {
+            let btcPrice = activeSymbol === 'BTC' ? price : 100000;
+            if (activeSymbol !== 'BTC') {
+              try {
+                const btcTicker = await fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT', { cache: 'no-store' });
+                if (btcTicker.ok) btcPrice = Number((await btcTicker.json()).lastPrice) || btcPrice;
+              } catch (_) {}
+            }
+            btcVolEl.textContent = `${compact(quoteVolume / btcPrice)} BTC`;
+          }
+          const rows = marketList?.querySelectorAll('.advanced-market-row') || [];
+          rows.forEach((row, index) => {
+            if (index !== coins.findIndex((item) => item[0] === activeSymbol)) return;
+            const priceNode = row.querySelector('.advanced-market-option-price');
+            const changeNode = row.querySelector('.advanced-market-option-change');
+            if (priceNode) priceNode.textContent = formatPrice(price);
+            if (changeNode) {
+              changeNode.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+              changeNode.className = `advanced-market-option-change ${change >= 0 ? 'trend-up' : 'trend-down'}`;
+            }
+          });
+        } catch (_) {}
+      }
+
+      const externalMarkets = {
+        stocks: [
+          ['Apple','AAPL','AAPL','apple.com'], ['Tesla','TSLA','TSLA','tesla.com'], ['Microsoft','MSFT','MSFT','microsoft.com'], ['NVIDIA','NVDA','NVDA','nvidia.com'], ['Amazon','AMZN','AMZN','amazon.com'], ['Alphabet','GOOGL','GOOGL','google.com'], ['Meta','META','META','meta.com'], ['Coinbase','COIN','COIN','coinbase.com']
+        ],
+        futures: [
+          ['WTI Crude Oil','CL=F','CL=F','cmegroup.com'], ['Gold','GC=F','GC=F','cmegroup.com'], ['Silver','SI=F','SI=F','cmegroup.com'], ['Nasdaq 100','NQ=F','NQ=F','cmegroup.com'], ['S&P 500','ES=F','ES=F','cmegroup.com'], ['Dow Jones','YM=F','YM=F','cmegroup.com']
+        ],
+        forex: [
+          ['EUR / USD','EURUSD','EURUSD=X','flagcdn.com/w80/eu.png'], ['GBP / USD','GBPUSD','GBPUSD=X','flagcdn.com/w80/gb.png'], ['USD / JPY','USDJPY','USDJPY=X','flagcdn.com/w80/us.png'], ['AUD / USD','AUDUSD','AUDUSD=X','flagcdn.com/w80/au.png']
+        ],
+        indices: [
+          ['S&P 500','SPX','^GSPC','spglobal.com'], ['Nasdaq 100','NDX','^NDX','nasdaq.com'], ['Dow Jones','DJI','^DJI','spglobal.com'], ['Russell 2000','RUT','^RUT','cboe.com']
+        ],
+        options: [
+          ['S&P 500 Option','SPY','SPY','ssga.com'], ['Nasdaq 100 Option','QQQ','QQQ','invesco.com'], ['Apple Option','AAPL','AAPL','apple.com'], ['Tesla Option','TSLA','TSLA','tesla.com'], ['NVIDIA Option','NVDA','NVDA','nvidia.com']
+        ],
+        economy: [
+          ['US GDP','USGDP','USGDP','bea.gov'], ['US CPI','USCPI','USCPI','bls.gov'], ['US Unemployment','USJOB','USJOB','dol.gov'], ['Federal Funds','USFED','USFED','federalreserve.gov']
+        ],
+        bonds: [
+          ['10-Year Treasury','US10Y','^TNX','home.treasury.gov'], ['5-Year Treasury','US5Y','^FVX','home.treasury.gov'], ['30-Year Treasury','US30Y','^TYX','home.treasury.gov']
+        ],
+        'corporate-bonds': [
+          ['Apple Corporate Bond','AAPL-BOND','AAPL','apple.com'], ['Microsoft Corporate Bond','MSFT-BOND','MSFT','microsoft.com'], ['Tesla Corporate Bond','TSLA-BOND','TSLA','tesla.com']
+        ],
+        'government-bonds': [
+          ['US 10-Year Bond','US10Y','^TNX','home.treasury.gov'], ['US 5-Year Bond','US5Y','^FVX','home.treasury.gov'], ['US 30-Year Bond','US30Y','^TYX','home.treasury.gov']
+        ],
+        etfs: [
+          ['SPDR S&P 500','SPY','SPY','ssga.com'], ['Invesco QQQ','QQQ','QQQ','invesco.com'], ['Vanguard Total','VTI','VTI','vanguard.com'], ['Vanguard S&P 500','VOO','VOO','vanguard.com']
+        ],
+        cds: [
+          ['1-Year CD','US1CD','US1CD','fdic.gov'], ['3-Year CD','US3CD','US3CD','fdic.gov'], ['5-Year CD','US5CD','US5CD','fdic.gov']
+        ],
+        company: [
+          ['Apple','AAPL','AAPL','apple.com'], ['Tesla','TSLA','TSLA','tesla.com'], ['Microsoft','MSFT','MSFT','microsoft.com'], ['NVIDIA','NVDA','NVDA','nvidia.com'], ['Amazon','AMZN','AMZN','amazon.com']
+        ]
+      };
+
+      function renderExternalMarkets(category) {
+        if (!marketList) return;
+        marketList.replaceChildren();
+        (externalMarkets[category] || []).forEach((market) => {
+          const [name, symbol, yahoo, domain] = market;
+          const logo = domain.includes('/') ? `https://${domain}` : `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+          const row = document.createElement('div');
+          row.className = 'advanced-market-row';
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'advanced-market-option';
+          const image = document.createElement('img');
+          image.className = 'advanced-market-option-logo';
+          image.src = logo;
+          image.alt = '';
+          image.addEventListener('error', () => {
+            const fallback = document.createElement('span');
+            fallback.className = 'advanced-market-option-logo is-fallback';
+            fallback.textContent = symbol.slice(0, 2);
+            image.replaceWith(fallback);
+          }, { once: true });
+          const symbolLabel = document.createElement('span');
+          symbolLabel.className = 'advanced-market-option-symbol';
+          symbolLabel.textContent = symbol;
+          const price = document.createElement('span');
+          price.className = 'advanced-market-option-price';
+          price.textContent = 'Live';
+          const change = document.createElement('span');
+          change.className = 'advanced-market-option-change';
+          change.textContent = '--';
+          button.append(image, symbolLabel, price, change);
+          button.addEventListener('click', () => {
+            activeSource = 'external';
+            activeSymbol = symbol;
+            activeYahoo = yahoo;
+            symbolEl.textContent = `${name} · ${symbol}`;
+            setHeaderLogo(symbol, logo);
+            refreshHeader(true);
+          });
+          const star = document.createElement('button');
+          star.type = 'button';
+          star.className = 'advanced-market-favorite';
+          star.textContent = '☆';
+          row.append(button, star);
+          marketList.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll('[data-market-category]').forEach((button) => {
+        button.addEventListener('click', () => {
+          document.querySelectorAll('[data-market-category]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+          const category = button.dataset.marketCategory;
+          if (category === 'all') {
+            activeSource = 'crypto';
+            activeSymbol = 'BTC';
+            activeYahoo = '';
+            symbolEl.textContent = 'BTC / USD';
+            setHeaderLogo(activeSymbol);
+            renderMarkets();
+            refreshHeader(true);
+          } else {
+            renderExternalMarkets(category);
+          }
+        });
+      });
+
+      async function refreshOrderBook() {
+        const depthEl = document.getElementById('advancedOrderBookDepth');
+        if (activeSource !== 'crypto') {
+          depthEl.replaceChildren();
+          const message = document.createElement('p');
+          message.className = 'advanced-data-empty';
+          message.textContent = 'Live order depth is available for Binance crypto pairs.';
+          depthEl.appendChild(message);
+          const statusEl = document.getElementById('advancedOrderBookStatus');
+          if (statusEl) statusEl.textContent = 'External market';
+          return;
+        }
+        const statusEl = document.getElementById('advancedOrderBookStatus');
+        if (!depthEl) return;
+        try {
+          const response = await fetch(`https://data-api.binance.vision/api/v3/depth?symbol=${encodeURIComponent(activeSymbol)}USDT&limit=10`, { cache: 'no-store' });
+          if (!response.ok) throw new Error('Depth unavailable');
+          const depth = await response.json();
+          const asks = (depth.asks || []).slice(0, 8).reverse();
+          const bids = (depth.bids || []).slice(0, 8);
+          depthEl.replaceChildren();
+          [...asks, ...bids].forEach((entry) => {
+            const row = document.createElement('div');
+            const isAsk = asks.includes(entry);
+            row.className = `advanced-orderbook-row ${isAsk ? 'is-ask' : 'is-bid'}`;
+            row.dataset.orderBookPrice = entry[0];
+            row.innerHTML = `<span>${formatPrice(entry[0])}</span><span>${Number(entry[1]).toFixed(6)}</span><span>${formatPrice(Number(entry[0]) * Number(entry[1]))}</span>`;
+            depthEl.appendChild(row);
+          });
+          if (statusEl) statusEl.textContent = `Live REST · ${activeSymbol}/USDT`;
+        } catch (_) {
+          if (statusEl) statusEl.textContent = 'Depth unavailable';
+        }
+      }
+
+      renderMarkets();
+      setHeaderLogo(activeSymbol);
+      refreshHeader(true);
+      refreshOrderBook();
+      window.setInterval(() => refreshHeader(), 1000);
+      window.setInterval(() => refreshOrderBook(), 1000);
+    })();
+  </script>
+</body>
+</html>

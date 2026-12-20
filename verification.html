@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BillionairesXchange Verification</title>
+    <link rel="icon" type="image/png" href="BillionairesXchange-Logo.png" />
+    <style>
+      :root {
+        --bg: #050505;
+        --bg-elevated: #111111;
+        --panel: rgba(17, 17, 17, 0.96);
+        --gold: #f5f5f5;
+        --gold-soft: #ffffff;
+        --white: #f5f5f5;
+        --muted: #d0d0d0;
+        --border: rgba(245, 245, 245, 0.35);
+        --success: #f5f5f5;
+        --danger: #f5f5f5;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #050505;
+        color: var(--white);
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        padding: 32px 16px;
+      }
+
+      .page-shell {
+        width: min(1220px, 100%);
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 24px;
+        border: 1px solid var(--border);
+        border-radius: 18px 18px 0 0;
+        background: rgba(9, 12, 17, 0.92);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        font-weight: 900;
+        background: linear-gradient(135deg, #484848, #262626);
+        color: var(--white);
+      }
+
+      .brand-text {
+        line-height: 1.1;
+      }
+
+      .brand-text strong {
+        display: block;
+        font-size: 1.1rem;
+      }
+
+      .brand-text small { color: var(--muted); }
+
+      .top-links {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .top-links a, .top-links button {
+        text-decoration: none;
+        color: var(--white);
+        background: #262626;
+        border: 1px solid var(--gold);
+        border-radius: 10px;
+        padding: 9px 14px;
+        cursor: pointer;
+      }
+
+      .top-links .primary {
+        background: linear-gradient(135deg, #484848, #262626);
+        color: var(--white);
+        border-color: transparent;
+        font-weight: 700;
+      }
+
+      .panel {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-top: none;
+        border-radius: 0 0 18px 18px;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+      }
+
+      .panel.intro-only,
+      .panel.form-only {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .panel.intro-only .sidebar {
+        border-right: none;
+      }
+
+      .onboarding-next {
+        min-width: 120px;
+        margin-top: 22px;
+      }
+
+      .sidebar {
+        padding: 30px 24px;
+        background: linear-gradient(180deg, rgba(38, 38, 38, 0.08), rgba(255,255,255,0.01));
+        border-right: 1px solid var(--border);
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        margin-bottom: 16px;
+      }
+
+      .sidebar h1 {
+        margin: 0 0 16px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.08;
+      }
+
+      .sidebar p {
+        color: var(--muted);
+        line-height: 1.7;
+        margin: 0 0 22px;
+      }
+
+      .check-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .check-list div {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--white);
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.05);
+      }
+
+      .bullet {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #262626;
+        box-shadow: 0 0 16px rgba(245,245,245,0.8);
+      }
+
+      .form-panel {
+        padding: 28px 24px;
+      }
+
+      .auth-tabs {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .social-auth {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .social-auth button {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        background: rgba(255,255,255,0.03);
+        color: var(--white);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .social-auth button:disabled {
+        cursor: wait;
+        opacity: 0.65;
+      }
+
+      .auth-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .auth-divider::before,
+      .auth-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .auth-tabs button {
+        flex: 1;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.02);
+        color: var(--white);
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .auth-tabs .active {
+        background: linear-gradient(135deg, rgba(38, 38, 38, 0.18), rgba(38, 38, 38, 0.08));
+        border-color: rgba(245,245,245,0.35);
+      }
+
+      .auth-box {
+        display: none;
+      }
+
+      .auth-box.active {
+        display: block;
+      }
+
+      form {
+        display: grid;
+        gap: 16px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      label {
+        display: grid;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      input, select {
+        width: 100%;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255,255,255,0.02);
+        color: var(--white);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 0.96rem;
+      }
+
+      .password-input-wrap {
+        position: relative;
+      }
+
+      #loginPassword {
+        padding-right: 5rem;
+      }
+
+      .password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 0.65rem;
+        transform: translateY(-50%);
+        border: 0;
+        background: transparent;
+        color: var(--primary-gold);
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .password-toggle:focus-visible {
+        outline: 2px solid var(--primary-gold);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      select[name="countryBirth"],
+      select[name="countryBirth"] option {
+        background: #000;
+        color: var(--white);
+      }
+
+      select[name="governmentIdType"],
+      select[name="governmentIdType"] option {
+        background: #000;
+        color: #fff;
+      }
+
+      select[name="investedBefore"],
+      select[name="investedBefore"] option {
+        background: #000;
+        color: #fff;
+      }
+
+      select[name="preferredCurrency"],
+      select[name="preferredCurrency"] option {
+        background: #000;
+        color: #fff;
+      }
+
+      select[name="tradingAmount"],
+      select[name="tradingAmount"] option {
+        background: #000;
+        color: #fff;
+      }
+
+      select[name="incomeSource"],
+      select[name="incomeSource"] option {
+        background: #000;
+        color: #fff;
+      }
+
+      select[name="riskLevel"],
+      select[name="riskLevel"] option {
+        background: #000;
+        color: #fff;
+      }
+
+      .full-width {
+        grid-column: 1 / -1;
+      }
+
+      .primary-btn, .secondary-btn {
+        border: none;
+        border-radius: 12px;
+        padding: 13px 16px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .primary-btn {
+        background: linear-gradient(135deg, #484848, #262626);
+        color: var(--white);
+      }
+
+      .secondary-btn {
+        background: linear-gradient(135deg, #484848, #262626);
+        color: var(--white);
+        border: 1px solid var(--gold);
+      }
+
+      .verify-box,
+      .identity-box,
+      .terms-box {
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.02);
+        border-radius: 16px;
+        padding: 18px;
+      }
+
+      .signup-step {
+        display: none;
+      }
+
+      .signup-step.active {
+        display: block;
+      }
+
+      .step-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .verify-box h3,
+      .identity-box h3,
+      .terms-box h3 {
+        margin: 0 0 10px;
+        font-size: 1rem;
+      }
+
+      .verify-box p,
+      .identity-box p,
+      .terms-box p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .verify-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .upload-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 14px 0;
+      }
+
+      .upload-options label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(255,255,255,0.05);
+        background: rgba(255,255,255,0.02);
+        color: var(--white);
+      }
+
+      .terms-box {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .terms-box input {
+        width: 18px;
+        height: 18px;
+        margin-top: 3px;
+      }
+
+      .toast {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        background: linear-gradient(135deg, rgba(38, 38, 38, 0.18), rgba(38, 38, 38, 0.08));
+        border: 1px solid rgba(245,245,245,0.4);
+        color: var(--white);
+        border-radius: 12px;
+        padding: 12px 16px;
+        opacity: 0;
+        transform: translateY(16px);
+        transition: 0.3s ease;
+        pointer-events: none;
+        max-width: 320px;
+        box-shadow: 0 18px 40px rgba(0,0,0,0.30);
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 900px) {
+        .panel { grid-template-columns: 1fr; }
+        .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      }
+
+      @media (max-width: 640px) {
+        .form-grid, .upload-options { grid-template-columns: 1fr; }
+        .social-auth { grid-template-columns: 1fr; }
+        .topbar { flex-direction: column; align-items: flex-start; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+           <img src="BillionairesXchange-Logo.png" alt="BillionairesXchange-Logo.png" width="100" />
+          <div class="brand-text">
+            <strong>BillionairesX</strong>
+            <small>Verification Portal</small>
+          </div>
+        </div>
+
+        <div class="top-links">
+          <a href="index.html">Home</a>
+        </div>
+      </header>
+
+      <main class="panel intro-only" id="registrationPanel">
+        <aside class="sidebar" id="onboardingIntro">
+          <span class="tag">SECURE ONBOARDING</span>
+          <h1>Protect your account before trading begins.</h1>
+          <p>
+            New members must verify identity and email to prevent fraud,
+            identity theft, and suspicious account activity before deposits and trades are approved.
+          </p>
+
+          <div class="check-list">
+            <div><span class="bullet"></span> Email verification</div>
+            <div><span class="bullet"></span> Phone contact details</div>
+            <div><span class="bullet"></span> ID and selfie review</div>
+            <div><span class="bullet"></span> Fraud and identity protection</div>
+          </div>
+          <button class="primary-btn onboarding-next" id="beginSignupBtn" type="button">Next</button>
+        </aside>
+
+        <section class="form-panel" id="authPanel" hidden>
+          <div class="social-auth" aria-label="Other sign-in options">
+            <button type="button" id="googleSignInBtn">Continue with Google</button>
+            <button type="button" id="appleSignInBtn">Continue with Apple</button>
+          </div>
+          <div class="auth-divider" aria-hidden="true">or use email</div>
+          <div class="auth-tabs">
+            <button id="loginTab" type="button">Login</button>
+            <button id="signupTab" class="active" type="button">Sign Up</button>
+          </div>
+
+          <div id="loginBox" class="auth-box">
+            <form id="loginForm">
+              <label>
+                Email address
+                <input type="email" name="loginName" autocomplete="email" placeholder="you@example.com" required />
+              </label>
+              <label>
+                Password
+                <span class="password-input-wrap">
+                  <input id="loginPassword" type="password" name="loginPassword" autocomplete="current-password" placeholder="Enter password" required />
+                  <button class="password-toggle" id="toggleLoginPassword" type="button" aria-controls="loginPassword" aria-label="Show password" aria-pressed="false">Show</button>
+                </span>
+              </label>
+              <button class="secondary-btn" id="resetPasswordBtn" type="button">Forgot password?</button>
+              <button class="primary-btn" type="submit">Login</button>
+            </form>
+          </div>
+
+          <div id="signupBox" class="auth-box active">
+            <form id="signupForm">
+              <div class="signup-step active" data-step="1">
+                <div class="form-grid">
+                  <label>
+                    First Name
+                    <input type="text" name="firstName" placeholder="First Name" required />
+                  </label>
+                  <label>
+                    Last Name
+                    <input type="text" name="lastName" placeholder="Last Name" required />
+                  </label>
+                  <label>
+                    Age
+                    <input type="number" name="age" placeholder="Age" min="1" max="120" step="1" required />
+                  </label>
+                  <label>
+                    Email
+                    <input type="email" name="email" placeholder="you@example.com" required />
+                  </label>
+                  <label>
+                    Phone Number
+                    <input type="tel" name="phone" placeholder="+1 876 555 0198" required />
+                  </label>
+                  <label>
+                    Username ID
+                    <input type="text" name="username" placeholder="usernameID" required />
+                  </label>
+                  <label>
+                    Date of Birth
+                    <input type="date" name="dob" required />
+                  </label>
+                  <label class="full-width">
+                    Country of Birth
+                    <select name="countryBirth" required>
+                      <option value="">Select country</option>
+                      <option>Anguilla</option>
+                      <option>Antigua and Barbuda</option>
+                      <option>The Bahamas</option>
+                      <option>Barbados</option>
+                      <option>Belize</option>
+                      <option>Bermuda</option>
+                      <option>British Virgin Islands</option>
+                      <option>Cayman Islands</option>
+                      <option>Cuba</option>
+                      <option>Dominica</option>
+                      <option>Dominican Republic</option>
+                      <option>Grenada</option>
+                      <option>Guadeloupe</option>
+                      <option>Haiti</option>
+                      <option>Jamaica</option>
+                      <option>Martinique</option>
+                      <option>Montserrat</option>
+                      <option>Puerto Rico</option>
+                      <option>Saint Kitts and Nevis</option>
+                      <option>Saint Lucia</option>
+                      <option>Saint Vincent and the Grenadines</option>
+                      <option>Trinidad and Tobago</option>
+                      <option>Turks and Caicos Islands</option>
+                      <option>U.S. Virgin Islands</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="step-actions">
+                  <button class="primary-btn next-step" type="button">Continue</button>
+                </div>
+              </div>
+
+              <div class="signup-step" data-step="2">
+                <div class="onboarding-question">
+                  <h3>Have you invested before?</h3>
+                  <p>Tell us about your investing experience.</p>
+                  <label>
+                    Previous investing experience
+                    <select name="investedBefore" required>
+                      <option value="">Choose yes or no</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </label>
+                  <label>
+                    Preferred currency
+                    <select name="preferredCurrency" required>
+                      <option value="">Choose your currency</option>
+                      <optgroup label="Caribbean">
+                        <option value="jmd">Jamaica - Jamaican Dollar (JMD)</option>
+                        <option value="bbd">Barbados - Barbadian Dollar (BBD)</option>
+                        <option value="ttd">Trinidad and Tobago - Trinidad and Tobago Dollar (TTD)</option>
+                        <option value="xcd">Eastern Caribbean countries - East Caribbean Dollar (XCD)</option>
+                        <option value="bsd">The Bahamas - Bahamian Dollar (BSD)</option>
+                        <option value="bzd">Belize - Belize Dollar (BZD)</option>
+                        <option value="gyd">Guyana - Guyanese Dollar (GYD)</option>
+                        <option value="htg">Haiti - Haitian Gourde (HTG)</option>
+                        <option value="dop">Dominican Republic - Dominican Peso (DOP)</option>
+                        <option value="cup">Cuba - Cuban Peso (CUP)</option>
+                        <option value="kyd">Cayman Islands - Cayman Islands Dollar (KYD)</option>
+                        <option value="awg">Aruba - Aruban Florin (AWG)</option>
+                        <option value="ang">Curacao and Sint Maarten - Netherlands Antillean Guilder (ANG)</option>
+                        <option value="usd">United States and some Caribbean countries - US Dollar (USD)</option>
+                      </optgroup>
+                      <optgroup label="Americas">
+                        <option value="cad">Canada - Canadian Dollar (CAD)</option>
+                        <option value="mxn">Mexico - Mexican Peso (MXN)</option>
+                        <option value="brl">Brazil - Brazilian Real (BRL)</option>
+                        <option value="ars">Argentina - Argentine Peso (ARS)</option>
+                        <option value="clp">Chile - Chilean Peso (CLP)</option>
+                        <option value="cop">Colombia - Colombian Peso (COP)</option>
+                        <option value="pen">Peru - Peruvian Sol (PEN)</option>
+                        <option value="uyu">Uruguay - Uruguayan Peso (UYU)</option>
+                        <option value="pyg">Paraguay - Paraguayan Guarani (PYG)</option>
+                        <option value="bob">Bolivia - Bolivian Boliviano (BOB)</option>
+                        <option value="crc">Costa Rica - Costa Rican Colon (CRC)</option>
+                        <option value="gtq">Guatemala - Guatemalan Quetzal (GTQ)</option>
+                        <option value="hnl">Honduras - Honduran Lempira (HNL)</option>
+                        <option value="nio">Nicaragua - Nicaraguan Cordoba (NIO)</option>
+                        <option value="pab">Panama - Panamanian Balboa (PAB)</option>
+                      </optgroup>
+                      <optgroup label="Europe">
+                        <option value="eur">Euro area countries - Euro (EUR)</option>
+                        <option value="gbp">United Kingdom - Pound Sterling (GBP)</option>
+                        <option value="chf">Switzerland and Liechtenstein - Swiss Franc (CHF)</option>
+                        <option value="sek">Sweden - Swedish Krona (SEK)</option>
+                        <option value="nok">Norway - Norwegian Krone (NOK)</option>
+                        <option value="dkk">Denmark - Danish Krone (DKK)</option>
+                        <option value="isk">Iceland - Icelandic Krona (ISK)</option>
+                        <option value="pln">Poland - Polish Zloty (PLN)</option>
+                        <option value="czk">Czechia - Czech Koruna (CZK)</option>
+                        <option value="huf">Hungary - Hungarian Forint (HUF)</option>
+                        <option value="ron">Romania - Romanian Leu (RON)</option>
+                        <option value="bgn">Bulgaria - Bulgarian Lev (BGN)</option>
+                        <option value="rsd">Serbia - Serbian Dinar (RSD)</option>
+                        <option value="rub">Russia - Russian Ruble (RUB)</option>
+                        <option value="try">Turkey - Turkish Lira (TRY)</option>
+                        <option value="uah">Ukraine - Ukrainian Hryvnia (UAH)</option>
+                      </optgroup>
+                      <optgroup label="Asia">
+                        <option value="jpy">Japan - Japanese Yen (JPY)</option>
+                        <option value="cny">China - Chinese Yuan (CNY)</option>
+                        <option value="hkd">Hong Kong - Hong Kong Dollar (HKD)</option>
+                        <option value="twd">Taiwan - New Taiwan Dollar (TWD)</option>
+                        <option value="krw">South Korea - South Korean Won (KRW)</option>
+                        <option value="inr">India - Indian Rupee (INR)</option>
+                        <option value="pkr">Pakistan - Pakistani Rupee (PKR)</option>
+                        <option value="bdt">Bangladesh - Bangladeshi Taka (BDT)</option>
+                        <option value="lkr">Sri Lanka - Sri Lankan Rupee (LKR)</option>
+                        <option value="npr">Nepal - Nepalese Rupee (NPR)</option>
+                        <option value="sgd">Singapore - Singapore Dollar (SGD)</option>
+                        <option value="myr">Malaysia - Malaysian Ringgit (MYR)</option>
+                        <option value="idr">Indonesia - Indonesian Rupiah (IDR)</option>
+                        <option value="php">Philippines - Philippine Peso (PHP)</option>
+                        <option value="thb">Thailand - Thai Baht (THB)</option>
+                        <option value="vnd">Vietnam - Vietnamese Dong (VND)</option>
+                        <option value="kzt">Kazakhstan - Kazakhstani Tenge (KZT)</option>
+                        <option value="uzs">Uzbekistan - Uzbekistani Som (UZS)</option>
+                      </optgroup>
+                      <optgroup label="Middle East and Africa">
+                        <option value="aed">United Arab Emirates - UAE Dirham (AED)</option>
+                        <option value="sar">Saudi Arabia - Saudi Riyal (SAR)</option>
+                        <option value="qar">Qatar - Qatari Riyal (QAR)</option>
+                        <option value="kwd">Kuwait - Kuwaiti Dinar (KWD)</option>
+                        <option value="bhd">Bahrain - Bahraini Dinar (BHD)</option>
+                        <option value="omr">Oman - Omani Rial (OMR)</option>
+                        <option value="jod">Jordan - Jordanian Dinar (JOD)</option>
+                        <option value="ils">Israel - Israeli New Shekel (ILS)</option>
+                        <option value="egp">Egypt - Egyptian Pound (EGP)</option>
+                        <option value="ngn">Nigeria - Nigerian Naira (NGN)</option>
+                        <option value="kes">Kenya - Kenyan Shilling (KES)</option>
+                        <option value="ghs">Ghana - Ghanaian Cedi (GHS)</option>
+                        <option value="zar">South Africa - South African Rand (ZAR)</option>
+                        <option value="tzs">Tanzania - Tanzanian Shilling (TZS)</option>
+                        <option value="ugx">Uganda - Ugandan Shilling (UGX)</option>
+                        <option value="mad">Morocco - Moroccan Dirham (MAD)</option>
+                        <option value="dzd">Algeria - Algerian Dinar (DZD)</option>
+                        <option value="etb">Ethiopia - Ethiopian Birr (ETB)</option>
+                        <option value="xof">West African countries - West African CFA Franc (XOF)</option>
+                        <option value="xaf">Central African countries - Central African CFA Franc (XAF)</option>
+                      </optgroup>
+                      <optgroup label="Oceania">
+                        <option value="aud">Australia - Australian Dollar (AUD)</option>
+                        <option value="nzd">New Zealand - New Zealand Dollar (NZD)</option>
+                        <option value="fjd">Fiji - Fijian Dollar (FJD)</option>
+                        <option value="pgk">Papua New Guinea - Kina (PGK)</option>
+                        <option value="wst">Samoa - Samoan Tala (WST)</option>
+                        <option value="top">Tonga - Tongan Pa'anga (TOP)</option>
+                        <option value="vuv">Vanuatu - Vanuatu Vatu (VUV)</option>
+                      </optgroup>
+                    </select>
+                  </label>
+                </div>
+                <div class="step-actions">
+                  <button class="secondary-btn prev-step" type="button">Back</button>
+                  <button class="primary-btn next-step" type="button">Next</button>
+                </div>
+              </div>
+
+              <div class="signup-step" data-step="3">
+                <div class="onboarding-question">
+                  <h3>How much do you plan to trade with?</h3>
+                    <p>Choose an estimated trading amount in your preferred currency.</p>
+                  <label>
+                    Planned trading amount
+                    <select name="tradingAmount" required>
+                      <option value="">Choose an amount range</option>
+                      <option value="2500-5000">$2,500.00 - $5,000.00</option>
+                      <option value="5000-10000">$5,000.00 - $10,000.00</option>
+                      <option value="10000-25000">$10,000.00 - $25,000.00</option>
+                      <option value="25000-50000">$25,000.00 - $50,000.00</option>
+                      <option value="50000-75000">$50,000.00 - $75,000.00</option>
+                      <option value="75000-100000">$75,000.00 - $100,000.00</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="step-actions">
+                  <button class="secondary-btn prev-step" type="button">Back</button>
+                  <button class="primary-btn next-step" type="button">Next</button>
+                </div>
+              </div>
+
+              <div class="signup-step" data-step="4">
+                <div class="onboarding-question">
+                  <h3>What is your source of income?</h3>
+                  <p>Select the option that best describes your primary income source.</p>
+                  <label>
+                    Primary income source
+                    <select name="incomeSource" required>
+                      <option value="">Choose an income source</option>
+                      <option>Employment</option>
+                      <option>Self-employment or business</option>
+                      <option>Investments or dividends</option>
+                      <option>Retirement or pension</option>
+                      <option>Savings</option>
+                      <option>Family support</option>
+                      <option>Other</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="step-actions">
+                  <button class="secondary-btn prev-step" type="button">Back</button>
+                  <button class="primary-btn next-step" type="button">Next</button>
+                </div>
+              </div>
+
+              <div class="signup-step" data-step="5">
+                <div class="onboarding-question">
+                  <h3>What is your risk level?</h3>
+                  <p>Choose the level of risk you are comfortable with.</p>
+                  <label>
+                    Risk preference
+                    <select name="riskLevel" required>
+                      <option value="">Choose a risk level</option>
+                      <option value="Conservative">Conservative - lower risk</option>
+                      <option value="Balanced">Balanced - moderate risk</option>
+                      <option value="Aggressive">Aggressive - higher risk</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="step-actions">
+                  <button class="secondary-btn prev-step" type="button">Back</button>
+                  <button class="primary-btn next-step" type="button">Continue</button>
+                </div>
+              </div>
+
+              <div class="signup-step" data-step="6">
+                <div class="verify-box">
+                  <h3>Verification and fraud prevention</h3>
+                  <p>
+                    We protect against fraud and identity theft. Identity verification is required before trading is approved.
+                  </p>
+                </div>
+                <div class="step-actions">
+                  <button class="secondary-btn prev-step" type="button">Back</button>
+                  <button class="primary-btn next-step" type="button">Continue</button>
+                </div>
+              </div>
+
+              <div class="signup-step" data-step="7">
+                <div class="identity-box">
+                  <h3>Identity verification</h3>
+                  <p>Choose one valid government-issued document and upload a matching selfie.</p>
+                  <div class="upload-options">
+                    <label><input type="radio" name="idType" value="Passport" required /> Passport</label>
+                    <label><input type="radio" name="idType" value="National ID / State ID" /> National ID / State ID</label>
+                    <label><input type="radio" name="idType" value="Driver's License" /> Driver's License</label>
+                    <label><input type="radio" name="idType" value="TRN / SSN" /> TRN / SSN</label>
+                  </div>
+
+                  <p class="identity-guidance" id="identityGuidance" role="status">Choose an identification type to see what information and images are required.</p>
+                  <div id="taxIdentifierFields" hidden>
+                    <label>
+                      Identifier type
+                      <select name="governmentIdType">
+                        <option value="">Choose TRN or SSN</option>
+                        <option value="TRN">TRN</option>
+                        <option value="SSN">SSN</option>
+                      </select>
+                    </label>
+                    <label>
+                      TRN or SSN number
+                      <input type="text" name="governmentIdNumber" maxlength="30" autocomplete="off" placeholder="Enter your number" />
+                    </label>
+                  </div>
+                  <div id="identityDocumentUploads" hidden>
+                    <label id="identityFrontLabel">
+                      Upload front of identity document
+                      <input type="file" id="identityFrontUpload" accept="image/*" />
+                    </label>
+                    <label id="identityBackLabel">
+                      Upload back of identity document
+                      <input type="file" id="identityBackUpload" accept="image/*" />
+                    </label>
+                  </div>
+                  <label>
+                    Take selfie for identity match
+                    <input type="file" id="identitySelfieUpload" accept="image/*" />
+                  </label>
+                </div>
+                <div class="step-actions">
+                  <button class="secondary-btn prev-step" type="button">Back</button>
+                  <button class="primary-btn next-step" type="button">Continue</button>
+                </div>
+              </div>
+
+              <div class="signup-step" data-step="8">
+                <div class="form-grid">
+                  <label>
+                    New Password
+                    <input type="password" name="password" placeholder="New Password" required />
+                  </label>
+                  <label>
+                    Confirm Password
+                    <input type="password" name="confirmPassword" placeholder="Confirm Password" required />
+                  </label>
+                </div>
+
+                <div class="terms-box">
+                  <input type="checkbox" name="terms" required />
+                  <p>
+                    I agree to the Terms &amp; Conditions and understand the verification process to prevent fraud and identity theft.
+                  </p>
+                </div>
+
+                <div class="step-actions">
+                  <button class="secondary-btn prev-step" type="button">Back</button>
+                  <button class="primary-btn" type="submit">Create account</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite">Saved successfully.</div>
+    <script type="module">
+      import { app, auth, db } from './firebase-client.js';
+      import { createUserWithEmailAndPassword, deleteUser, getAuth, GoogleAuthProvider, OAuthProvider, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+      import { doc, getDoc, getFirestore, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+      auth.languageCode = 'en';
+
+      window.firebaseAuth = auth;
+      window.firestoreDb = db;
+
+      const loginTab = document.getElementById('loginTab');
+      const signupTab = document.getElementById('signupTab');
+      const loginBox = document.getElementById('loginBox');
+      const signupBox = document.getElementById('signupBox');
+      const registrationPanel = document.getElementById('registrationPanel');
+      const onboardingIntro = document.getElementById('onboardingIntro');
+      const authPanel = document.getElementById('authPanel');
+      const toast = document.getElementById('toast');
+      const loginPassword = document.getElementById('loginPassword');
+      const toggleLoginPassword = document.getElementById('toggleLoginPassword');
+      const signupSteps = Array.from(document.querySelectorAll('.signup-step'));
+      const preferredCurrencySelect = document.querySelector('[name="preferredCurrency"]');
+      const tradingAmountSelect = document.querySelector('[name="tradingAmount"]');
+      document.querySelector('.signup-step[data-step="1"] .form-grid').appendChild(preferredCurrencySelect.closest('label'));
+      const identityGuidance = document.getElementById('identityGuidance');
+
+      toggleLoginPassword.addEventListener('click', () => {
+        const isVisible = loginPassword.type === 'text';
+        loginPassword.type = isVisible ? 'password' : 'text';
+        toggleLoginPassword.textContent = isVisible ? 'Show' : 'Hide';
+        toggleLoginPassword.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
+        toggleLoginPassword.setAttribute('aria-pressed', String(!isVisible));
+      });
+      const taxIdentifierFields = document.getElementById('taxIdentifierFields');
+      const governmentIdTypeSelect = document.querySelector('[name="governmentIdType"]');
+      const governmentIdNumberInput = document.querySelector('[name="governmentIdNumber"]');
+      const identityDocumentUploads = document.getElementById('identityDocumentUploads');
+      const identityFrontLabel = document.getElementById('identityFrontLabel');
+      const identityBackLabel = document.getElementById('identityBackLabel');
+      const identityFrontUpload = document.getElementById('identityFrontUpload');
+      const identityBackUpload = document.getElementById('identityBackUpload');
+      const signupForm = document.getElementById('signupForm');
+      const signupEmailInput = signupForm.elements.email;
+      const passwordInput = signupForm.elements.password;
+      const confirmPasswordInput = signupForm.elements.confirmPassword;
+      let socialSignup = false;
+      let currentStep = 0;
+
+      function renderSignupStep(stepIndex) {
+        currentStep = Math.max(0, Math.min(stepIndex, signupSteps.length - 1));
+        signupSteps.forEach((step, index) => {
+          step.classList.toggle('active', index === currentStep);
+        });
+      }
+
+      function updateIdentityRequirements() {
+        const selectedType = document.querySelector('input[name="idType"]:checked')?.value || '';
+        const usesTaxId = selectedType === 'TRN / SSN';
+        const isPassport = selectedType === 'Passport';
+        const usesCard = selectedType === "Driver's License" || selectedType === 'National ID / State ID';
+        const usesDocumentImages = isPassport || usesCard;
+
+        taxIdentifierFields.hidden = !usesTaxId;
+        governmentIdTypeSelect.required = usesTaxId;
+        governmentIdNumberInput.required = usesTaxId;
+        identityDocumentUploads.hidden = !usesDocumentImages;
+        identityFrontUpload.required = usesDocumentImages;
+        identityBackLabel.hidden = !usesCard;
+        identityBackUpload.required = usesCard;
+
+        if (isPassport) {
+          identityGuidance.textContent = 'Take a clear, well-lit photo of the passport photo and information page. Keep all edges visible; passports do not have a card back.';
+          identityFrontLabel.firstChild.textContent = 'Upload passport photo and information page';
+        } else if (usesCard) {
+          const documentName = selectedType === "Driver's License" ? "driver's license" : 'National ID / State ID';
+          identityGuidance.textContent = `Take clear, well-lit photos of both the front and back of your ${documentName}. Keep all edges and text visible, and avoid blur, glare, or cropped details so agents can verify your identity accurately.`;
+          identityFrontLabel.firstChild.textContent = `Upload front of ${documentName}`;
+        } else if (usesTaxId) {
+          identityGuidance.textContent = 'Select TRN or SSN and enter the number exactly as issued. The full number is sent to the Firestore review record; only its last four digits are retained in this browser.';
+        } else {
+          identityGuidance.textContent = 'Choose an identification type to see what information and images are required.';
+        }
+
+        if (!usesTaxId) {
+          governmentIdTypeSelect.value = '';
+          governmentIdNumberInput.value = '';
+        }
+        if (!usesDocumentImages) {
+          identityFrontUpload.value = '';
+          identityBackUpload.value = '';
+        }
+      }
+
+      function updateTradingAmountOptions() {
+        const currency = (preferredCurrencySelect.value || 'usd').toUpperCase();
+        let formatAmount;
+        try {
+          const formatter = new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency,
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          });
+          formatAmount = (amount) => formatter.format(amount);
+        } catch (error) {
+          formatAmount = (amount) => `${currency} ${amount.toFixed(2)}`;
+        }
+
+        Array.from(tradingAmountSelect.options).forEach((option) => {
+          if (!option.value) return;
+          const [minimum, maximum] = option.value.split('-').map(Number);
+          if (!Number.isFinite(minimum) || !Number.isFinite(maximum)) return;
+          option.textContent = `${formatAmount(minimum)} - ${formatAmount(maximum)}`;
+        });
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove('show'), 5000);
+      }
+
+      function prepareSocialSignup(user) {
+        socialSignup = true;
+        showAuthForm();
+        signupTab.click();
+        signupEmailInput.value = user.email || '';
+        signupEmailInput.readOnly = true;
+        passwordInput.required = false;
+        confirmPasswordInput.required = false;
+        passwordInput.closest('label').hidden = true;
+        confirmPasswordInput.closest('label').hidden = true;
+        const nameParts = (user.displayName || '').trim().split(/\s+/);
+        signupForm.elements.firstName.value = nameParts.shift() || '';
+        signupForm.elements.lastName.value = nameParts.join(' ');
+        renderSignupStep(0);
+        showToast('Complete the remaining profile and verification steps to finish setting up your account.');
+      }
+
+      function resetSocialSignup() {
+        socialSignup = false;
+        signupEmailInput.readOnly = false;
+        passwordInput.required = true;
+        confirmPasswordInput.required = true;
+        passwordInput.closest('label').hidden = false;
+        confirmPasswordInput.closest('label').hidden = false;
+      }
+
+      async function signInWithProvider(provider, providerName) {
+        const providerButtons = [
+          document.getElementById('googleSignInBtn'),
+          document.getElementById('appleSignInBtn')
+        ];
+        providerButtons.forEach((button) => { button.disabled = true; });
+        try {
+          const credential = await signInWithPopup(auth, provider);
+          const signedInUser = credential.user;
+          const profileSnapshot = await getDoc(doc(db, 'users', signedInUser.uid));
+          if (profileSnapshot.exists()) {
+            const profile = profileSnapshot.data();
+            if (typeof profile.username !== 'string' || !profile.username) {
+              await signOut(auth);
+              showToast('Your sign-in worked, but your account profile is incomplete. Contact support for help restoring access.');
+              return;
+            }
+            localStorage.setItem('makingsCurrentUser', profile.username);
+            localStorage.setItem('makingsAuthUid', signedInUser.uid);
+            showToast('Login successful. Welcome back.');
+            setTimeout(() => { window.location.href = 'index.html#trade'; }, 1500);
+            return;
+          }
+
+          if (!signedInUser.email) {
+            await signOut(auth);
+            showToast(`${providerName} did not provide an email address. Enable email access for this provider and try again.`);
+            return;
+          }
+          prepareSocialSignup(signedInUser);
+        } catch (error) {
+          if (isSuspendedApiKeyError(error) || error.code === 'auth/invalid-api-key') {
+            showToast('Firebase rejected this app API key. Check the Firebase project configuration.');
+          } else if (error.code === 'auth/operation-not-allowed') {
+            showToast(`${providerName} sign-in is not enabled in Firebase Authentication. Enable this provider in Firebase Console.`);
+          } else if (error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request') {
+            showToast(`${providerName} sign-in was cancelled.`);
+          } else if (error.code === 'auth/popup-blocked') {
+            showToast(`Allow pop-ups for this site to continue with ${providerName}.`);
+          } else if (error.code === 'auth/account-exists-with-different-credential') {
+            showToast('An account already exists with this email using another sign-in method. Sign in with that method first.');
+          } else if (error.code === 'auth/network-request-failed') {
+            showToast('Could not reach Firebase. Check your connection and try again.');
+          } else if (error.code === 'permission-denied' || error.code === 'firestore/permission-denied') {
+            console.error('Unable to check the provider account profile:', error);
+            showToast('Firebase sign-in succeeded, but Firestore blocked the profile lookup. Check the deployed Firestore rules.');
+            await signOut(auth);
+          } else {
+            console.error(`${providerName} sign-in failed:`, error);
+            showToast(`${providerName} sign-in could not be completed (${error.code || 'unknown error'}). Check provider settings and try again.`);
+          }
+        } finally {
+          providerButtons.forEach((button) => { button.disabled = false; });
+        }
+      }
+
+      function isSuspendedApiKeyError(error) {
+        return /api-key.*suspend/i.test(`${error.code || ''} ${error.message || ''}`);
+      }
+
+      loginTab.addEventListener('click', () => {
+        loginTab.classList.add('active');
+        signupTab.classList.remove('active');
+        loginBox.classList.add('active');
+        signupBox.classList.remove('active');
+      });
+
+      signupTab.addEventListener('click', () => {
+        signupTab.classList.add('active');
+        loginTab.classList.remove('active');
+        signupBox.classList.add('active');
+        loginBox.classList.remove('active');
+        renderSignupStep(0);
+      });
+
+      document.getElementById('googleSignInBtn').addEventListener('click', () => {
+        void signInWithProvider(new GoogleAuthProvider(), 'Google');
+      });
+
+      document.getElementById('appleSignInBtn').addEventListener('click', () => {
+        const provider = new OAuthProvider('apple.com');
+        provider.addScope('email');
+        void signInWithProvider(provider, 'Apple');
+      });
+
+      function showAuthForm() {
+        registrationPanel.classList.remove('intro-only');
+        registrationPanel.classList.add('form-only');
+        onboardingIntro.hidden = true;
+        authPanel.hidden = false;
+      }
+
+      document.getElementById('beginSignupBtn').addEventListener('click', () => {
+        showAuthForm();
+        signupTab.click();
+        document.querySelector('input[name="firstName"]').focus();
+      });
+
+      function openAuthRoute() {
+        if (window.location.hash === '#login') {
+          showAuthForm();
+          loginTab.click();
+        } else if (window.location.hash === '#signup') {
+          showAuthForm();
+          signupTab.click();
+          document.querySelector('input[name="firstName"]').focus();
+        }
+      }
+
+      window.addEventListener('hashchange', openAuthRoute);
+
+      document.querySelectorAll('.next-step').forEach((button) => {
+        button.addEventListener('click', () => {
+          const currentFormStep = signupSteps[currentStep];
+          const requiredInputs = currentFormStep.querySelectorAll('input[required], select[required]');
+          const invalid = Array.from(requiredInputs).find((input) => !input.checkValidity());
+
+          if (invalid) {
+            invalid.reportValidity();
+            return;
+          }
+
+          renderSignupStep(currentStep + 1);
+        });
+      });
+
+      document.querySelectorAll('.prev-step').forEach((button) => {
+        button.addEventListener('click', () => {
+          renderSignupStep(currentStep - 1);
+        });
+      });
+
+      document.querySelectorAll('input[name="idType"]').forEach((input) => {
+        input.addEventListener('change', updateIdentityRequirements);
+      });
+      updateIdentityRequirements();
+      preferredCurrencySelect.addEventListener('change', updateTradingAmountOptions);
+      updateTradingAmountOptions();
+
+      signupForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const password = formData.get('password');
+        const confirmPassword = formData.get('confirmPassword');
+
+        if (!socialSignup && password !== confirmPassword) {
+          showToast('Passwords do not match. Please check again.');
+          return;
+        }
+
+        const user = Object.fromEntries(formData.entries());
+        user.email = String(user.email || '').trim().toLowerCase();
+        user.username = String(user.username || '').trim();
+        const governmentIdType = String(user.governmentIdType || '');
+        const governmentIdNumber = String(user.governmentIdNumber || '').trim();
+        user.age = Number(user.age);
+        if (!Number.isInteger(user.age) || user.age < 1 || user.age > 120) {
+          showToast('Enter an age between 1 and 120.');
+          event.target.elements.age.focus();
+          return;
+        }
+        const usernameKey = user.username.toLowerCase();
+        if (!/^[a-z0-9_.-]{3,32}$/.test(usernameKey)) {
+          showToast('Username must be 3-32 characters using letters, numbers, dots, underscores, or hyphens.');
+          return;
+        }
+
+        let createdAuthUser = null;
+        try {
+          let accountUser = auth.currentUser;
+          if (socialSignup) {
+            if (!accountUser || accountUser.email?.toLowerCase() !== user.email) {
+              showToast('Your provider session expired. Sign in with Google or Apple again to continue.');
+              return;
+            }
+          } else {
+            const credential = await createUserWithEmailAndPassword(auth, user.email, password);
+            accountUser = credential.user;
+            createdAuthUser = accountUser;
+          }
+          const userRef = doc(db, 'users', accountUser.uid);
+          const usernameRef = doc(db, 'usernames', usernameKey);
+          const privateProfile = {
+            firstName: user.firstName,
+            lastName: user.lastName,
+            email: accountUser.email,
+            phone: user.phone,
+            username: usernameKey,
+            age: user.age,
+            preferredCurrency: user.preferredCurrency,
+            idType: user.idType,
+            governmentIdType,
+            governmentIdNumber: governmentIdNumber || null,
+            investedBefore: user.investedBefore,
+            tradingAmount: user.tradingAmount,
+            incomeSource: user.incomeSource,
+            riskLevel: user.riskLevel,
+            dob: user.dob,
+            countryBirth: user.countryBirth,
+            emailVerified: accountUser.emailVerified,
+            phoneVerified: false,
+            createdAt: serverTimestamp()
+          };
+
+          await runTransaction(db, async (transaction) => {
+            const [usernameSnapshot, profileSnapshot] = await Promise.all([
+              transaction.get(usernameRef),
+              transaction.get(userRef)
+            ]);
+            if (profileSnapshot.exists()) {
+              const profileError = new Error('This account already has a profile. Sign in instead.');
+              profileError.code = 'profile-already-exists';
+              throw profileError;
+            }
+            if (usernameSnapshot.exists()) {
+              const usernameError = new Error('That username is already registered.');
+              usernameError.code = 'username-already-in-use';
+              throw usernameError;
+            }
+            transaction.set(usernameRef, { uid: accountUser.uid });
+            transaction.set(userRef, privateProfile);
+            transaction.set(doc(db, 'userDirectory', accountUser.uid), { username: usernameKey });
+          });
+
+          localStorage.setItem('makingsCurrentUser', usernameKey);
+          localStorage.setItem('makingsAuthUid', accountUser.uid);
+          showToast('Account created successfully. Your private profile is saved.');
+
+          setTimeout(() => {
+            window.location.href = 'index.html#trade';
+          }, 1500);
+
+          event.target.reset();
+          resetSocialSignup();
+        } catch (error) {
+          if (createdAuthUser) {
+            try {
+              await deleteUser(createdAuthUser);
+            } catch (cleanupError) {
+              console.error('Unable to roll back the incomplete Firebase account:', cleanupError);
+              await signOut(auth);
+            }
+          }
+          if (isSuspendedApiKeyError(error)) {
+            showToast('Firebase rejected the app API key because its Google Cloud consumer is suspended. Check the project status and API key in Google Cloud Console.');
+          } else if (error.code === 'username-already-in-use') {
+            showToast(error.message);
+          } else if (error.code === 'profile-already-exists') {
+            showToast(error.message);
+          } else if (error.code === 'auth/email-already-in-use') {
+            showToast('An account already exists for this email address.');
+          } else if (error.code === 'auth/weak-password') {
+            showToast('Choose a stronger password before creating your account.');
+          } else if (error.code === 'auth/operation-not-allowed') {
+            showToast('Email/password sign-up is disabled in Firebase. Enable Email/Password under Authentication sign-in providers.');
+          } else if (error.code === 'auth/invalid-api-key') {
+            showToast('Firebase rejected this app API key. Check the Firebase project configuration.');
+          } else if (error.code === 'auth/network-request-failed') {
+            showToast('Could not reach Firebase. Check your connection and try again.');
+          } else if (error.code === 'permission-denied' || error.code === 'firestore/permission-denied') {
+            showToast('Firestore blocked the private account save. Sign in with Firebase CLI and deploy firestore.rules.');
+          } else {
+            console.error('Secure account creation failed:', error);
+            showToast(`Account could not be saved (${error.code || 'unknown error'}). Check Firebase settings and Firestore rules.`);
+          }
+        }
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const email = String(formData.get('loginName') || '').trim().toLowerCase();
+        const password = String(formData.get('loginPassword') || '');
+
+        let credential;
+        try {
+          credential = await signInWithEmailAndPassword(auth, email, password);
+        } catch (error) {
+          if (isSuspendedApiKeyError(error)) {
+            showToast('Firebase rejected the app API key because its Google Cloud consumer is suspended. Check the project status and API key in Google Cloud Console.');
+          } else if (error.code === 'auth/network-request-failed') {
+            showToast('Could not reach Firebase. Check your connection and try again.');
+          } else if (error.code === 'auth/invalid-api-key') {
+            showToast('Firebase rejected this app API key. Check the Firebase project configuration.');
+          } else if (error.code === 'auth/too-many-requests') {
+            showToast('Too many login attempts. Wait a little and try again.');
+          } else if (error.code === 'auth/user-disabled') {
+            showToast('This account is disabled. Contact support for help.');
+          } else {
+            showToast('Email address or password is incorrect.');
+          }
+          return;
+        }
+
+        try {
+          const userSnapshot = await getDoc(doc(db, 'users', credential.user.uid));
+          if (!userSnapshot.exists()) {
+            await signOut(auth);
+            showToast('Your sign-in worked, but your account profile is missing. Contact support for help restoring access.');
+            return;
+          }
+          const user = userSnapshot.data();
+          if (typeof user.username !== 'string' || !user.username) {
+            await signOut(auth);
+            showToast('Your sign-in worked, but your account profile is incomplete. Contact support for help restoring access.');
+            return;
+          }
+          localStorage.setItem('makingsCurrentUser', user.username);
+          localStorage.setItem('makingsAuthUid', credential.user.uid);
+          showToast('Login successful. Welcome back.');
+          setTimeout(() => { window.location.href = 'index.html#trade'; }, 1500);
+        } catch (error) {
+          if (isSuspendedApiKeyError(error)) {
+            showToast('Firebase rejected the app API key because its Google Cloud consumer is suspended. Check the project status and API key in Google Cloud Console.');
+          } else if (error.code === 'permission-denied' || error.code === 'firestore/permission-denied') {
+            showToast('You signed in, but Firestore blocked your account profile. Check the deployed Firestore rules and try again.');
+          } else if (error.code === 'auth/network-request-failed') {
+            showToast('You signed in, but your account profile could not be reached. Check your connection and try again.');
+          } else {
+            console.error('Unable to load the signed-in account profile:', error);
+            showToast('You signed in, but your account profile could not be loaded. Try again or contact support.');
+          }
+          await signOut(auth);
+        }
+      });
+
+      document.getElementById('resetPasswordBtn').addEventListener('click', async () => {
+        const emailInput = document.querySelector('#loginForm [name="loginName"]');
+        const email = emailInput.value.trim().toLowerCase();
+        if (!emailInput.checkValidity()) {
+          emailInput.reportValidity();
+          emailInput.focus();
+          return;
+        }
+
+        try {
+          await sendPasswordResetEmail(auth, email);
+          showToast('If an account exists for that email, Firebase will send a password reset link.');
+        } catch (error) {
+          if (error.code === 'auth/network-request-failed') {
+            showToast('Could not reach Firebase. Check your connection and try again.');
+          } else if (error.code === 'auth/too-many-requests') {
+            showToast('Too many reset requests. Wait a little and try again.');
+          } else if (isSuspendedApiKeyError(error) || error.code === 'auth/invalid-api-key') {
+            showToast('Firebase rejected this app API key. Check the Firebase project configuration.');
+          } else {
+            console.error('Password reset request failed:', error);
+            showToast('A password reset email could not be requested. Check the address and try again.');
+          }
+        }
+      });
+
+      renderSignupStep(0);
+      openAuthRoute();
+    </script>
+    <script src="site-header.js"></script>
+</body>
+</html>

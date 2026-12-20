@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BillionairesXchange | Wallet</title>
+    <link rel="icon" type="image/png" href="BillionairesXchange-Logo.png" />
+    <meta
+      name="description"
+      content="BillionairesXchange Treasury - Bank vault, payment controls, and card customization"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+         <img src="BillionairesXchange-Logo.png" alt="BillionairesXchange-Logo.png" width="100" />
+        <div>
+          <p class="brand-name">BillionairesXchange</p>
+          <small>Crypto Trading & Investment</small>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="trade.html">Trade</a>
+        <a href="shop.html">Shop</a>
+        <a href="bot-trading.html">Trading Bot</a>
+        <a href="treasury.html#wallet">Wallet</a>
+        <a href="create-coin.html">Create Coin</a>
+        <a href="about-support.html">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="verification.html">Login</a>
+        <a class="btn btn-primary" href="verification.html">Sign Up</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="wallet-section section-shell" id="wallet">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Wallet</span>
+            <h2>Your Wallet</h2>
+          </div>
+        </div>
+
+        <div class="holdings-section card-glass">
+          <div class="holdings-header">
+            <div>
+              <span class="eyebrow">Your Portfolio</span>
+              <h3>Crypto Holdings</h3>
+            </div>
+            <div class="currency-selector">
+              <label for="preferredCurrency">Preferred Currency:</label>
+              <select id="preferredCurrency" name="preferredCurrency">
+                <option value="usd">USD ($)</option>
+                <option value="eur">EUR (€)</option>
+                <option value="gbp">GBP (£)</option>
+                <option value="jmd">JMD (J$)</option>
+                <option value="bbd">BBD (Bds$)</option>
+                <option value="ttd">TTD (TT$)</option>
+                <option value="xcd">XCD (EC$)</option>
+              </select>
+            </div>
+          </div>
+          <a class="btn btn-secondary" href="wallet-connect.html">Connect BXC Wallet</a>
+          <div class="holdings-summary">
+            <div class="summary-card">
+              <span class="summary-label">Estimated wallet value</span>
+              <strong class="summary-value" id="totalHoldingsValue">--</strong>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">Paper Balance</span>
+              <strong class="summary-value" id="walletPaperBalance">--</strong>
+            </div>
+            <div class="summary-realized-pnl">
+              <div class="summary-card">
+                <span class="summary-label">Realized Profit / Realized Loss</span>
+                <strong class="summary-value wallet-realized-pnl" id="walletRealizedPnl">$0.00</strong>
+              </div>
+            </div>
+          </div>
+          <nav class="treasury-wallet-actions wallet-primary-actions" aria-label="Wallet actions">
+            <a class="btn btn-action btn-deposit" href="deposit.html" id="depositBtn">💰 Deposit</a>
+            <a class="btn btn-action btn-withdraw" href="withdraw.html" id="withdrawBtn">💸 Withdraw</a>
+            <a class="btn btn-action btn-transfer" href="transfer.html" id="transferBtn">↔️ Transfer</a>
+            <details class="wallet-send-menu">
+              <summary class="btn btn-action btn-send" id="sendBtn">📤 Send</summary>
+              <div class="wallet-send-menu-items" aria-label="BXC Wallet actions">
+                <a class="btn btn-action btn-send" href="wallet-send.html">Send crypto</a>
+                <a class="btn btn-action btn-send" href="wallet-receive.html#walletReceiveSection">Receive crypto</a>
+              </div>
+            </details>
+          </nav>
+
+          <section class="crypto-wallet card-glass" id="cryptoWallet" aria-labelledby="cryptoWalletTitle">
+            <div class="wallet-onboarding" id="walletOnboarding" hidden>
+              <div class="wallet-onboarding-screen" id="walletOnboardingWelcome">
+                <div class="wallet-onboarding-copy">
+                  <span class="eyebrow">BXC Wallet</span>
+                  <h3>Welcome to your digital vault</h3>
+                  <p>Create a new encrypted wallet or recover an existing one with its recovery phrase.</p>
+                </div>
+                <section class="wallet-onboarding-details" aria-labelledby="walletOnboardingDetailsTitle">
+                  <h4 id="walletOnboardingDetailsTitle">Wallet networks</h4>
+                  <ul>
+                    <li><strong>Bitcoin, Ethereum, BNB Smart Chain, Polygon, and Solana</strong><span>View addresses, network logos, and receive QR codes for each supported chain.</span></li>
+                    <li><strong>Your keys stay on this device</strong><span>Your recovery phrase is encrypted locally. Never share it with anyone.</span></li>
+                  </ul>
+                </section>
+                <div class="wallet-onboarding-footer">
+                  <span>Choose how you want to open your vault.</span>
+                  <div class="wallet-onboarding-footer-actions">
+                    <button class="btn btn-secondary" id="walletOnboardingWelcomeCreate" type="button">Create wallet</button>
+                    <button class="btn btn-primary" id="walletOnboardingNext" type="button">Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div class="wallet-onboarding-screen" id="walletOnboardingOptions" hidden>
+                <div class="wallet-onboarding-copy">
+                  <span class="eyebrow">Open your wallet</span>
+                  <h3 id="walletOnboardingTitle">Create or recover</h3>
+                  <p id="walletOnboardingDescription">Create a new encrypted wallet or recover an existing one to get started.</p>
+                </div>
+                <div class="wallet-onboarding-actions">
+                  <button class="btn btn-primary" id="walletOnboardingCreate" type="button">Create a wallet</button>
+                  <button class="btn btn-secondary" id="walletOnboardingRestore" type="button">Recover a wallet</button>
+                </div>
+                <div class="wallet-onboarding-create-flow" id="walletOnboardingCreateFlow" hidden></div>
+                <form class="wallet-onboarding-unlock-form" id="walletUnlockForm" hidden>
+                  <label class="wallet-unlock-credential"><span id="walletUnlockCredentialLabel">Five-digit wallet PIN</span>
+                    <span class="wallet-pin-input-wrap">
+                      <input type="password" id="walletUnlockPassword" inputmode="numeric" autocomplete="current-password" required />
+                      <button class="btn btn-secondary wallet-pin-visibility" id="walletPinVisibility" type="button" aria-pressed="false" aria-label="Show PIN">Show</button>
+                    </span>
+                  </label>
+                  <div class="wallet-pin-keypad" id="walletPinKeypad" aria-label="PIN keypad">
+                    <button type="button" data-wallet-pin="1">1</button>
+                    <button type="button" data-wallet-pin="2">2</button>
+                    <button type="button" data-wallet-pin="3">3</button>
+                    <button type="button" data-wallet-pin="4">4</button>
+                    <button type="button" data-wallet-pin="5">5</button>
+                    <button type="button" data-wallet-pin="6">6</button>
+                    <button type="button" data-wallet-pin="7">7</button>
+                    <button type="button" data-wallet-pin="8">8</button>
+                    <button type="button" data-wallet-pin="9">9</button>
+                    <button type="button" data-wallet-pin-action="clear">Clear</button>
+                    <button type="button" data-wallet-pin="0">0</button>
+                    <button type="button" data-wallet-pin-action="backspace" aria-label="Delete last digit">⌫</button>
+                  </div>
+                </form>
+                <p class="wallet-onboarding-meta-status" id="walletOnboardingMetaStatus" role="status" aria-live="polite" hidden></p>
+                <div class="wallet-onboarding-footer">
+                  <span>Trade, review investments, or shop from the links above.</span>
+                  <button class="btn btn-ghost" id="walletOnboardingBack" type="button">Back</button>
+                </div>
+              </div>
+            </div>
+            <div id="walletAppContent">
+              <div class="crypto-wallet-heading">
+                <div>
+                  <span class="eyebrow">BXC Wallet</span>
+                  <h3 id="cryptoWalletTitle">BXC Wallet</h3>
+                  <p>Your recovery phrase is encrypted with your five-digit wallet PIN and stored only in this browser. Balances load after you unlock the wallet.</p>
+                </div>
+                <span class="crypto-wallet-state" id="cryptoWalletState" role="status">No wallet set up</span>
+              </div>
+              <div class="crypto-wallet-actions">
+                <button class="btn btn-primary" type="button" id="walletCreateButton">Create wallet</button>
+                <button class="btn btn-secondary" type="button" id="walletRestoreButton">Recover wallet</button>
+                <button class="btn btn-secondary" type="button" id="walletUnlockButton" hidden>Unlock wallet</button>
+                <button class="btn btn-ghost" type="button" id="walletLockButton" hidden>Lock wallet</button>
+                <button class="btn btn-secondary wallet-backup-button" type="button" id="walletBackupButton" hidden>View recovery phrase</button>
+                <a class="btn btn-secondary" href="vault.html" id="vaultBtn">🔒 Vault</a>
+              </div>
+              <p class="crypto-wallet-status" id="walletLedgerStatus" role="status" hidden></p>
+              <p class="crypto-wallet-status" id="walletHardwareStatus" role="status" hidden></p>
+
+              <form class="crypto-wallet-form" id="walletCreateForm" hidden>
+                <h4>Create encrypted wallet</h4>
+                <select id="walletCreateCredentialType" hidden aria-hidden="true" tabindex="-1">
+                  <option value="pin" selected>Five-digit PIN</option>
+                </select>
+                <label><span id="walletCreateCredentialLabel">Five-digit wallet PIN</span>
+                  <input type="password" id="walletCreatePassword" inputmode="numeric" minlength="5" maxlength="5" pattern="[0-9]{5}" autocomplete="new-password" required />
+                </label>
+                <label><span id="walletCreateConfirmLabel">Confirm five-digit PIN</span>
+                  <input type="password" id="walletCreatePasswordConfirm" inputmode="numeric" minlength="5" maxlength="5" pattern="[0-9]{5}" autocomplete="new-password" required />
+                </label>
+                <p id="walletCreateCredentialHelp">Use exactly five digits. This PIN encrypts the recovery phrase in this browser and cannot be reset by BillionairesXchange. A short PIN is easier to guess than a strong password.</p>
+                <button class="btn btn-primary" type="submit">Generate recovery phrase</button>
+                <button class="btn btn-ghost" type="button" data-wallet-cancel>Cancel</button>
+              </form>
+              <form class="crypto-wallet-form" id="walletRestoreForm" hidden>
+                <h4>Recover from recovery phrase</h4>
+                <label>12-, 15-, 18-, 21-, or 24-word recovery phrase
+                  <textarea id="walletRestorePhrase" rows="3" autocomplete="off" autocapitalize="none" spellcheck="false" required></textarea>
+                </label>
+                <select id="walletRestoreCredentialType" hidden aria-hidden="true" tabindex="-1">
+                  <option value="pin" selected>Five-digit PIN</option>
+                </select>
+                <label><span id="walletRestoreCredentialLabel">New five-digit wallet PIN</span>
+                  <input type="password" id="walletRestorePassword" inputmode="numeric" minlength="5" maxlength="5" pattern="[0-9]{5}" autocomplete="new-password" required />
+                </label>
+                <label><span id="walletRestoreConfirmLabel">Confirm five-digit PIN</span>
+                  <input type="password" id="walletRestorePasswordConfirm" inputmode="numeric" minlength="5" maxlength="5" pattern="[0-9]{5}" autocomplete="new-password" required />
+                </label>
+                <p id="walletRestoreCredentialHelp">Use exactly five digits. This PIN encrypts the recovered wallet in this browser.</p>
+                <button class="btn btn-primary" type="submit">Encrypt and recover wallet</button>
+                <button class="btn btn-ghost" type="button" data-wallet-cancel>Cancel</button>
+              </form>
+              <div class="crypto-wallet-form" id="walletPhrasePanel" data-mode="" hidden>
+                <h4>Back up your recovery phrase</h4>
+                <p class="wallet-warning">Anyone with this phrase can control your funds. Write it down and keep it offline. Never share it.</p>
+                <ol class="wallet-recovery-words" id="walletRecoveryWords"></ol>
+                <button class="btn btn-secondary" type="button" id="walletDownloadRecoveryPhrase">Download recovery phrase (.txt)</button>
+                <label class="wallet-backup-confirm"><input id="walletBackupConfirmed" type="checkbox" /> I have safely backed up this phrase.</label>
+                <button class="btn btn-primary" type="button" id="walletConfirmBackup" disabled>I've backed it up — encrypt wallet</button>
+                <button class="btn btn-ghost" type="button" data-wallet-cancel>Cancel</button>
+              </div>
+              <form class="crypto-wallet-form" id="walletBackupForm" hidden>
+                <h4>Verify password to view backup</h4>
+                <p>The recovery phrase is hidden automatically after 60 seconds.</p>
+                <label>Wallet password
+                  <input type="password" id="walletBackupPassword" autocomplete="current-password" required />
+                </label>
+                <button class="btn btn-primary" type="submit">Reveal recovery phrase</button>
+                <button class="btn btn-ghost" type="button" data-wallet-cancel>Cancel</button>
+              </form>
+
+              <div class="crypto-wallet-dashboard" id="walletDashboard" hidden>
+                <section class="wallet-send-panel" id="walletSendSection" aria-labelledby="walletSendHeading" hidden>
+                  <div class="wallet-send-panel-heading">
+                    <span class="eyebrow">BXC Wallet</span>
+                    <h4 id="walletSendHeading">Receive crypto</h4>
+                    <p>Share the matching network address and QR code.</p>
+                  </div>
+                  <div class="wallet-send-receive">
+                    <details class="wallet-send-disclosure" id="walletSendDisclosure" hidden>
+                      <summary class="btn btn-primary">Send</summary>
+                      <form class="crypto-wallet-form" id="walletSendForm">
+                      <h4>Send crypto</h4>
+                      <label class="wallet-ledger-choice" hidden><input id="walletUseLedger" type="checkbox" /> Use connected browser wallet</label>
+                      <label class="wallet-ledger-choice" hidden><input id="walletUseHardwareLedger" type="checkbox" /> Sign with connected hardware wallet</label>
+                      <label>Network
+                        <select id="walletSendNetwork">
+                          <option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option><option value="bsc">BNB Smart Chain (BNB)</option><option value="polygon">Polygon PoS (POL)</option><option value="solana">Solana (SOL)</option>
+                        </select>
+                      </label>
+                      <label>Recipient address<input id="walletSendRecipient" type="text" autocomplete="off" spellcheck="false" required /></label>
+                      <button class="btn btn-secondary" type="button" id="walletScanQrButton">Scan recipient QR</button>
+                      <video class="wallet-qr-video" id="walletScanVideo" playsinline hidden></video>
+                      <label>Amount<input id="walletSendAmount" type="number" min="0.000000001" step="any" required /></label>
+                      <p class="wallet-warning">Transactions are irreversible. Verify the network, address, amount, and fee before sending.</p>
+                      <button class="btn btn-primary" id="walletSendButton" type="submit">Review and send</button>
+                      </form>
+                    </details>
+                    <div class="crypto-wallet-form wallet-receive" id="walletReceiveSection" hidden>
+                      <h4>Receive</h4>
+                      <label>Network
+                        <select id="walletReceiveNetwork">
+                          <option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option><option value="bsc">BNB Smart Chain (BNB)</option><option value="polygon">Polygon PoS (POL)</option><option value="solana">Solana (SOL)</option>
+                        </select>
+                      </label>
+                      <p id="walletReceiveAddress" class="wallet-address-value"></p>
+                      <canvas id="walletReceiveQr" aria-label="QR code for selected receive address"></canvas>
+                      <button class="btn btn-secondary" type="button" id="walletCopyAddress">Copy address</button>
+                    </div>
+                    <form class="crypto-wallet-form wallet-payment-request" id="walletPaymentRequestForm" hidden>
+                      <h4>Request payment</h4>
+                      <label>Network
+                        <select id="walletRequestNetwork">
+                          <option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option><option value="bsc">BNB Smart Chain (BNB)</option><option value="polygon">Polygon PoS (POL)</option><option value="solana">Solana (SOL)</option>
+                        </select>
+                      </label>
+                      <label>Amount (optional)<input id="walletRequestAmount" type="number" min="0.000000001" step="any" placeholder="Any amount" /></label>
+                      <button class="btn btn-primary" id="walletCreatePaymentRequest" type="submit">Create payment request</button>
+                      <p id="walletPaymentRequestStatus" class="wallet-payment-request-status" role="status" aria-live="polite">Unlock the wallet to create a payment request.</p>
+                      <canvas id="walletPaymentRequestQr" aria-label="Payment request QR code" hidden></canvas>
+                      <p id="walletPaymentRequestUri" class="wallet-address-value" hidden></p>
+                      <button class="btn btn-secondary" type="button" id="walletCopyPaymentRequest" hidden>Copy payment request</button>
+                    </form>
+                  </div>
+                  <div class="wallet-addresses" hidden>
+                    <h4>Blockchain addresses</h4>
+                    <p>Each supported network has its own address, logo, balance, and receive QR code.</p>
+                    <div id="walletAddressList"></div>
+                  </div>
+                </section>
+                <p class="wallet-privacy-notice">Blockchain balance, NFT, and transaction lookups use public network services, which can see your IP address and queried public addresses. Never enter a recovery phrase into another website.</p>
+              </div>
+              <p class="crypto-wallet-status" id="cryptoWalletMessage" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <nav class="wallet-activity-links" aria-label="Trading, investments, and shopping">
+            <a class="btn btn-secondary" href="trade.html">Trade and positions</a>
+            <a class="btn btn-secondary" href="profile.html">Activity history</a>
+            <a class="btn btn-secondary" href="investment.html">Investment balances</a>
+            <a class="btn btn-secondary" href="shop.html">Shop</a>
+          </nav>
+          <div class="holdings-list">
+            <h4>Your Assets</h4>
+            <table class="holdings-table">
+              <thead>
+                <tr><th>Asset</th><th>Amount</th><th>Unit Price</th><th>Value in <span id="currencyLabel">USD</span></th><th>24h Change</th></tr>
+              </thead>
+              <tbody id="holdingsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="wallet-grid">
+          <div class="wallet-card card-glass">
+            <h3>Deposit</h3>
+            <p>Fund your wallet from local bank or crypto transfer.</p>
+          </div>
+          <div class="wallet-card card-glass">
+            <h3>Withdraw</h3>
+            <p>Send funds securely to any approved bank account.</p>
+          </div>
+          <div class="wallet-card card-glass">
+            <h3>Transfer</h3>
+            <p>Move funds between wallets and trading accounts instantly.</p>
+          </div>
+          <div class="wallet-card card-glass">
+            <h3>Send</h3>
+            <p>Send crypto or cash to contacts and beneficiaries.</p>
+          </div>
+          <div class="wallet-card card-glass">
+            <h3>Pay Bills</h3>
+            <p>Utility bills, electricity, data, and services.</p>
+          </div>
+            <div class="wallet-card card-glass">
+              <h3>Insurance</h3>
+              <p>Car insurance, home insurance, and protected payments.</p>
+            </div>
+            <div class="wallet-card card-glass">
+              <h3>Mortgage</h3>
+              <p>Pay property mortgage and recurring amortization plans.</p>
+            </div>
+            <div class="wallet-card card-glass">
+              <h3>Vault</h3>
+              <p>Store funds in a protected banking vault before execution.</p>
+            </div>
+        </div>
+
+          <div class="payment-methods card-glass" id="paymentMethodsSection" hidden>
+            <div class="payment-methods-head">
+              <div>
+                <span class="eyebrow">Payment methods</span>
+                <h3>Connect a funding method</h3>
+                <p>Add a bank account for deposits and withdrawals.</p>
+              </div>
+              <div class="payment-method-actions">
+                <button class="btn btn-secondary" type="button" id="addBankAccountBtn">+ Add Bank Account</button>
+              </div>
+            </div>
+
+            <div class="bank-connection-picker">
+              <div class="form-heading">
+                <h4>Choose your bank</h4>
+                <p>Select your region and bank, then choose a secure online connection or enter details manually.</p>
+              </div>
+              <div class="bank-picker-grid">
+                <label>Region<select id="bankRegion">
+                  <option value="caribbean">Caribbean</option>
+                  <option value="usa">United States of America</option>
+                  <option value="uk">United Kingdom</option>
+                </select></label>
+                <label>Bank<select id="bankProvider">
+                  <optgroup label="Caribbean">
+                    <option>Bank of Jamaica</option><option>National Commercial Bank Jamaica</option><option>Scotiabank Jamaica</option><option>FirstCaribbean International Bank</option><option>CIBC Caribbean</option><option>RBC Royal Bank Caribbean</option><option>Republic Bank</option><option>JMMB Bank</option><option>Bank of Trinidad and Tobago</option><option>FirstBank Puerto Rico</option><option>Bank of Saint Lucia</option><option>Republic Bank Barbados</option><option>Butterfield Bank</option><option>Republic Bank Guyana</option>
+                  </optgroup>
+                  <optgroup label="United States of America" hidden>
+                    <option>JPMorgan Chase</option><option>Bank of America</option><option>Wells Fargo</option><option>Citibank</option><option>U.S. Bank</option><option>PNC Bank</option><option>Truist</option><option>Capital One</option><option>TD Bank USA</option><option>Goldman Sachs</option>
+                  </optgroup>
+                  <optgroup label="United Kingdom" hidden>
+                    <option>Barclays</option><option>HSBC UK</option><option>Lloyds Bank</option><option>NatWest</option><option>Royal Bank of Scotland</option><option>Halifax</option><option>Nationwide Building Society</option><option> Santander UK</option><option>Monzo</option><option>Starling Bank</option>
+                  </optgroup>
+                </select></label>
+              </div>
+              <div class="bank-connect-tabs"><button class="bank-connect-tab is-active" type="button" data-bank-mode="online">Secure online connection</button><button class="bank-connect-tab" type="button" data-bank-mode="manual">Enter manually</button></div>
+            </div>
+
+            <form class="payment-form bank-online-form" id="bankOnlineForm" hidden>
+              <div class="form-heading"><h4>Secure online bank connection</h4><p>You will be redirected to your bank's secure authorization page. BillionairesXchange does not collect or store your bank password.</p></div>
+              <div class="online-bank-summary"><strong id="onlineBankName">Bank of Jamaica</strong><span>Secure authorization required</span></div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Continue to secure bank login</button><button class="btn btn-ghost" type="button" data-close-form="bankOnlineForm">Cancel</button></div>
+            </form>
+
+            <form class="payment-form" id="bankAccountForm" hidden>
+              <div class="form-heading">
+                <h4>Bank account details</h4>
+                <p>Your bank information is used only to process approved Treasury transactions.</p>
+              </div>
+              <div class="form-grid">
+                <label>
+                  Bank
+                  <select id="bankName" name="bankName" required>
+                    <option value="">Choose your bank</option>
+                    <option>Bank of Jamaica</option><option>National Commercial Bank Jamaica</option><option>Scotiabank Jamaica</option><option>FirstCaribbean International Bank</option><option>CIBC Caribbean</option><option>RBC Royal Bank Caribbean</option><option>Republic Bank</option><option>JMMB Bank</option><option>Bank of Trinidad and Tobago</option><option>FirstBank Puerto Rico</option><option>Bank of Saint Lucia</option><option>Republic Bank Barbados</option><option>Butterfield Bank</option><option>Republic Bank Guyana</option><option>JPMorgan Chase</option><option>Bank of America</option><option>Wells Fargo</option><option>Citibank</option><option>U.S. Bank</option><option>PNC Bank</option><option>Truist</option><option>Capital One</option><option>TD Bank USA</option><option>Goldman Sachs</option><option>Barclays</option><option>HSBC UK</option><option>Lloyds Bank</option><option>NatWest</option><option>Royal Bank of Scotland</option><option>Halifax</option><option>Nationwide Building Society</option><option>Santander UK</option><option>Monzo</option><option>Starling Bank</option>
+                  </select>
+                </label>
+                <label>
+                  Account holder name
+                  <input type="text" name="accountHolder" autocomplete="name" required />
+                </label>
+                <label>
+                  Account number
+                  <input type="text" name="accountNumber" inputmode="numeric" autocomplete="off" required />
+                </label>
+                <label>
+                  Account type
+                  <select name="accountType" required>
+                    <option value="">Choose account type</option>
+                    <option>Checking</option>
+                    <option>Savings</option>
+                  </select>
+                </label>
+                <label>
+                  Routing or branch number
+                  <input type="text" name="routingNumber" inputmode="numeric" autocomplete="off" required />
+                </label>
+              </div>
+              <div class="form-section-divider">
+                <h4>Billing Address</h4>
+              </div>
+              <div class="form-grid">
+                <label class="form-field-wide">
+                  Street Address
+                  <input type="text" name="billingStreet" autocomplete="street-address" required />
+                </label>
+                <label>
+                  City
+                  <input type="text" name="billingCity" autocomplete="address-level2" required />
+                </label>
+                <label>
+                  State/Province
+                  <input type="text" name="billingState" autocomplete="address-level1" required />
+                </label>
+                <label>
+                  Postal Code
+                  <input type="text" name="billingPostal" autocomplete="postal-code" required />
+                </label>
+                <label class="form-field-wide">
+                  Country
+                  <input type="text" name="billingCountry" autocomplete="country-name" required />
+                </label>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Save Bank Account</button>
+                <button class="btn btn-ghost" type="button" data-close-form="bankAccountForm">Cancel</button>
+              </div>
+            </form>
+
+            <p class="payment-status" id="paymentStatus" role="status" aria-live="polite"></p>
+          </div>
+
+        <div class="atm-locator card-glass">
+          <div class="atm-locator-head">
+            <div>
+              <span class="eyebrow">Nearby ATM</span>
+              <h3>Find an ATM close to your area</h3>
+            </div>
+          </div>
+
+          <div class="atm-search-row">
+            <label>
+              Customer location
+              <input type="text" id="atmLocationInput" placeholder="Enter city, parish, or country" value="Kingston, Jamaica" />
+            </label>
+            <button class="btn btn-primary" type="button" id="findAtmBtn">Find ATM</button>
+          </div>
+
+          <div class="atm-map-layout">
+            <div class="atm-map-wrap">
+              <iframe
+                id="atmMapFrame"
+                title="Nearby ATM map"
+                src="https://www.google.com/maps?q=Kingston%20Jamaica%20ATM&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <div class="atm-list" id="atmList">
+              <div class="atm-item">
+                <strong>Scotiabank ATM</strong>
+                <span>Kingston Central</span>
+                <small>0.7 km away</small>
+              </div>
+              <div class="atm-item">
+                <strong>NCB Branch ATM</strong>
+                <span>Downtown Kingston</span>
+                <small>1.3 km away</small>
+              </div>
+              <div class="atm-item">
+                <strong>FirstCaribbean ATM</strong>
+                <span>New Kingston</span>
+                <small>2.1 km away</small>
+              </div>
+              <div class="atm-item">
+                <strong>JMMB ATM</strong>
+                <span>Half Way Tree</span>
+                <small>3.0 km away</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="site-footer wallet-site-footer">
+      <p>© 2024 BillionairesXchange | Crypto, investment, and secure digital trading.</p>
+    </footer>
+
+    <div id="toast" class="toast" aria-live="polite">Welcome to BillionairesXchange Treasury.</div>
+    <script src="api-config.js"></script>
+    <script src="script.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script>
+      const atmLocationInput = document.getElementById('atmLocationInput');
+      const atmMapFrame = document.getElementById('atmMapFrame');
+      const findAtmBtn = document.getElementById('findAtmBtn');
+
+      const atmLocations = {
+        'kingston, jamaica': [
+          { name: 'Scotiabank ATM', area: 'Kingston Central', distance: '0.7 km away' },
+          { name: 'NCB Branch ATM', area: 'Downtown Kingston', distance: '1.3 km away' },
+          { name: 'FirstCaribbean ATM', area: 'New Kingston', distance: '2.1 km away' },
+          { name: 'JMMB ATM', area: 'Half Way Tree', distance: '3.0 km away' }
+        ],
+        'new york, usa': [
+          { name: 'Chase ATM', area: 'Midtown Manhattan', distance: '0.9 km away' },
+          { name: 'Bank of America ATM', area: 'Upper East Side', distance: '1.8 km away' },
+          { name: 'Citi ATM', area: 'Downtown', distance: '2.4 km away' }
+        ],
+        'barbados': [
+          { name: 'CIBC ATM', area: 'Bridgetown', distance: '1.1 km away' },
+          { name: 'Scotiabank ATM', area: 'Speightstown', distance: '2.6 km away' },
+          { name: 'FirstCaribbean ATM', area: 'Holetown', distance: '3.4 km away' }
+        ]
+      };
+
+      function renderNearbyAtmList(locationText) {
+        const normalized = (locationText || '').trim().toLowerCase();
+        const matches = atmLocations[normalized] || atmLocations['kingston, jamaica'];
+
+        const list = document.getElementById('atmList');
+        list.innerHTML = matches
+          .map((item) => `
+            <div class="atm-item">
+              <strong>${item.name}</strong>
+              <span>${item.area}</span>
+              <small>${item.distance}</small>
+            </div>
+          `)
+          .join('');
+      }
+
+      function updateMapForLocation() {
+        const value = atmLocationInput.value.trim() || 'Kingston, Jamaica';
+        const encodedQuery = encodeURIComponent(`${value} ATM`);
+        atmMapFrame.src = `https://www.google.com/maps?q=${encodedQuery}&output=embed`;
+        renderNearbyAtmList(value);
+      }
+
+      findAtmBtn.addEventListener('click', updateMapForLocation);
+      atmLocationInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          updateMapForLocation();
+        }
+      });
+
+      updateMapForLocation();
+
+      if (new URLSearchParams(window.location.search).get('paymentMethods') === '1') {
+        const paymentMethodsSection = document.getElementById('paymentMethodsSection');
+        paymentMethodsSection.hidden = false;
+        paymentMethodsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+    </script>
+    <script type="module" src="wallet.bundle.js"></script>
+    <script src="site-header.js"></script>
+</body>
+</html>

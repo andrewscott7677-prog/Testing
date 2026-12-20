@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BillionairesXchange | Trade Center</title>
+    <link rel="icon" type="image/png" href="BillionairesXchange-Logo.png" />
+    <meta
+      name="description"
+      content="BillionairesXchange Trade Center - Track assets, manage paper positions, and review execution activity."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="market-history.js"></script>
+  </head>
+  <body class="trade-page">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <img src="BillionairesXchange-Logo.png" alt="BillionairesXchange-Logo.png" width="100" />
+        <div>
+          <p class="brand-name">BillionairesXchange</p>
+          <small>Crypto Trading & Investment</small>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="trade.html">Trade</a>
+        <a href="shop.html">Shop</a>
+        <a href="bot-trading.html">Trading Bot</a>
+        <a href="treasury.html#wallet">Wallet</a>
+        <a href="create-coin.html">Create Coin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="verification.html">Login</a>
+        <a class="btn btn-primary" href="verification.html">Sign Up</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="market-section section-shell" id="markets">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Live assets</span>
+            <h2>Crypto, stocks, commodities, and brand markets</h2>
+          </div>
+        </div>
+
+        <div class="market-overview">
+          <div class="overview-card card-glass">
+            <span>Market cap</span>
+            <strong id="marketCapStat">$0</strong>
+            <small class="trend-up">+2.48%</small>
+          </div>
+          <div class="overview-card card-glass">
+            <span>24h volume</span>
+            <strong id="volumeStat">$0</strong>
+            <small class="trend-up">+7.16%</small>
+          </div>
+          <div class="overview-card card-glass">
+            <span>Dominance</span>
+            <strong id="dominanceStat">BTC 52%</strong>
+            <small class="trend-up">+0.84%</small>
+          </div>
+          <div class="overview-card card-glass fear-greed-card">
+            <span>Fear & Greed</span>
+            <strong>72 / 100</strong>
+            <small class="trend-up">Greed</small>
+          </div>
+        </div>
+
+        <div class="market-dashboard">
+          <div class="market-panel card-glass">
+            <div class="market-toolbar">
+              <div class="filter-row">
+                <button class="filter-chip is-active" data-filter="all" type="button">All</button>
+                <button class="filter-chip" data-filter="layer1" type="button">Coin</button>
+                <button class="filter-chip" data-filter="meme" type="button">Meme</button>
+                <button class="filter-chip" data-filter="stable" type="button">Stable</button>
+              </div>
+              <label class="search-field">
+                <span>Search</span>
+                <input id="marketSearch" type="search" placeholder="Search asset" />
+              </label>
+            </div>
+
+            <div class="asset-grid" id="assetGrid"></div>
+            <p class="market-coin-loading-status" id="marketCoinLoadingStatus" role="status" aria-live="polite">Scroll to load more CoinGecko markets.</p>
+          </div>
+
+          <aside class="watch-panel card-glass">
+            <div class="watch-header">
+              <span class="eyebrow">Watchlist</span>
+              <h3>Top picks</h3>
+            </div>
+            <ul id="watchlist" class="watchlist"></ul>
+          </aside>
+        </div>
+
+      </section>
+
+      <section class="trade-section section-shell" id="trade">
+        <div class="card-glass positions-chart-panel" id="positionsChartPanel">
+          <div class="advanced-trading-layout" id="advancedTradingLayout">
+            <header class="advanced-market-strip">
+              <div class="advanced-market-summary">
+                <span class="positions-market-logo advanced-market-logo" id="advancedMarketLogo" aria-hidden="true">B</span>
+                <strong id="advancedMarketSymbol">BTC / USD</strong>
+                <span class="advanced-paper-badge">PAPER</span>
+                <strong id="advancedMarketPrice">--</strong>
+                <span class="advanced-market-stat">24h Chg<strong id="advancedMarketChange">--</strong></span>
+                <span class="advanced-market-stat">24h High<strong id="advancedMarketHigh">--</strong></span>
+                <span class="advanced-market-stat">24h Low<strong id="advancedMarketLow">--</strong></span>
+                <span class="advanced-market-stat">24h Vol (BTC)<strong id="advancedMarketVolumeBtc">--</strong></span>
+                <span class="advanced-market-stat">24h Vol (USDT)<strong id="advancedMarketVolumeUsdt">--</strong></span>
+                <span class="advanced-market-links">
+                  <a id="advancedNetworksLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Networks</a>
+                  <a id="advancedTokenTagsLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Token Tags</a>
+                </span>
+              </div>
+            </header>
+
+            <aside class="advanced-orderbook" aria-label="Order book">
+              <div class="advanced-rail-heading"><h4>Order Book</h4><span id="advancedOrderBookStatus">Connecting</span></div>
+              <div class="advanced-orderbook-columns"><span>Price (USDT)</span><span>Amount</span><span>Total</span></div>
+              <div class="advanced-orderbook-depth" id="advancedOrderBookDepth" aria-live="polite">
+                <p class="advanced-data-empty">Connecting to live exchange depth...</p>
+              </div>
+              <div class="advanced-orderbook-papery">
+                <div class="advanced-rail-heading"><h4>Paper & Bot Orders</h4><span>LOCAL</span></div>
+                <div class="advanced-orderbook-orders" id="advancedOrderBookOrders">
+                  <p class="advanced-data-empty">No paper or bot orders.</p>
+                </div>
+              </div>
+            </aside>
+
+            <div class="advanced-trading-main">
+              <div class="positions-chart-header">
+                <div>
+                  <div class="positions-chart-title-row">
+                    <h3 id="positionsChartTitle">BTC / USD</h3>
+                    <span class="advanced-live-market-title" id="advancedLiveMarketTitle">Crypto markets</span>
+                  </div>
+                  <div class="positions-market-row">
+                    <div class="positions-market-selector" role="group" aria-label="Select market">
+                      <div class="positions-market-picker">
+                        <button class="positions-market-picker-button" id="positionsMarketPickerButton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="positionsMarketOptions">
+                          <span class="positions-market-logo" id="positionsMarketPickerLogo" aria-hidden="true">B</span>
+                          <span id="positionsMarketPickerText">BTC / USD</span>
+                          <span class="positions-market-picker-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="positions-market-options" id="positionsMarketOptions" role="group" aria-label="Available crypto markets" hidden>
+                          <input id="positionsMarketSearch" type="search" aria-label="Search crypto markets" placeholder="Search coins..." autocomplete="off" />
+                          <div class="positions-market-option-list" id="positionsMarketOptionList"></div>
+                        </div>
+                      </div>
+                      <select id="positionsMarketSelect" class="positions-market-native-select" aria-hidden="true" tabindex="-1">
+                        <option value="BTC" selected>BTC / USD</option>
+                        <option value="XRP">XRP / USD</option>
+                        <option value="BNB">BNB / USD</option>
+                        <option value="ETH">ETH / USD</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="positions-chart-header-actions">
+                  <span class="positions-chart-interval-label" id="positionsChartIntervalLabel" aria-label="Current chart timeframe">1W</span>
+                  <strong id="positionsChartPrice">--</strong>
+                  <button class="advanced-notification-button" id="advancedTradeNotificationButton" type="button" aria-label="Open trade notifications">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0a3 3 0 1 1-6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <span class="advanced-notification-badge" id="advancedTradeNotificationBadge" hidden>0</span>
+                  </button>
+                  <button class="positions-fullscreen-button" id="positionsFullscreenButton" type="button" aria-pressed="false" aria-label="Open Position Market View full screen" title="Toggle chart fullscreen">[ ]</button>
+                </div>
+              </div>
+
+              <div class="advanced-chart-tabs" role="tablist" aria-label="Advanced trading panels">
+                <button type="button" role="tab" id="advancedTabChart" aria-selected="true" aria-controls="advancedPanelChart" data-advanced-tab="chart">Chart</button>
+                <button type="button" role="tab" id="advancedTabInfo" aria-selected="false" aria-controls="advancedPanelInfo" data-advanced-tab="info">Info</button>
+                <button type="button" role="tab" id="advancedTabData" aria-selected="false" aria-controls="advancedPanelData" data-advanced-tab="data">Data</button>
+                <button type="button" role="tab" id="advancedTabAnalysis" aria-selected="false" aria-controls="advancedPanelAnalysis" data-advanced-tab="analysis">Trading Analysis</button>
+                <button type="button" role="tab" id="advancedTabSquare" aria-selected="false" aria-controls="advancedPanelSquare" data-advanced-tab="square">Square</button>
+              </div>
+
+              <section id="advancedPanelChart" class="advanced-tab-panel" role="tabpanel" aria-labelledby="advancedTabChart" data-advanced-panel="chart">
+                <div class="advanced-timebar-wrap">
+                  <div class="advanced-timebar" aria-label="Chart timeframe">
+                    <span>Time</span>
+                    <button type="button" data-chart-interval="1m">1m</button>
+                    <button type="button" data-chart-interval="5m">5M</button>
+                    <button type="button" data-chart-interval="1h">1H</button>
+                    <button type="button" data-chart-interval="4h">4H</button>
+                    <button type="button" data-chart-interval="1w">1W</button>
+                    <div class="advanced-timebar-more-wrap">
+                      <button type="button" class="advanced-timebar-more" id="advancedTimebarMoreButton" aria-label="More time chart options" aria-haspopup="true" aria-expanded="false" aria-controls="advancedTimebarMoreOptions">...</button>
+                      <div class="advanced-timebar-more-options" id="advancedTimebarMoreOptions" role="group" aria-label="Time chart options" hidden>
+                        <strong>Time chart</strong>
+                        <button type="button" data-chart-interval="1s">1s</button>
+                        <button type="button" data-chart-interval="5m">5m</button>
+                        <button type="button" data-chart-interval="15m">15m</button>
+                        <button type="button" data-chart-interval="1h">1H</button>
+                        <button type="button" data-chart-interval="4h">4H</button>
+                        <button type="button" data-chart-interval="1d">1D</button>
+                        <button type="button" data-chart-interval="1w">1W</button>
+                      </div>
+                    </div>
+                    <div class="positions-tools-menu">
+                      <button class="positions-tools-button" id="positionsToolsButton" type="button" aria-expanded="false" aria-controls="positionsToolsOptions">Tools</button>
+                      <div class="positions-tools-options" id="positionsToolsOptions" hidden>
+                        <label class="positions-tools-mode">Pointer
+                          <select id="positionsChartMode" aria-label="Choose chart pointer tool">
+                            <option value="crosshair">Crosshair</option>
+                            <option value="ruler">Ruler</option>
+                            <option value="entry">Chart trade price</option>
+                          </select>
+                        </label>
+                        <button type="button" data-chart-tool="custom-candles">Custom Candlesticks</button>
+                        <button type="button" data-chart-tool="layout">Chart margins</button>
+                        <button type="button" data-chart-layout-action="save">Save layout</button>
+                        <button type="button" data-chart-layout-action="load">Load layout</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="advanced-chart-toolbar" aria-label="Chart tools and trading actions">
+                    <a class="positions-advanced-button" id="positionsAdvancedButton" href="advanced-trading.html" aria-pressed="false">Advanced Trading</a>
+                    <button class="positions-chart-tool-icon" id="positionsTradingViewButton" type="button" aria-label="Open TradingView chart" title="Open TradingView chart" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h7v14H4zM13 9h7v10h-7zM15 5h5v2h-5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="positions-chart-tool-icon" type="button" aria-label="Compare markets" title="Compare markets">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h12m0 0-3-3m3 3-3 3M20 17H8m0 0 3-3m-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="positions-chart-tool-icon" type="button" data-chart-tool="custom-candles" aria-label="Candles" title="Candles and chart styles">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3v4m0 8v6m-2-10h4v4H5zm9-8v6m0 6v6m-2-12h4v6h-4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="positions-chart-tool-icon" id="positionsChartExportButton" type="button" aria-label="Export chart as PNG" title="Export current chart view as PNG">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 16v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="advanced-chart-ai-tools" role="group" aria-label="AI assistant and fiat purchase">
+                      <button class="advanced-ai-button" id="advancedTradeAiButton" type="button" aria-label="Open Gemini chart assistant" title="Ask Gemini about this chart">AI</button>
+                      <button class="advanced-buy-eur-button" type="button" disabled title="EUR purchases require a fiat payment integration">Buy with EUR</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="price">Waiting for live data...</div>
+                <div class="positions-chart-wrap">
+                  <div class="chart-drawing-toolbar is-collapsed" id="chartDrawingToolbar" aria-label="Chart drawing tools">
+                    <button class="chart-drawing-menu-toggle" id="chartDrawingMenuToggle" type="button" aria-label="Open drawing tools" aria-expanded="false" title="Open drawing tools">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="chart-drawing-tool-list" id="chartDrawingToolList" hidden>
+                      <button type="button" data-drawing-tool="cursor" aria-label="Cursor" title="Cursor" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 14 10-7 1-3 7L5 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+                      <button type="button" data-drawing-tool="cross-cursor" aria-label="Cross Cursor" title="Cross Cursor" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+                      <button type="button" data-drawing-tool="trend-line" aria-label="Trend Line" title="Trend Line" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 18 5-6 4 2 7-9m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                      <button type="button" data-drawing-tool="right-arrow" aria-label="Right Arrow" title="Right Arrow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                      <button type="button" data-drawing-tool="fibonacci" aria-label="Fibonacci Retracement" title="Fibonacci Retracement" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 9h10M5 13h7M5 17h4M5 21h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                      <button type="button" data-drawing-tool="rectangle" aria-label="Rectangle" title="Rectangle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+                      <button type="button" data-drawing-tool="measurement" aria-label="Measurement" title="Measurement" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 18 4m-9 0 3 3m0-7 4 4m-1 5 3 3m-7 1 3 3M3 21h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                      <button type="button" data-drawing-toggle="magnet" aria-label="Magnet Mode: off" title="Magnet Mode: snap to OHLC" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14V8a6 6 0 0 1 12 0v6a6 6 0 0 1-12 0zm0-6h4v5H6m8-5h4v5h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                      <button type="button" data-drawing-toggle="continuous" aria-label="Continuous Drawing Mode: off" title="Continuous Drawing Mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2m0-5v5h-5M20 12a8 8 0 0 1-14 5l-2-2m0 5v-5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                      <button type="button" data-drawing-toggle="lock" aria-label="Lock Drawings: off" title="Lock Drawings" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+                      <button type="button" data-drawing-action="hide" aria-label="Hide all Drawings" title="Hide all Drawings" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3 21 21M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.7 10.7 0 0 1 12 5c5.5 0 9 7 9 7a14 14 0 0 1-3.1 3.8M6.2 6.2C4.1 7.6 3 12 3 12s3.5 7 9 7c.8 0 1.6-.2 2.3-.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                      <button type="button" data-drawing-action="delete" aria-label="Delete All Drawings" title="Delete All Drawings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16m-10 4v7m4-7v7M6 7l1 14h10l1-14M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    </div>
+                  </div>
+                  <canvas id="positionsCandleChart" aria-label="Candlestick chart with timestamps for the selected market" title="Scroll over the chart to zoom in and out"></canvas>
+                  <iframe id="positionsExternalMarketChart" class="positions-external-market-chart" title="Selected external market chart" loading="lazy" allowfullscreen hidden></iframe>
+                  <button class="positions-risk-level-button" id="positionsRiskLevelButton" type="button" aria-pressed="true" aria-label="Hide risk levels" title="Hide risk levels">
+                    <svg class="positions-risk-eye-visible" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+                    <svg class="positions-risk-eye-hidden" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3l18 18M10.6 6.7A10 10 0 0 1 12 6.5c6 0 9.5 5.5 9.5 5.5a17 17 0 0 1-3.1 3.5M6.2 6.2A16.7 16.7 0 0 0 2.5 12S6 17.5 12 17.5c1.1 0 2.1-.2 3-.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+                  </button>
+                  <button class="positions-chart-resizer" id="positionsChartResizer" type="button" aria-label="Resize chart" title="Drag to resize chart"></button>
+                  <div class="chart-trade-ticket" id="chartTradeTicket" aria-label="Quick chart trade controls">
+                    <div class="chart-trade-ticket-head" data-ticket-drag-handle>
+                      <span>Quick Trade</span>
+                      <small class="chart-trade-demo-label"></small>
+                      <button type="button" data-ticket-close aria-label="Dock quick trade controls" title="Move below TP/SL">×</button>
+                    </div>
+                    <div class="chart-trade-ticket-actions">
+                      <button class="chart-ticket-buy" type="button" data-ticket-submit="BUY">Buy</button>
+                      <label><span></span><input type="number" min="1" step="any" inputmode="decimal" autocomplete="off" data-ticket-amount placeholder="0.00" aria-label="Trade amount in USDT" required /><small data-ticket-unit>USDT</small></label>
+                      <button class="chart-ticket-sell" type="button" data-ticket-submit="SELL">Sell</button>
+                    </div>
+                    <button class="chart-ticket-undock" type="button" data-ticket-undock hidden>Move to chart</button>
+                    <button class="chart-ticket-resize" type="button" data-ticket-resize aria-label="Resize quick trade controls" title="Drag to resize"></button>
+                  </div>
+                </div>
+                <p id="positionsChartStatus" role="status" aria-live="polite"></p>
+                <section class="advanced-live-market-banner" id="advancedLiveMarketBanner" aria-label="Live market connection and quotes">
+                  <div class="advanced-live-market-heading">
+                    <div class="chart-signal-indicator" id="chartSignalIndicator" data-state="connecting" role="status" aria-live="polite" aria-label="Connecting">
+                      <span class="chart-signal-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span id="chartSignalText">Connecting</span>
+                    </div>
+                  </div>
+                  <div class="advanced-live-market-viewport" id="advancedLiveMarketViewport" role="group" aria-label="Select a live market">
+                    <div class="advanced-live-market-tickers" id="advancedLiveMarketTickers">
+                      <div class="advanced-live-market-group">
+                        <p class="advanced-live-market-empty">Loading live market quotes...</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <div class="advanced-chart-orderbar" id="advancedChartOrderbar">
+                  <input id="positionsOrderQuantity" type="hidden" value="0.00" />
+                  <p id="positionsOrderEstimate" class="positions-order-estimate" role="status" aria-live="polite" hidden>Estimated total: --</p>
+                  <div class="trade-order-side-tabs" role="tablist" aria-label="Order side">
+                    <button type="button" role="tab" aria-selected="true" data-order-side-select="BUY">Buy</button>
+                    <button type="button" role="tab" aria-selected="false" data-order-side-select="SELL">Sell</button>
+                  </div>
+                  <div class="trade-order-panels" data-active-side="BUY">
+                    <section class="trade-order-panel" data-trade-order-side="BUY" aria-label="Buy order">
+                      <div class="trade-order-type-tabs" role="group" aria-label="Buy order type">
+                        <button type="button" data-order-type="limit" aria-pressed="true">Limit</button>
+                        <button type="button" data-order-type="market" aria-pressed="false">Market</button>
+                        <button type="button" data-order-type="stop-limit" aria-pressed="false">Stop Limit</button>
+                      </div>
+                      <label class="trade-order-input-row"><span data-order-price-label>Price</span><input type="number" min="0" step="any" inputmode="decimal" data-order-price aria-label="Buy price" /><span data-order-quote-unit>USDT</span><button type="button" data-order-bbo> BBO </button></label>
+                      <label class="trade-order-input-row"><span>Amount</span><input type="number" min="0" step="any" inputmode="decimal" data-order-amount aria-label="Buy amount" /><span data-order-base-unit>BTC</span></label>
+                      <div class="trade-order-amount-limit"><span>Max Amount</span><strong data-order-max-amount>--</strong></div>
+                      <div class="trade-order-slider"><input type="range" min="0" max="100" step="1" value="0" data-order-slider aria-label="Buy amount percentage" /><div><button type="button" data-order-percent="0">0%</button><button type="button" data-order-percent="25">25%</button><button type="button" data-order-percent="50">50%</button><button type="button" data-order-percent="75">75%</button><button type="button" data-order-percent="100">100%</button></div></div>
+                      <label class="trade-order-input-row"><span>Total</span><input type="text" readonly data-order-total aria-label="Buy total" /><span data-order-quote-unit>USDT</span></label>
+                      <label class="trade-order-tpsl-toggle"><input type="checkbox" data-order-tpsl-toggle /><span>TP/SL</span></label>
+                      <div class="trade-order-tpsl-fields" data-order-tpsl-fields hidden>
+                        <label>Take Profit<input type="number" min="0" step="any" inputmode="decimal" data-order-take-profit /></label>
+                        <label>Stop Loss<input type="number" min="0" step="any" inputmode="decimal" data-order-stop-loss /></label>
+                      </div>
+                      <div class="trade-order-meta"><span>Available</span><strong data-order-available>--</strong><span>Max Buy</span><button type="button" data-order-max-action data-order-max>--</button><span>Est. Fee</span><strong data-order-fee>--</strong></div>
+                      <button class="btn positions-buy-button trade-order-submit" id="positionsChartBuyButton" type="button" disabled>Buy BTC</button>
+                    </section>
+                    <section class="trade-order-panel" data-trade-order-side="SELL" aria-label="Sell order">
+                      <div class="trade-order-type-tabs" role="group" aria-label="Sell order type">
+                        <button type="button" data-order-type="limit" aria-pressed="true">Limit</button>
+                        <button type="button" data-order-type="market" aria-pressed="false">Market</button>
+                        <button type="button" data-order-type="stop-limit" aria-pressed="false">Stop Limit</button>
+                      </div>
+                      <label class="trade-order-input-row"><span data-order-price-label>Price</span><input type="number" min="0" step="any" inputmode="decimal" data-order-price aria-label="Sell price" /><span data-order-quote-unit>USDT</span><button type="button" data-order-bbo>BBO</button></label>
+                      <label class="trade-order-input-row"><span>Amount</span><input type="number" min="0" step="any" inputmode="decimal" data-order-amount aria-label="Sell amount" /><span data-order-base-unit>BTC</span></label>
+                      <div class="trade-order-amount-limit"><span>Max Amount</span><strong data-order-max-amount>--</strong></div>
+                      <div class="trade-order-slider"><input type="range" min="0" max="100" step="1" value="0" data-order-slider aria-label="Sell amount percentage" /><div><button type="button" data-order-percent="0">0%</button><button type="button" data-order-percent="25">25%</button><button type="button" data-order-percent="50">50%</button><button type="button" data-order-percent="75">75%</button><button type="button" data-order-percent="100">100%</button></div></div>
+                      <label class="trade-order-input-row"><span>Total</span><input type="text" readonly data-order-total aria-label="Sell total" /><span data-order-quote-unit>USDT</span></label>
+                      <label class="trade-order-tpsl-toggle"><input type="checkbox" data-order-tpsl-toggle /><span>TP/SL</span></label>
+                      <div class="trade-order-tpsl-fields" data-order-tpsl-fields hidden>
+                        <label>Take Profit<input type="number" min="0" step="any" inputmode="decimal" data-order-take-profit /></label>
+                        <label>Stop Loss<input type="number" min="0" step="any" inputmode="decimal" data-order-stop-loss /></label>
+                      </div>
+                      <div class="trade-order-meta"><span>Available</span><strong data-order-available>--</strong><span>Max Sell</span><button type="button" data-order-max-action data-order-max>--</button><span>Est. Fee</span><strong data-order-fee>--</strong></div>
+                      <button class="btn positions-sell-button trade-order-submit" id="positionsChartSellButton" type="button" disabled>Sell BTC</button>
+                    </section>
+                  </div>
+                  <div class="chart-trade-ticket-dock" id="chartTradeTicketDock" aria-label="Docked quick trade controls"></div>
+                  <div class="trade-order-legacy-risk" hidden>
+                    <input id="positionsTakeProfitInput" type="number" min="0.00000001" step="any" inputmode="decimal" />
+                    <input id="positionsStopLossInput" type="number" min="0.00000001" step="any" inputmode="decimal" />
+                  </div>
+                </div>
+              </section>
+
+              <section id="advancedPanelInfo" class="advanced-tab-panel" role="tabpanel" aria-labelledby="advancedTabInfo" data-advanced-panel="info" hidden>
+                <h3>Market information</h3>
+                <p>Network and token details open from the selected market’s verified listing.</p>
+                <p id="advancedInfoStatus" class="advanced-data-empty">Select a market to view its available information.</p>
+              </section>
+              <section id="advancedPanelData" class="advanced-tab-panel" role="tabpanel" data-advanced-panel="data" hidden>
+                <h3>Market data</h3>
+                <p>24-hour statistics are shown in the market header. Candlestick history is available in the Chart tab.</p>
+              </section>
+              <section id="advancedPanelAnalysis" class="advanced-tab-panel" role="tabpanel" aria-labelledby="advancedTabAnalysis" data-advanced-panel="analysis" hidden>
+                <h3>Trading Analysis</h3>
+                <div aria-live="polite">
+                  <div class="ai-analyst-heading">
+                    <div class="advanced-analyst-identity">
+                      <span class="positions-market-logo" id="advancedAnalystMarketLogo" aria-hidden="true">--</span>
+                      <div>
+                      <span class="eyebrow">Adaptive Market Analyst</span>
+                      <h4 id="advancedAnalystRecommendation">Waiting for analyst data</h4>
+                      </div>
+                    </div>
+                    <span class="ai-confidence" id="advancedAnalystConfidence">--</span>
+                  </div>
+                  <p class="advanced-data-empty" id="advancedAnalystStatus">Waiting for chart candles.</p>
+                  <p id="advancedAnalystReason">The latest Adaptive Market Analyst signal will appear here.</p>
+                  <div class="ai-signal-grid">
+                    <span>Momentum <strong id="advancedAnalystMomentum">--</strong></span>
+                    <span>Trend <strong id="advancedAnalystTrend">--</strong></span>
+                    <span>Volatility <strong id="advancedAnalystVolatility">--</strong></span>
+                  </div>
+                  <small id="advancedAnalystUpdated">Historical results do not predict future performance.</small>
+                  <div class="advanced-analyst-controls">
+                    <button class="btn btn-ghost" id="advancedAnalystPlayButton" type="button" aria-label="Play market analysis" disabled>
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
+                      <span id="advancedAnalystPlayLabel">Play analysis</span>
+                    </button>
+                    <span id="advancedAnalystPlayStatus" role="status" aria-live="polite"></span>
+                  </div>
+                </div>
+              </section>
+              <section id="advancedPanelSquare" class="advanced-tab-panel" role="tabpanel" aria-labelledby="advancedTabSquare" data-advanced-panel="square" hidden>
+                <h3>Square</h3>
+                <p>BXC Square is not connected to this trading view yet.</p>
+              </section>
+
+            </div>
+            <aside class="advanced-market-rail" aria-label="Markets and paper trades">
+              <section class="advanced-rail-section">
+                <div class="advanced-rail-heading"><h4>Markets</h4><span>Spot</span></div>
+                <div class="advanced-market-categories" role="group" aria-label="Market type">
+                  <button type="button" data-market-category="all" aria-pressed="true">Crypto</button>
+                  <button type="button" data-market-category="new" aria-pressed="false">New</button>
+                  <button type="button" data-market-category="futures" aria-pressed="false"><svg class="advanced-market-category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5m0 14h16M8 15l4-4 3 2 5-6m-4 0h4v4" /></svg>Futures</button>
+                  <button type="button" data-market-category="stocks" aria-pressed="false"><svg class="advanced-market-category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19h16M6 17v-5h3v5m3 0V7h3v10m3 0v-8h3v8" /></svg>Stocks</button>
+                  <button type="button" data-market-category="options" aria-pressed="false"><svg class="advanced-market-category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5h5m-5 0v14m0-7h7m0 0 5-5m-5 5 5 5m0-10h2m-2 10h2" /><circle cx="5" cy="5" r="1.5" /><circle cx="5" cy="19" r="1.5" /><circle cx="12" cy="12" r="1.5" /></svg>Options</button>
+                  <button type="button" data-market-category="indices" aria-pressed="false"><svg class="advanced-market-category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h7M4 12h12M4 18h16" /><circle cx="14" cy="6" r="1.5" /><circle cx="19" cy="12" r="1.5" /></svg>Indices</button>
+                  <button type="button" data-market-category="forex" aria-pressed="false"><svg class="advanced-market-category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3m4 11H5l3 3" /><path d="M10 10v4m-2-2h4m4-2v4m-2-2h4" /></svg>Forex</button>
+                </div>
+                <div class="advanced-quote-tabs" role="group" aria-label="Filter markets by quote token">
+                  <button type="button" data-market-quote="USDC" aria-pressed="false">USDC</button>
+                  <button type="button" data-market-quote="USDT" aria-pressed="true">USDT</button>
+                  <button type="button" data-market-quote="U" aria-pressed="false">U</button>
+                  <button type="button" data-market-quote="USD1" aria-pressed="false">USD1</button>
+                  <button type="button" data-market-quote="USD" aria-pressed="false">USD</button>
+                  <button type="button" data-market-quote="BNB" aria-pressed="false">BNB</button>
+                  <button type="button" data-market-quote="BTC" aria-pressed="false">BTC</button>
+                </div>
+                <p id="advancedMarketFilterStatus" class="advanced-data-empty" role="status" hidden></p>
+                <label class="advanced-market-search">
+                  <span class="sr-only">Search loaded markets</span>
+                  <input id="advancedMarketSearch" type="search" placeholder="Search markets" autocomplete="off" />
+                </label>
+                <div class="advanced-market-list" id="advancedMarketList" aria-label="Available markets"></div>
+              </section>
+              <section class="advanced-rail-section advanced-paper-trades-section">
+                <div class="advanced-rail-heading"><h4>Market Trades</h4><span class="advanced-paper-badge">PAPER</span></div>
+                <p class="advanced-rail-caption">Recent paper orders from this account</p>
+                <div class="advanced-paper-trades" id="advancedPaperTrades" aria-live="polite">
+                  <p class="advanced-data-empty">Paper orders will appear here.</p>
+                </div>
+              </section>
+            </aside>
+            <section class="advanced-orders-footer" id="advancedOrdersFooter" aria-label="Orders and trade history">
+              <div class="advanced-orders-toolbar">
+                <div class="advanced-orders-tabs" role="tablist" aria-label="Orders and account activity">
+                  <button type="button" role="tab" data-orders-view="open" aria-selected="true">Open Orders <span id="advancedOpenOrdersCount">(0)</span></button>
+                  <button type="button" role="tab" data-orders-view="history" aria-selected="false">Order History</button>
+                  <button type="button" role="tab" data-orders-view="trades" aria-selected="false">Trade History</button>
+                  <button type="button" role="tab" data-orders-view="funds" aria-selected="false">Funds</button>
+                  <button type="button" role="tab" data-orders-view="holdings" aria-selected="false">Assets</button>
+                  <button type="button" role="tab" data-orders-view="market-trades" aria-selected="false">Market Trades</button>
+                  <button type="button" role="tab" data-orders-view="my-trades" aria-selected="false">My Trades</button>
+                </div>
+                <div class="advanced-orders-actions">
+                  <label><input id="advancedHideOtherPairs" type="checkbox" /> Hide Other Pairs</label>
+                  <button id="advancedCancelAllOrders" type="button" disabled title="There are no pending paper orders to cancel">Cancel All</button>
+                </div>
+              </div>
+              <div class="advanced-orders-table-wrap">
+                <table class="advanced-orders-table">
+                  <thead><tr>
+                    <th>Date</th><th>Pair</th><th>Type</th><th>Side</th><th>Price</th><th>Amount</th><th>Amount per Iceberg Order</th><th>Filled</th><th>Total</th><th>Trigger Conditions</th><th>SOR</th><th>AOR</th><th>TP/SL</th><th>Cancel All</th>
+                  </tr></thead>
+                  <tbody id="advancedOrdersTableBody"></tbody>
+                </table>
+              </div>
+              <div class="advanced-orders-empty" id="advancedOrdersEmpty" role="status">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="29" height="37" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 12h17v11H14zM14 29h17M14 34h10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="36" r="8" fill="currentColor"/><path d="M38 31.5v5m0 2v.1" stroke="#171a20" stroke-width="2" stroke-linecap="round"/></svg>
+                <p id="advancedOrdersEmptyText">You have no open orders.</p>
+              </div>
+            </section>
+            </div>
+            <dialog class="positions-tool-dialog" id="positionsToolDialog" aria-labelledby="positionsToolDialogTitle">
+            <form id="positionsToolForm">
+              <div class="positions-tool-dialog-head">
+                <h3 id="positionsToolDialogTitle">Chart tool</h3>
+                <button class="btn btn-ghost" type="button" data-chart-tool-close aria-label="Close chart tool">Close</button>
+              </div>
+              <fieldset data-chart-tool-panel="custom-candles" hidden>
+                <legend>Chart style</legend>
+                <input type="hidden" name="chartType" value="candles" />
+                <div class="chart-style-icon-group" role="group" aria-label="Chart style">
+                  <button class="positions-chart-tool-icon" type="button" data-chart-type="candles" aria-label="Candles" title="Candles" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4m0 8v6m-2-10h4v4H5zm9-8v6m0 6v6m-2-12h4v6h-4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="positions-chart-tool-icon" type="button" data-chart-type="bars" aria-label="Bars" title="Bars" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16m-3-11h6m9-5v16m-3-7h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </button>
+                  <button class="positions-chart-tool-icon" type="button" data-chart-type="line" aria-label="Line" title="Line" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 5-6 4 3 8-9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="positions-chart-tool-icon" type="button" data-chart-type="area" aria-label="Area" title="Area" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 5-6 4 3 8-9v14H3z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+                <div class="positions-tool-form-row" data-candle-style-controls>
+                  <label>Body width (% of candle spacing)<input name="candleBodyWidth" type="number" min="10" max="90" step="1" required /></label>
+                  <label>Wick width (px)<input name="candleWickWidth" type="number" min="1" max="5" step="1" required /></label>
+                </div>
+              </fieldset>
+              <fieldset data-chart-tool-panel="layout" hidden>
+                <legend>Chart margins</legend>
+                <div class="positions-tool-form-row">
+                  <label>Top (px)<input name="marginTop" type="number" min="0" max="80" step="1" required /></label>
+                  <label>Right price scale (px)<input name="marginRight" type="number" min="40" max="180" step="1" required /></label>
+                  <label>Bottom time scale (px)<input name="marginBottom" type="number" min="20" max="100" step="1" required /></label>
+                  <label>Left (px)<input name="marginLeft" type="number" min="0" max="100" step="1" required /></label>
+                </div>
+                <small>Keep the combined left and right margins smaller than the chart width.</small>
+              </fieldset>
+              <p class="positions-tool-dialog-status" id="positionsToolDialogStatus" role="status"></p>
+              <div class="positions-tool-dialog-actions">
+                <button class="btn btn-ghost" type="button" data-chart-tool-close>Cancel</button>
+                <button class="btn btn-primary" type="submit">Apply</button>
+              </div>
+            </form>
+          </dialog>
+        </div>
+        <dialog class="trade-balance-dialog" id="tradeBalanceDialog" aria-labelledby="tradeBalanceDialogTitle">
+          <form id="tradeBalanceForm">
+            <h3 id="tradeBalanceDialogTitle">Trade balance</h3>
+            <p id="tradeBalanceDialogDescription"></p>
+            <label for="tradeBalanceAmount">Amount (USDT)</label>
+            <input id="tradeBalanceAmount" type="number" min="0.01" step="0.01" required />
+            <div class="trade-balance-dialog-actions">
+              <button class="btn btn-ghost" id="tradeBalanceCancel" type="button">Cancel</button>
+              <button class="btn btn-primary" type="submit" id="tradeBalanceSubmit">Confirm</button>
+            </div>
+          </form>
+        </dialog>
+        <div class="trade-balances card-glass" aria-label="Trade account balances">
+          <div class="trade-balance-card">
+            <span class="eyebrow">Trade balance</span>
+            <strong id="paperBalanceSummary">$10,000.00</strong>
+          </div>
+          <div class="trade-balance-card">
+            <span class="eyebrow">Realized trade results</span>
+            <div class="trade-balance-performance" aria-label="Realized trade results">
+              <span>Gains <strong id="tradeRealizedGains">$0.00</strong></span>
+              <span>Losses <strong id="tradeRealizedLosses">$0.00</strong></span>
+            </div>
+          </div>
+          <div class="trade-balance-card">
+            <span class="eyebrow">Account balance</span>
+            <strong id="tradeAccountBalance">$0.00</strong>
+          </div>
+          <div class="trade-balance-actions" aria-label="Balance actions">
+            <button class="btn btn-primary" id="tradeDepositButton" type="button" aria-expanded="false" aria-controls="tradeBalanceDialog">Deposit from bank</button>
+            <button class="btn btn-ghost" id="tradeTransferButton" type="button" aria-expanded="false" aria-controls="tradeBalanceDialog">Transfer profits</button>
+          </div>
+        </div>
+        <div class="terminal-lower-grid">
+          <div class="card-glass data-panel">
+            <div class="panel-title"><div><span class="eyebrow">Positions</span><h3>Open positions</h3></div><strong id="paperBalance">10,000.00 USDT</strong></div>
+            <div id="positionsList" class="empty-state">No open paper positions.</div>
+          </div>
+          <div class="card-glass data-panel orders-history">
+            <div class="panel-title"><div><span class="eyebrow">Execution log</span><h3>Recent orders</h3></div><button class="text-button" id="clearOrders" type="button">Clear</button></div>
+            <div id="ordersList" class="orders-list"><div class="empty-state">Your paper orders will appear here.</div></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <dialog class="advanced-gemini-dialog" id="advancedGeminiDialog" aria-labelledby="advancedGeminiTitle">
+      <div class="advanced-gemini-header">
+        <div>
+          <span class="eyebrow">Chart assistant</span>
+          <h3 id="advancedGeminiTitle">Gemini Market Analysis</h3>
+        </div>
+        <button class="btn btn-ghost" id="advancedGeminiClose" type="button" aria-label="Close Gemini assistant">×</button>
+      </div>
+      <p class="advanced-gemini-note">Gemini reviews the selected market and recent chart candles. This is informational, not financial advice.</p>
+      <div class="advanced-gemini-messages" id="advancedGeminiMessages" aria-live="polite" aria-label="Gemini conversation"></div>
+      <form class="advanced-gemini-form" id="advancedGeminiForm">
+        <label class="sr-only" for="advancedGeminiInput">Ask Gemini about this chart</label>
+        <textarea id="advancedGeminiInput" rows="2" maxlength="500" placeholder="Ask a follow-up about this market..." required></textarea>
+        <button class="btn btn-primary" id="advancedGeminiSend" type="submit">Send</button>
+      </form>
+      <p class="advanced-gemini-status" id="advancedGeminiStatus" role="status" aria-live="polite"></p>
+    </dialog>
+
+    <footer class="site-footer">
+      <p>© 2024 BillionairesXchange | Crypto, investment, and secure digital trading.</p>
+    </footer>
+
+    <div id="toast" class="toast" aria-live="polite">Welcome to BillionairesXchange Trade Center.</div>
+
+    <script>
+      const tradeSection = document.getElementById('trade');
+      const marketsSection = document.getElementById('markets');
+      marketsSection.before(tradeSection);
+    </script>
+    <script src="api-config.js"></script>
+    <script src="paper-account.js"></script>
+    <script src="script.js"></script>
+    <script>
+      (() => {
+        const tableBody = document.getElementById('advancedOrdersTableBody');
+        if (!tableBody) return;
+
+        const accountKey = (key) => window.makingsAccountStorageKey?.(key) || key;
+        const readArray = (key) => {
+          try {
+            const value = JSON.parse(localStorage.getItem(key) || '[]');
+            return Array.isArray(value) ? value : [];
+          } catch (_) {
+            return [];
+          }
+        };
+        const formatValue = (value) => Number.isFinite(Number(value))
+          ? `$${Number(value).toLocaleString('en-US', { minimumFractionDigits: Number(value) < 1 ? 5 : 2, maximumFractionDigits: Number(value) < 1 ? 5 : 2 })}`
+          : '$0.00';
+
+        const render = (view) => {
+          const orders = readArray(accountKey('makingsPaperOrders'));
+          const positions = readArray(accountKey('makingsPositionMarketPositions'));
+          const statusFor = (order) => {
+            const status = String(order.status || '').toUpperCase();
+            if (status) return status;
+            return String(order.type || 'MARKET').toUpperCase() === 'MARKET' ? 'FILLED' : 'OPEN';
+          };
+          const openOrders = orders.filter((order) => ['OPEN', 'PENDING', 'PARTIALLY_FILLED'].includes(statusFor(order)));
+
+          document.querySelectorAll('[data-orders-view]').forEach((tab) => {
+            tab.setAttribute('aria-selected', String(tab.dataset.ordersView === view));
+          });
+          const openCount = document.getElementById('advancedOpenOrdersCount');
+          if (openCount) openCount.textContent = `(${openOrders.length})`;
+
+          let rows = [];
+          if (view === 'open') rows = openOrders;
+          else if (view === 'history') rows = orders;
+          else if (view === 'trades' || view === 'market-trades' || view === 'my-trades') rows = orders.filter((order) => statusFor(order) === 'FILLED');
+          else if (view === 'holdings') rows = positions.map((position) => ({ symbol: position.symbol, side: 'HOLDING', type: 'SPOT', quantity: position.quantity, price: position.averagePrice, filled: position.quantity, time: position.time || Date.now(), status: 'OPEN' }));
+          else if (view === 'funds') {
+            const balance = Number(localStorage.getItem(accountKey('makingsPositionMarketBalance')) || 10000);
+            rows = [{ symbol: 'USDT', side: 'AVAILABLE', type: 'BALANCE', quantity: balance, price: 1, filled: balance, time: Date.now(), status: 'AVAILABLE' }];
+          }
+
+          tableBody.replaceChildren();
+          const empty = document.getElementById('advancedOrdersEmpty');
+          const emptyText = document.getElementById('advancedOrdersEmptyText');
+          if (!rows.length) {
+            if (empty) empty.hidden = false;
+            if (emptyText) {
+              const labels = { open: 'You have no open orders.', history: 'You have no order history.', trades: 'You have no trade history.', 'market-trades': 'You have no market trades.', 'my-trades': 'You have no trade history.', funds: 'No fund activity.', holdings: 'You have no open holdings.' };
+              emptyText.textContent = labels[view] || 'No records found.';
+            }
+            return;
+          }
+          if (empty) empty.hidden = true;
+
+          rows.forEach((order) => {
+            const row = document.createElement('tr');
+            const quantity = Number(order.quantity) || 0;
+            const price = Number(order.price) || 0;
+            const filled = Number(order.filled ?? (statusFor(order) === 'FILLED' ? quantity : 0));
+            const values = [
+              new Date(order.time || Date.now()).toLocaleString([], { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+              `${String(order.symbol || 'USDT').toUpperCase()}/USDT`,
+              String(order.type || 'MARKET').toUpperCase(),
+              String(order.side || '--').toUpperCase(),
+              formatValue(price),
+              quantity.toLocaleString('en-US', { maximumFractionDigits: 8 }),
+              '--',
+              filled.toLocaleString('en-US', { maximumFractionDigits: 8 }),
+              formatValue(quantity * price),
+              '--', '--', '--',
+              order.stopLoss || order.takeProfit ? `SL ${order.stopLoss ? formatValue(order.stopLoss) : '--'} / TP ${order.takeProfit ? formatValue(order.takeProfit) : '--'}` : '--',
+              statusFor(order)
+            ];
+            values.forEach((value) => { const cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell); });
+            tableBody.appendChild(row);
+          });
+
+          const cancelAll = document.getElementById('advancedCancelAllOrders');
+          if (cancelAll) cancelAll.disabled = openOrders.length === 0;
+        };
+
+        document.querySelectorAll('[data-orders-view]').forEach((tab) => {
+          tab.addEventListener('click', () => render(tab.dataset.ordersView || 'open'));
+        });
+
+        document.getElementById('advancedCancelAllOrders')?.addEventListener('click', () => {
+          const key = accountKey('makingsPaperOrders');
+          const orders = readArray(key);
+          const remaining = orders.filter((order) => {
+            const status = String(order.status || '').toUpperCase();
+            return !['OPEN', 'PENDING', 'PARTIALLY_FILLED'].includes(status);
+          });
+          localStorage.setItem(key, JSON.stringify(remaining));
+          render('open');
+        });
+
+        window.addEventListener('storage', () => render(document.querySelector('[data-orders-view][aria-selected="true"]')?.dataset.ordersView || 'open'));
+        window.addEventListener('makings:paper-storage-updated', () => render(document.querySelector('[data-orders-view][aria-selected="true"]')?.dataset.ordersView || 'open'));
+        render(document.querySelector('[data-orders-view][aria-selected="true"]')?.dataset.ordersView || 'open');
+      })();
+    </script>
+    <script type="module" src="auth.js"></script>
+    <script src="site-header.js"></script>
+</body>
+</html>

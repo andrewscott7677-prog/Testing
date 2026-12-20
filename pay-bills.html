@@ -1,0 +1,666 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BillionairesXchange | Pay Bills</title>
+    <link rel="icon" type="image/png" href="BillionairesXchange-Logo.png" />
+    <meta
+      name="description"
+      content="Pay bills by selecting your country, utility company, and payment preferences."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <img src="BillionairesXchange-Logo.png" alt="BillionairesXchange-Logo.png" width="100" />
+        <div>
+          <p class="brand-name">BillionairesXchange</p>
+          <small>Crypto Trading &amp; Investment</small>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="trade.html">Trade</a>
+        <a href="shop.html">Shop</a>
+        <a href="bot-trading.html">Trading Bot</a>
+        <a href="treasury.html#wallet">Wallet</a>
+        <a href="create-coin.html">Create Coin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="verification.html">Login</a>
+        <a class="btn btn-primary" href="verification.html">Sign Up</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="bill-payment-page section-shell" aria-labelledby="payBillsHeading">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Utilities</span>
+            <h2 id="payBillsHeading">Pay Bills</h2>
+          </div>
+          <a class="btn btn-secondary" href="treasury.html#wallet">Back to Treasury</a>
+        </div>
+
+        <div class="card-glass bill-payment-card">
+          <div class="bill-payment-layout">
+            <div class="bill-payment-form-panel">
+              <h3>Set up your utility payment</h3>
+
+              <form class="bill-payment-form" id="billPaymentForm">
+                <div class="bill-flow-progress">
+                  <span id="billFlowStepText" aria-live="polite">Step 1 of 7: Country</span>
+                  <progress id="billFlowProgress" value="1" max="7" aria-label="Bill payment setup progress"></progress>
+                </div>
+
+                <section class="bill-flow-step" data-bill-flow-step="0" aria-labelledby="billCountryStepHeading">
+                  <h4 id="billCountryStepHeading">Choose country</h4>
+                  <label for="countrySelect">
+                    Country for bill payment
+                    <select id="countrySelect" name="country" required>
+                      <option value="">Select country</option>
+                      <option value="united-states">United States</option>
+                      <option value="united-kingdom">United Kingdom</option>
+                      <option value="canada">Canada</option>
+                      <option value="jamaica">Jamaica</option>
+                      <option value="trinidad-tobago">Trinidad &amp; Tobago</option>
+                    </select>
+                  </label>
+                  <div class="form-grid country-subdivision-field" id="billSubdivisionField" hidden>
+                    <label for="billSubdivision">
+                      <span id="billSubdivisionLabel">Region / subdivision</span>
+                      <select id="billSubdivision" name="subdivision" required>
+                        <option value="">Choose subdivision</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-primary" type="button" data-bill-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-bill-flow-step="1" aria-labelledby="billCompanyStepHeading" hidden>
+                  <h4 id="billCompanyStepHeading">Choose utility company</h4>
+                  <label for="companySelect">
+                    Utility company
+                    <select id="companySelect" name="company" required>
+                      <option value="">Choose a country first</option>
+                    </select>
+                  </label>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-secondary" type="button" data-bill-back>Back</button>
+                    <button class="btn btn-primary" type="button" data-bill-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-bill-flow-step="2" aria-labelledby="billCryptoStepHeading" hidden>
+                  <h4 id="billCryptoStepHeading">Choose crypto coin</h4>
+                  <div class="crypto-coin-picker">
+                    <span class="crypto-coin-picker-label">Crypto Coin</span>
+                    <input id="cryptoCurrency" name="cryptoCurrency" type="hidden" />
+                    <button class="crypto-coin-trigger" id="cryptoCoinToggle" type="button" aria-expanded="false" aria-controls="cryptoCoinList">Choose a crypto coin</button>
+                    <div class="crypto-coin-list" id="cryptoCoinList" role="listbox" aria-label="Available crypto coins" aria-describedby="cryptoListStatus" hidden></div>
+                    <span class="crypto-list-status" id="cryptoListStatus" role="status" aria-live="polite">Select BTC, ETH, XRP, or SOL.</span>
+                  </div>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-secondary" type="button" data-bill-back>Back</button>
+                    <button class="btn btn-primary" type="button" data-bill-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-bill-flow-step="3" aria-labelledby="billPaymentTypeStepHeading" hidden>
+                  <h4 id="billPaymentTypeStepHeading">Choose payment type</h4>
+                  <label for="paymentType">
+                    Payment type
+                    <select id="paymentType" name="paymentType" required>
+                      <option value="wallet-payment">Wallet</option>
+                      <option value="bxc-card">BXC Card</option>
+                    </select>
+                  </label>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-secondary" type="button" data-bill-back>Back</button>
+                    <button class="btn btn-primary" type="button" data-bill-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-bill-flow-step="4" aria-labelledby="billAccountNameStepHeading" hidden>
+                  <h4 id="billAccountNameStepHeading">Enter account name</h4>
+                  <label for="accountName">
+                    Name on utility account
+                    <input id="accountName" name="accountName" type="text" placeholder="e.g. Maria Thompson" required />
+                  </label>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-secondary" type="button" data-bill-back>Back</button>
+                    <button class="btn btn-primary" type="button" data-bill-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-bill-flow-step="5" aria-labelledby="billAccountNumberStepHeading" hidden>
+                  <h4 id="billAccountNumberStepHeading">Enter utility account number</h4>
+                  <label for="accountNumber">
+                    Utility account number
+                    <input id="accountNumber" name="accountNumber" type="text" placeholder="Account or customer reference" required />
+                  </label>
+                  <div class="bill-flow-actions">
+                    <button class="btn btn-secondary" type="button" data-bill-back>Back</button>
+                    <button class="btn btn-primary" type="button" data-bill-next>Next</button>
+                  </div>
+                </section>
+
+                <section class="bill-flow-step" data-bill-flow-step="6" aria-labelledby="billAmountStepHeading" hidden>
+                  <h4 id="billAmountStepHeading">Enter bill amount</h4>
+                  <div class="form-grid">
+                    <label for="billAmount">
+                      Bill amount
+                      <div class="bill-amount-input-wrap">
+                        <span class="bill-amount-currency" id="billCurrencyLabel" aria-hidden="true">USD</span>
+                        <input id="billAmount" name="billAmount" type="number" min="0.01" max="1000000" step="0.01" placeholder="0.00" required />
+                      </div>
+                    </label>
+                    <label for="billingPeriod">
+                      Billing period
+                      <select id="billingPeriod" name="billingPeriod">
+                        <option value="monthly">Monthly</option>
+                        <option value="quarterly">Quarterly</option>
+                        <option value="annual">Annual</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="bill-payment-summary" id="companySummary" aria-live="polite">
+                    <strong>Available provider</strong>
+                    <span>Select a country to see the utility company options for your region.</span>
+                  </div>
+                  <div class="bill-payment-summary" id="cryptoQuote" aria-live="polite">
+                    <strong>Estimated crypto amount</strong>
+                    <span>Choose a country, enter your bill amount, and select a cryptocurrency to see an estimate.</span>
+                  </div>
+                  <div class="bill-payment-result" id="paymentResult" role="status" aria-live="polite" hidden></div>
+                  <div class="bill-flow-actions bill-payment-actions">
+                    <button class="btn btn-secondary" type="button" data-bill-back>Back</button>
+                    <div class="bill-flow-actions-end">
+                      <button class="btn btn-ghost" type="reset">Reset</button>
+                      <button class="btn btn-primary" type="submit">Send review</button>
+                    </div>
+                  </div>
+                </section>
+              </form>
+            </div>
+
+            <aside class="bill-payment-side">
+              <h3>Fast payment checklist</h3>
+              <p>Have these ready before you submit the payment request:</p>
+              <ul>
+                <li>Valid country and active utility provider</li>
+                <li>Account name exactly as it appears on the bill</li>
+                <li>Utility account number or customer reference</li>
+                <li>Cryptocurrency to use for the wallet payment request</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="api-config.js"></script>
+    <script type="module">
+      import { app, auth, db } from './firebase-client.js';
+      import COUNTRY_SUBDIVISIONS from './country-subdivisions.json' with { type: 'json' };
+      import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+      const authReady = new Promise((resolve) => {
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+          unsubscribe();
+          resolve(user);
+        }, () => resolve(null));
+      });
+
+      const utilityCompaniesByCountry = {
+        'united-states': [
+          { name: 'PG&E', service: 'Electricity & Gas', region: 'California' },
+          { name: 'ComEd', service: 'Electricity', region: 'Illinois' },
+          { name: 'Duke Energy', service: 'Power Services', region: 'Carolinas' },
+          { name: 'Verizon', service: 'Internet & Phone', region: 'National' },
+          { name: 'Xfinity', service: 'Cable & Internet', region: 'National' }
+        ],
+        'united-kingdom': [
+          { name: 'British Gas', service: 'Gas & Electricity', region: 'England & Scotland' },
+          { name: 'Vodafone', service: 'Mobile & Broadband', region: 'National' },
+          { name: 'Thames Water', service: 'Water', region: 'London' },
+          { name: 'SSE', service: 'Electricity', region: 'Scotland' },
+          { name: 'O2', service: 'Mobile', region: 'National' }
+        ],
+        canada: [
+          { name: 'Hydro One', service: 'Electricity', region: 'Ontario' },
+          { name: 'Bell', service: 'Internet & Phone', region: 'National' },
+          { name: 'Rogers', service: 'Mobile & Internet', region: 'National' },
+          { name: 'Enbridge', service: 'Gas', region: 'Ontario & Quebec' },
+          { name: 'Toronto Water', service: 'Water', region: 'Toronto' }
+        ],
+        jamaica: [
+          { name: 'JPS Co.', service: 'Electricity', region: 'Kingston & St. Andrew' },
+          { name: 'National Water Commission', service: 'Water', region: 'National' },
+          { name: 'FLOW', service: 'Internet & Cable', region: 'National' },
+          { name: 'Digicel', service: 'Mobile & Internet', region: 'National' },
+          { name: 'Cable & Wireless', service: 'Telecom', region: 'National' }
+        ],
+        'trinidad-tobago': [
+          { name: 'T&TEC', service: 'Electricity', region: 'National' },
+          { name: 'WASA', service: 'Water', region: 'National' },
+          { name: 'FLOW', service: 'Internet & Cable', region: 'National' },
+          { name: 'Digicel', service: 'Mobile & Internet', region: 'National' },
+          { name: 'Bmobile', service: 'Telecom', region: 'National' }
+        ]
+      };
+
+      const countrySelect = document.getElementById('countrySelect');
+      const subdivisionField = document.getElementById('billSubdivisionField');
+      const subdivisionSelect = document.getElementById('billSubdivision');
+      const subdivisionLabel = document.getElementById('billSubdivisionLabel');
+      const companySelect = document.getElementById('companySelect');
+      const companySummary = document.getElementById('companySummary');
+      const billPaymentForm = document.getElementById('billPaymentForm');
+      const cryptoCurrencySelect = document.getElementById('cryptoCurrency');
+      const cryptoCoinList = document.getElementById('cryptoCoinList');
+      const cryptoCoinToggle = document.getElementById('cryptoCoinToggle');
+      const cryptoListStatus = document.getElementById('cryptoListStatus');
+      const billAmountInput = document.getElementById('billAmount');
+      const billCurrencyLabel = document.getElementById('billCurrencyLabel');
+      const cryptoQuote = document.getElementById('cryptoQuote');
+      const paymentResult = document.getElementById('paymentResult');
+      const sendReviewButton = billPaymentForm.querySelector('button[type="submit"]');
+      const billFlowSteps = [...billPaymentForm.querySelectorAll('[data-bill-flow-step]')];
+      const billFlowStepText = document.getElementById('billFlowStepText');
+      const billFlowProgress = document.getElementById('billFlowProgress');
+      const billFlowStepNames = ['Country', 'Utility company', 'Crypto coin', 'Payment type', 'Account name', 'Account number', 'Bill amount'];
+      const billCurrencies = {
+        'united-states': 'USD',
+        'united-kingdom': 'GBP',
+        canada: 'CAD',
+        jamaica: 'JMD',
+        'trinidad-tobago': 'TTD'
+      };
+      let cryptoAssets = [
+        { id: 'bitcoin', name: 'Bitcoin', symbol: 'btc' },
+        { id: 'ethereum', name: 'Ethereum', symbol: 'eth' },
+        { id: 'ripple', name: 'XRP', symbol: 'xrp' },
+        { id: 'solana', name: 'Solana', symbol: 'sol' }
+      ];
+      let selectedCrypto = null;
+      let estimatedCryptoAmount = null;
+      let quoteRequestId = 0;
+      let quoteTimer;
+      let logoRequestTimer;
+      let currentBillFlowStep = 0;
+      const cryptoLogos = new Map();
+
+      function setPaymentResult(message) {
+        paymentResult.textContent = message;
+        paymentResult.hidden = !message;
+      }
+
+      function selectedBillCurrency() {
+        return billCurrencies[countrySelect.value] || 'USD';
+      }
+
+      function showBillFlowStep(stepIndex, focusHeading = true) {
+        currentBillFlowStep = Math.max(0, Math.min(stepIndex, billFlowSteps.length - 1));
+        billFlowSteps.forEach((step, index) => {
+          step.hidden = index !== currentBillFlowStep;
+        });
+        billFlowStepText.textContent = `Step ${currentBillFlowStep + 1} of ${billFlowSteps.length}: ${billFlowStepNames[currentBillFlowStep]}`;
+        billFlowProgress.value = currentBillFlowStep + 1;
+        if (focusHeading) {
+          const heading = billFlowSteps[currentBillFlowStep].querySelector('h4');
+          heading.tabIndex = -1;
+          heading.focus();
+        }
+      }
+
+      function validateBillFlowStep() {
+        const fields = billFlowSteps[currentBillFlowStep].querySelectorAll('input:not([type="hidden"]), select, textarea');
+        for (const field of fields) {
+          if (!field.checkValidity()) {
+            field.reportValidity();
+            return false;
+          }
+        }
+
+        if (currentBillFlowStep === 2 && !selectedCrypto) {
+          cryptoCoinToggle.setAttribute('aria-expanded', 'true');
+          cryptoCoinList.hidden = false;
+          cryptoListStatus.textContent = 'Select BTC, ETH, XRP, or SOL to continue.';
+          cryptoCoinList.querySelector('[role="option"]')?.focus();
+          return false;
+        }
+        return true;
+      }
+
+      function updateSubdivisionField() {
+        const subdivisionConfig = COUNTRY_SUBDIVISIONS[countrySelect.value];
+        subdivisionField.hidden = !subdivisionConfig;
+        subdivisionLabel.textContent = subdivisionConfig?.label || 'Region / subdivision';
+        subdivisionSelect.replaceChildren(
+          new Option(`Choose ${subdivisionConfig?.label.toLowerCase() || 'location'}`, ''),
+          ...(subdivisionConfig?.locations || []).map((location) => new Option(location, location))
+        );
+        subdivisionSelect.required = Boolean(subdivisionConfig);
+      }
+
+      function renderCryptoOptions() {
+        const selectedId = cryptoCurrencySelect.value || selectedCrypto?.id || '';
+        const matches = cryptoAssets;
+
+        cryptoCoinList.replaceChildren(...matches.map((coin) => {
+          const button = document.createElement('button');
+          button.className = 'crypto-coin-option';
+          button.type = 'button';
+          button.setAttribute('role', 'option');
+          button.setAttribute('aria-selected', String(coin.id === selectedId));
+          button.dataset.coinId = coin.id;
+
+          const logoWrap = document.createElement('span');
+          logoWrap.className = 'crypto-coin-logo';
+          const fallback = document.createElement('span');
+          fallback.className = 'crypto-coin-fallback';
+          fallback.textContent = coin.symbol.slice(0, 3).toUpperCase();
+          const logoUrl = cryptoLogos.get(coin.id);
+          if (logoUrl) {
+            const logo = document.createElement('img');
+            logo.src = logoUrl;
+            logo.alt = '';
+            logo.loading = 'lazy';
+            logo.addEventListener('load', () => { fallback.hidden = true; });
+            logo.onerror = () => { logo.hidden = true; };
+            logoWrap.append(logo);
+          }
+          logoWrap.append(fallback);
+
+          const name = document.createElement('span');
+          name.className = 'crypto-coin-name';
+          name.textContent = coin.name;
+          const symbol = document.createElement('span');
+          symbol.className = 'crypto-coin-symbol';
+          symbol.textContent = coin.symbol.toUpperCase();
+          button.append(logoWrap, name, symbol);
+          button.addEventListener('click', () => {
+            selectedCrypto = coin;
+            cryptoCurrencySelect.value = coin.id;
+            cryptoCoinToggle.textContent = `${coin.name} (${coin.symbol.toUpperCase()})`;
+            cryptoCoinToggle.setAttribute('aria-expanded', 'false');
+            cryptoCoinList.hidden = true;
+            cryptoListStatus.textContent = `${coin.name} selected.`;
+            renderCryptoOptions();
+            scheduleCryptoQuote();
+          });
+          return button;
+        }));
+        window.clearTimeout(logoRequestTimer);
+        logoRequestTimer = window.setTimeout(() => loadCryptoLogos(matches), 250);
+      }
+
+      async function loadCryptoLogos(coins) {
+        const coinsWithoutLogos = coins.filter((coin) => !cryptoLogos.has(coin.id));
+        if (coinsWithoutLogos.length === 0) return;
+        try {
+          const ids = coinsWithoutLogos.map((coin) => coin.id).join(',');
+          const response = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(ids)}&per_page=100&page=1`);
+          if (!response.ok) return;
+          const marketCoins = await response.json();
+          marketCoins.forEach((coin) => {
+            if (coin.image) cryptoLogos.set(coin.id, coin.image);
+          });
+          cryptoCoinList.querySelectorAll('[data-coin-id]').forEach((button) => {
+            const imageUrl = cryptoLogos.get(button.dataset.coinId);
+            if (!imageUrl || button.querySelector('img')) return;
+            const image = document.createElement('img');
+            image.src = imageUrl;
+            image.alt = '';
+            image.loading = 'lazy';
+            image.onerror = () => { image.hidden = true; };
+            const logoWrap = button.querySelector('.crypto-coin-logo');
+            image.addEventListener('load', () => { logoWrap.querySelector('.crypto-coin-fallback').hidden = true; });
+            logoWrap.prepend(image);
+          });
+        } catch (error) {
+          console.warn('Could not load crypto coin logos:', error);
+        }
+      }
+
+      async function updateCryptoQuote() {
+        const requestId = ++quoteRequestId;
+        const selectedAsset = selectedCrypto;
+        const currency = selectedBillCurrency();
+        const amount = Number(billAmountInput.value);
+        billCurrencyLabel.textContent = currency;
+        estimatedCryptoAmount = null;
+
+        if (!selectedCrypto || !Number.isFinite(amount) || amount <= 0) {
+          cryptoQuote.querySelector('span').textContent = 'Enter a bill amount and select a cryptocurrency to see the estimated wallet amount.';
+          return;
+        }
+
+        cryptoQuote.querySelector('span').textContent = 'Calculating live estimate...';
+        try {
+          const [priceResponse, exchangeResponse] = await Promise.all([
+            fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(selectedAsset.id)}&vs_currencies=usd`),
+            currency === 'USD' ? Promise.resolve(null) : fetch('https://open.er-api.com/v6/latest/USD')
+          ]);
+          if (!priceResponse.ok || (exchangeResponse && !exchangeResponse.ok)) throw new Error('Live exchange rates are temporarily unavailable.');
+          const prices = await priceResponse.json();
+          const cryptoPriceUsd = Number(prices[selectedAsset.id]?.usd);
+          const exchangeData = exchangeResponse ? await exchangeResponse.json() : null;
+          const fiatPerUsd = currency === 'USD' ? 1 : Number(exchangeData?.rates?.[currency]);
+          if (!Number.isFinite(cryptoPriceUsd) || cryptoPriceUsd <= 0 || !Number.isFinite(fiatPerUsd) || fiatPerUsd <= 0) {
+            throw new Error(`A live ${currency} quote is not available for this cryptocurrency.`);
+          }
+
+          const cryptoAmount = (amount / fiatPerUsd) / cryptoPriceUsd;
+          if (requestId !== quoteRequestId || selectedCrypto !== selectedAsset) return;
+          estimatedCryptoAmount = cryptoAmount;
+          const precision = cryptoAmount >= 1 ? 6 : 10;
+          cryptoQuote.querySelector('span').textContent = `${amount.toFixed(2)} ${currency} is approximately ${cryptoAmount.toLocaleString(undefined, { maximumFractionDigits: precision })} ${selectedAsset.symbol.toUpperCase()}. This is an estimate; the final amount may change.`;
+        } catch (error) {
+          if (requestId === quoteRequestId) cryptoQuote.querySelector('span').textContent = error.message;
+        }
+      }
+
+      function scheduleCryptoQuote() {
+        window.clearTimeout(quoteTimer);
+        quoteTimer = window.setTimeout(updateCryptoQuote, 350);
+      }
+
+      function populateCompanies() {
+        const selectedCountry = countrySelect.value;
+        updateSubdivisionField();
+        companySelect.innerHTML = '<option value="">Select utility company</option>';
+
+        if (!selectedCountry || !utilityCompaniesByCountry[selectedCountry]) {
+          companySummary.innerHTML = '<strong>Available provider</strong><span>Select a country to see the utility company options for your region.</span>';
+          return;
+        }
+
+        utilityCompaniesByCountry[selectedCountry].forEach((company) => {
+          const option = document.createElement('option');
+          option.value = company.name;
+          option.textContent = `${company.name} â€” ${company.service}`;
+          companySelect.appendChild(option);
+        });
+
+        const firstCompany = utilityCompaniesByCountry[selectedCountry][0];
+        companySelect.value = firstCompany.name;
+        updateCompanySummary();
+      }
+
+      function updateCompanySummary() {
+        const selectedCountry = countrySelect.value;
+        const selectedCompany = companySelect.value;
+        const countryName = countrySelect.options[countrySelect.selectedIndex]?.text || 'Selected country';
+
+        if (!selectedCountry || !selectedCompany) {
+          companySummary.innerHTML = '<strong>Available provider</strong><span>Select a country to see the utility company options for your region.</span>';
+          return;
+        }
+
+        const companies = utilityCompaniesByCountry[selectedCountry] || [];
+        const companyDetails = companies.find((entry) => entry.name === selectedCompany);
+
+        if (!companyDetails) {
+          companySummary.innerHTML = '<strong>Available provider</strong><span>No provider information available for the selected option.</span>';
+          return;
+        }
+
+        companySummary.innerHTML = `
+          <strong>${companyDetails.name}</strong>
+          <span>${countryName}</span>
+          <div class="summary-meta">
+            <span>Service: ${companyDetails.service}</span>
+            <span>Region: ${companyDetails.region}</span>
+          </div>
+        `;
+      }
+
+      countrySelect.addEventListener('change', populateCompanies);
+      companySelect.addEventListener('change', updateCompanySummary);
+      countrySelect.addEventListener('change', () => {
+        billCurrencyLabel.textContent = selectedBillCurrency();
+        scheduleCryptoQuote();
+      });
+      billAmountInput.addEventListener('input', scheduleCryptoQuote);
+      cryptoCoinToggle.addEventListener('click', () => {
+        const isExpanded = cryptoCoinToggle.getAttribute('aria-expanded') === 'true';
+        cryptoCoinToggle.setAttribute('aria-expanded', String(!isExpanded));
+        cryptoCoinList.hidden = isExpanded;
+        if (!isExpanded) cryptoCoinList.querySelector('[role="option"]')?.focus();
+      });
+
+      billPaymentForm.addEventListener('click', (event) => {
+        const nextButton = event.target.closest('[data-bill-next]');
+        const backButton = event.target.closest('[data-bill-back]');
+        if (nextButton && validateBillFlowStep()) showBillFlowStep(currentBillFlowStep + 1);
+        if (backButton) showBillFlowStep(currentBillFlowStep - 1);
+      });
+
+      billPaymentForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (currentBillFlowStep !== billFlowSteps.length - 1 || !validateBillFlowStep()) return;
+
+        const formData = new FormData(billPaymentForm);
+        const company = companySelect.value;
+        const amount = Number(formData.get('billAmount'));
+        const currency = selectedBillCurrency();
+
+        if (!selectedCrypto) {
+          cryptoCoinToggle.setAttribute('aria-expanded', 'true');
+          cryptoCoinList.hidden = false;
+          cryptoListStatus.textContent = 'Select BTC, ETH, XRP, or SOL to continue.';
+          cryptoCoinList.querySelector('[role="option"]')?.focus();
+          return;
+        }
+
+        const formControls = [...billPaymentForm.querySelectorAll('input, select, button')];
+        formControls.forEach((control) => { control.disabled = true; });
+        await updateCryptoQuote();
+        if (!Number.isFinite(estimatedCryptoAmount) || estimatedCryptoAmount <= 0) {
+          setPaymentResult('A current crypto estimate is required before sending the review.');
+          formControls.forEach((control) => { control.disabled = false; });
+          return;
+        }
+
+        const submittedCrypto = selectedCrypto;
+        const submittedCryptoAmount = estimatedCryptoAmount;
+        setPaymentResult('Sending your bill payment review...');
+
+        try {
+          const signedInUser = await authReady;
+          if (!signedInUser) {
+            throw new Error('Sign in before sending a bill payment review. Open the Login page and sign in, then retry.');
+          }
+
+          const idToken = await signedInUser.getIdToken();
+          const paymentReference = `BILL-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+          const response = await fetch(`${window.MAKINGS_API_BASE_URL}/api/bill-payment-email`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${idToken}`
+            },
+            body: JSON.stringify({
+              country: countrySelect.selectedOptions[0]?.text || '',
+              subdivision: subdivisionSelect.value,
+              company,
+              currency,
+              accountName: formData.get('accountName'),
+              accountNumber: formData.get('accountNumber'),
+              amount,
+              billingPeriod: formData.get('billingPeriod'),
+              paymentType: formData.get('paymentType'),
+              cryptoCurrency: `${submittedCrypto.name} (${submittedCrypto.symbol.toUpperCase()})`,
+              cryptoCurrencyId: submittedCrypto.id,
+              estimatedCryptoAmount: submittedCryptoAmount,
+              paymentReference
+            })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Could not email your bill payment request.');
+
+          const submittedAt = new Intl.DateTimeFormat(undefined, {
+            dateStyle: 'medium',
+            timeStyle: 'medium'
+          }).format(new Date());
+          setPaymentResult(
+            `Review sent to billionairesxchange@gmail.com\n` +
+            `Submitted: ${submittedAt}\n` +
+            `Reference: ${result.paymentReference}\n` +
+            `Country: ${countrySelect.selectedOptions[0]?.text || ''}\n` +
+            `Region: ${subdivisionSelect.value}\n` +
+            `Utility company: ${company}\n` +
+            `Name on utility account: ${formData.get('accountName')}\n` +
+            `Utility account number: ${formData.get('accountNumber')}\n` +
+            `Bill amount: ${currency} ${amount.toFixed(2)} (${formData.get('billingPeriod')})\n` +
+            `Payment type: ${formData.get('paymentType') === 'bxc-card' ? 'BXC Card' : 'Wallet'}\n` +
+            `Crypto coin: ${submittedCrypto.name} (${submittedCrypto.symbol.toUpperCase()})\n` +
+            `Estimated crypto amount: ${submittedCryptoAmount.toPrecision(8)} ${submittedCrypto.symbol.toUpperCase()}\n\n` +
+            `Review request only. No payment was processed and no cryptocurrency was transferred.`
+          );
+        } catch (error) {
+          setPaymentResult(error.message || 'Could not email your bill payment request. Please try again.');
+        } finally {
+          formControls.forEach((control) => { control.disabled = false; });
+        }
+      });
+
+      billPaymentForm.addEventListener('reset', () => {
+        selectedCrypto = null;
+        estimatedCryptoAmount = null;
+        cryptoCurrencySelect.value = '';
+        subdivisionSelect.value = '';
+        subdivisionSelect.required = false;
+        subdivisionField.hidden = true;
+        cryptoCoinToggle.textContent = 'Choose a crypto coin';
+        cryptoCoinToggle.setAttribute('aria-expanded', 'false');
+        cryptoCoinList.hidden = true;
+        renderCryptoOptions();
+        cryptoListStatus.textContent = 'Select BTC, ETH, XRP, or SOL.';
+        billCurrencyLabel.textContent = 'USD';
+        cryptoQuote.querySelector('span').textContent = 'Enter a bill amount and select a cryptocurrency to see the estimated wallet amount.';
+        setPaymentResult('');
+        window.setTimeout(() => showBillFlowStep(0, false), 0);
+      });
+
+      populateCompanies();
+      renderCryptoOptions();
+      cryptoListStatus.textContent = 'Choose BTC, ETH, XRP, or SOL.';
+      showBillFlowStep(0, false);
+    </script>
+    <script src="site-header.js"></script>
+</body>
+</html>
